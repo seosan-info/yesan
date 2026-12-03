@@ -223,6 +223,20 @@ meta = {
 data = {'places': base['places'], 'parks': base['parks'], 'kids': kids, 'events': events,
         'bus': bus, 'meta': meta}
 import re as _re
+# 하나로마트 중복 표기 정리 (같은 주소)
+_seen, _out = {}, []
+for _p in data['places']:
+    if _p.get('cat') == 'mart' and '하나로' in _p['n']:
+        _key = _p['addr'].replace('충남 ', '').strip()
+        if _key in _seen:
+            _cur = _seen[_key]
+            if (_p.get('hours') and not _cur.get('hours')) or (bool(_p.get('hours')) == bool(_cur.get('hours')) and len(_p['n']) < len(_cur['n'])):
+                _out[_out.index(_cur)] = _p
+                _seen[_key] = _p
+            continue
+        _seen[_key] = _p
+    _out.append(_p)
+data['places'] = _out
 for _p in data['places']:
     if _p.get('hours'):
         if _p.get('cat') == 'food':
