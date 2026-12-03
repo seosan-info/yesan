@@ -1703,7 +1703,7 @@ function renderPlaces(){
 
   const t = TIER_MAP[state.tier];
   const subLabel = state.sub === 'all' ? '' : (t.subs.find(s => s[0] === state.sub) || [])[1];
-  const where = state.tier === 'all' ? '' : `<span class="where">${t.label}${subLabel ? ' · ' + subLabel : ''}</span> `;
+  const where = state.tier === 'all' ? '' : `<span class="where">${t.label.replace(/^[^가-힣]+/, '')}${subLabel ? ' · ' + subLabel : ''}</span> `;
   el.count.innerHTML = shownN ? `${where}<b>${shownN}</b>곳${q ? '이 검색되었습니다' : '을 정리했습니다'}` : `<span class="where">${t.label}</span> 자료 준비 중`;
 
   if (!parts.length){
@@ -2173,7 +2173,7 @@ function renderNearby(q){
   });
   const t = TIER_MAP[state.tier];
   const subLabel = state.sub === 'all' ? '' : ((t.subs.find(x => x[0] === state.sub) || [])[1] || '');
-  const where = state.tier === 'all' ? '' : `<span class="where">${t.label}${subLabel ? ' · ' + subLabel : ''}</span> `;
+  const where = state.tier === 'all' ? '' : `<span class="where">${t.label.replace(/^[^가-힣]+/, '')}${subLabel ? ' · ' + subLabel : ''}</span> `;
   el.count.innerHTML = `${where}<b>${items.length}</b>곳을 가까운 순으로 정리했습니다`;
   if (!items.length){
     el.list.innerHTML = `<div class="empty">${svg('none')}<p>조건에 맞는 곳이 없습니다. 다른 검색어나 분류를 골라 보세요.</p></div>`;

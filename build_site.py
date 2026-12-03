@@ -312,6 +312,8 @@ s = s.replace("""  if (state.tier === 'bus'){
     return;
   }""")
 
+s = s.replace("const where = state.tier === 'all' ? '' : `<span class=\"where\">${t.label}${subLabel ? ' · ' + subLabel : ''}</span> `;",
+              "const where = state.tier === 'all' ? '' : `<span class=\"where\">${t.label.replace(/^[^가-힣]+/, '')}${subLabel ? ' · ' + subLabel : ''}</span> `;")
 s = s.replace("<dt>${isPark ? '이용' : '영업'}</dt>", "<dt>${isPark ? '이용' : ((p.cat === 'clinic' || p.cat === 'pharm') ? '진료' : '영업')}</dt>")
 s = s.replace('243곳', '281곳')
 
