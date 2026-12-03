@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>예산 생활정보 | 삽교(내포)·예산읍 병원·약국·마트·맛집 243곳 · 나들이·축제·버스</title>
+<title>예산 생활정보 | 삽교(내포)·예산읍 병원·약국·마트·맛집 281곳 · 나들이·축제·버스</title>
 <meta name="description" content="충남 예산군 삽교읍(내포 예산권)과 예산읍 생활 정보를 한 장에. 병의원·약국 103곳, 마트·시장·편의점 28곳, 맛집·카페 112곳, 공원·놀이터·키즈카페 22곳, 예당호 출렁다리·수덕사·황새공원 등 나들이 16곳, 겨울 축제·공연 4건, 농어촌버스·시외버스·장항선 예산역·삽교역 시간표까지 2026년 12월 4일 기준으로 정리했습니다.">
 <meta name="theme-color" content="#f5f6f2">
 <meta property="og:type" content="website">
@@ -1542,7 +1542,7 @@ function placeCard(p){
   const facts = [];
   const hoursTxt = p.hours === '매일 00:00~24:00' ? '24시간' : p.hours;
   if (p.hours){
-    facts.push(`<div><dt>${isPark ? '이용' : '영업'}</dt><dd>${hoursTxt}${p.hours_note ? `<span class="hnote">${p.hours_note}</span>` : ''}</dd></div>`);
+    facts.push(`<div><dt>${isPark ? '이용' : ((p.cat === 'clinic' || p.cat === 'pharm') ? '진료' : '영업')}</dt><dd>${hoursTxt}${p.hours_note ? `<span class="hnote">${p.hours_note}</span>` : ''}</dd></div>`);
   } else if (!isPark){
     facts.push(`<div><dt>${p.cat==='clinic'?'진료':(p.cat==='fit'?'운영':'영업')}</dt><dd class="na">${(p.cat==='clinic'||p.cat==='pharm')?'전화 문의':'매장 문의'}</dd></div>`);
   }

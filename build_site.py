@@ -312,6 +312,9 @@ s = s.replace("""  if (state.tier === 'bus'){
       .map(([id, label]) => [id, label, busCount(id), state.sub === id]), 'sub');
     return;
   }""")
+
+s = s.replace("<dt>${isPark ? '이용' : '영업'}</dt>", "<dt>${isPark ? '이용' : ((p.cat === 'clinic' || p.cat === 'pharm') ? '진료' : '영업')}</dt>")
+s = s.replace('243곳', '281곳')
 i = s.rindex('</script>')
 s = s[:i] + EXTRA_JS + '\n' + s[i:]
 
