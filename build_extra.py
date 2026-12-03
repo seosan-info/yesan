@@ -222,6 +222,13 @@ meta = {
 
 data = {'places': base['places'], 'parks': base['parks'], 'kids': kids, 'events': events,
         'bus': bus, 'meta': meta}
+import re as _re
+for _p in data['places']:
+    if _p.get('hours'):
+        if _p.get('cat') == 'food':
+            _p['desc'] = _re.sub(r'\s*영업시간 [^.]*\.', '', _p['desc'])
+        elif _p.get('cat') in ('clinic', 'pharm'):
+            _p['desc'] = _re.sub(r'\s*진료시간 [^.]*\.', '', _p['desc'])
 json.dump(data, open('work/naepo/yesan/data.json', 'w', encoding='utf-8'), ensure_ascii=False)
 print('kids', len(kids), 'events', len(events), 'city', len(city))
 print('tube', city[:3])
