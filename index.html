@@ -3398,8 +3398,8 @@ function renderCity(){
     ${rows.map(r => `<article class="tcard" data-open="true">
       <div class="tc-h"><span class="tbadge ix">농어촌</span>
         <b class="tc-d">${termEsc(r.no)}번</b>
-        <span class="tbadge sy">${termEsc(r.first)} ~ ${termEsc(r.last)}</span></div>
-      <p class="tc-m">${termEsc(r.dest.replace(/\./g, ' · '))} · 하루 ${r.times.length}회</p>
+        <span class="tbadge sy">${r.first === r.last ? termEsc(r.first) : termEsc(r.first) + ' ~ ' + termEsc(r.last)}</span></div>
+      <p class="tc-m">${termEsc(r.dest.split('.').slice(0, 5).join(' · '))}${r.dest.split('.').length > 5 ? ' 외' : ''} · 하루 ${r.times.length}회</p>
       <div class="tdirs"><div class="tdir">${busTimes(r.times)}</div></div>
     </article>`).join('')}
   </div>
