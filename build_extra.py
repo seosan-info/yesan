@@ -223,6 +223,13 @@ meta = {
 data = {'places': base['places'], 'parks': base['parks'], 'kids': kids, 'events': events,
         'bus': bus, 'meta': meta}
 import re as _re
+# 세부 분류 통합 (탭 칩 수를 줄여 첫 화면이 길어지지 않게)
+_SUB = {'국밥·탕': '국밥·면·분식', '면·분식': '국밥·면·분식',
+        '안과': '안과·피부과', '피부과·비뇨기과': '안과·피부과',
+        '정신건강의학과': '전문과', '재활·통증': '전문과'}
+for _p in base['places']:
+    if _p.get('sub') in _SUB:
+        _p['sub'] = _SUB[_p['sub']]
 # 하나로마트 중복 표기 정리 (같은 주소)
 _seen, _out = {}, []
 for _p in data['places']:
