@@ -315,6 +315,17 @@ s = s.replace("""  if (state.tier === 'bus'){
 
 s = s.replace("<dt>${isPark ? '이용' : '영업'}</dt>", "<dt>${isPark ? '이용' : ((p.cat === 'clinic' || p.cat === 'pharm') ? '진료' : '영업')}</dt>")
 s = s.replace('243곳', '281곳')
+
+# ── 7. 수록 건수 표기를 데이터에서 계산 ───────────────────
+_n_clinic = sum(1 for x in D['places'] if x['cat'] in ('clinic', 'pharm'))
+_n_mart = sum(1 for x in D['places'] if x['cat'] == 'mart')
+_n_food = sum(1 for x in D['places'] if x['cat'] == 'food')
+_n_park = len(D['parks'])
+_n_kid = len(D['kids'])
+_n_total = _n_clinic + _n_mart + _n_food + _n_park + _n_kid
+s = re.sub(r'281곳', f'{_n_total}곳', s)
+s = re.sub(r'병의원·약국 103곳, 마트·시장·편의점 28곳, 맛집·카페 112곳, 공원·놀이터·키즈카페 22곳, 예당호 출렁다리·수덕사·황새공원 등 나들이 16곳',
+           f'병의원·약국 {_n_clinic}곳, 마트·시장 {_n_mart}곳, 맛집·카페 {_n_food}곳, 공원·놀이터·키즈카페 {_n_park}곳, 예당호 출렁다리·수덕사·황새공원 등 나들이 {_n_kid}곳', s)
 i = s.rindex('</script>')
 s = s[:i] + EXTRA_JS + '\n' + s[i:]
 
