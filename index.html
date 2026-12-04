@@ -1240,7 +1240,7 @@ body.lock{overflow:hidden}
 
 <header class="hero" id="top">
   <div class="hero-visual">
-    <img src="./banner.jpg" alt="햇살 좋은 동네 산책로를 가족이 걷는 모습을 그린 일러스트" width="1400" height="933" fetchpriority="high" decoding="async">
+    <img src="./banner.jpg" alt="예당호 출렁다리와 사과밭, 황새가 있는 예산 시골마을을 그린 일러스트" width="1400" height="933" fetchpriority="high" decoding="async">
     <div class="hero-scrim"></div>
   </div>
   <div class="wrap hero-inner">
@@ -2155,7 +2155,7 @@ function renderCity(){
       <div class="badges"><span class="badge">첫차 ${r.first || '—'}</span><span class="badge">막차 ${r.last || '—'}</span></div>
       <p class="desc">${dest} 방면</p>
       <div class="tc-times many">${times}</div>
-      <div class="acts"><a class="btn" href="${kakaoBusUrl(r.no)}" target="_blank" rel="noopener">${svg('bus')}카카오맵 버스</a></div>
+      <div class="acts"><button class="btn solid" type="button" data-route="${r.no}">${svg('pin')}노선도</button>${liveBtn(r.no, 'btn')}</div>
     </article>`;
   }).join('');
   el.list.innerHTML = nsShell()
@@ -2727,7 +2727,7 @@ function cityRouteCard(r){
       ${favBtn('cbus:' + r.no)}
     </div>
     ${r.via ? `<p class="desc">${r.via} 방면</p>` : ''}
-    <div class="acts"><a class="btn" href="${kakaoBusUrl(r.no)}" target="_blank" rel="noopener">${svg('bus')}카카오맵 버스</a></div>
+    <div class="acts"><button class="btn solid" type="button" data-route="${r.no}">${svg('pin')}노선도</button>${liveBtn(r.no, 'btn')}</div>
   </article>`;
 }
 
@@ -3164,7 +3164,7 @@ document.addEventListener('click', e => {
 });
 
 /* ── 노선도 모달 (Leaflet) ── */
-let _map = null, _layer = null, _cur = null, _hasCourse = false;
+let _routes = null, _map = null, _layer = null, _cur = null, _hasCourse = false;
 const RM = { on:false, no:null };
 const bm = document.getElementById('bmodal');
 const bmTitle = document.getElementById('bmtitle');
@@ -3181,20 +3181,30 @@ function bmOpen(no){
   RM.on = true;
   bmReset();
   ensureMap();
-  rlStart(String(no).replace(/[^0-9]/g, ''));
+  rlStart(String(no).replace(/[^0-9-]/g, ''));
   if (!(history.state && history.state.routeModal)) history.pushState({ routeModal: true }, '');
   bmTitle.textContent = no + '번 노선도';
-  bmLive.href = kakaoBusUrl(String(no).replace(/[^0-9]/g, ''));
+  bmLive.href = kakaoBusUrl(String(no).replace(/[^0-9-]/g, ''));
   bmSub.textContent = '';
   bmStops.innerHTML = '<li><span class="sq"></span><span class="snm">정류장을 불러오는 중…</span><span class="sno"></span></li>';
   bmList.innerHTML = '';
-  /* 예산은 정적 routes.json 없이 TAGO(34370)에서 바로 조회한다 — 없는 파일을 매번 찾던 404 제거 */
-  bmDynRoute(no);
+  loadRoutes().then(rs => {
+    const r = rs.routes.find(x => x.no === no);
+    if (!r) return bmDynRoute(no);
+    bmSub.textContent = r.type || '시내버스';
+    bmKakao.href = (r.k || ('https://map.kakao.com/?q=' + encodeURIComponent(no + '번버스 예산')));
+    if (r.cs.length > 1){
+      bmList.innerHTML = r.cs.map((c, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-course="${i}">${rlEsc(c.f)} → ${rlEsc(c.t)}</button>`).join('');
+    }
+    drawCourse(r, 0);
+  }).catch(() => { bmDynRoute(no); });
 }
 /* 정적 routes.json에 없는 노선 → TAGO에서 정류장·방향을 즉석 조회 (111·732 등) */
 const BM_API = 'https://seosan-bus.aitalk-private.workers.dev/';
+const BM_CITY = '34370';      /* 국토부 TAGO · 예산군 */
 function bmTago(p){
-  return fetch(BM_API + '?path=' + p + '&_=' + Date.now(), { cache: 'no-store' })
+  const q = /[?&]cityCode=/.test(p) ? p : (p + '&cityCode=' + BM_CITY);
+  return fetch(BM_API + '?path=' + q + '&_=' + Date.now(), { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
 }
 function bmItems(j){
@@ -3206,12 +3216,12 @@ function bmDynRoute(no){
   if (!num) return;
   bmSub.textContent = 'TAGO 확인 중…';
   bmStops.innerHTML = '<li><span class="sq"></span><span class="snm">TAGO에서 정류장을 불러오는 중…</span><span class="sno"></span></li>';
-  bmTago('BusRouteInfoInqireService/getRouteNoList&cityCode=' + TAGO.city + '&routeNo=' + encodeURIComponent(num) + '&numOfRows=20')
+  bmTago('BusRouteInfoInqireService/getRouteNoList&routeNo=' + encodeURIComponent(num) + '&numOfRows=20')
     .then(j => {
       const rts = bmItems(j).filter(x => String(x.routeno) === num);
       if (!rts.length) throw new Error('no route');
       return Promise.all(rts.slice(0, 4).map(rt =>
-        bmTago('BusRouteInfoInqireService/getRouteAcctoThrghSttnList&cityCode=' + TAGO.city + '&routeId=' + encodeURIComponent(rt.routeid) + '&numOfRows=300')
+        bmTago('BusRouteInfoInqireService/getRouteAcctoThrghSttnList&routeId=' + encodeURIComponent(rt.routeid) + '&numOfRows=300')
           .then(j2 => {
             const st = bmItems(j2).sort((a, b) => (+a.nodeord) - (+b.nodeord))
               .map(s => [s.nodenm, s.nodeno ? String(s.nodeno) : '', +s.gpslati, +s.gpslong])
@@ -3243,6 +3253,10 @@ function bmReset(){
   RLOC.dynKey = null; RLOC.viewKey = null;
   if (_layer){ try { _layer.remove(); } catch(e){} _layer = null; }
 }
+function loadRoutes(){
+  if (_routes) return Promise.resolve(_routes);
+  return fetch('./routes.json', { cache: 'force-cache' }).then(r => r.json()).then(d => { _routes = d; return d; });
+}
 function drawCourse(r, idx){
   const c = r.cs[idx];
   _cur = r;
@@ -3273,14 +3287,12 @@ function ensureMap(){
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18, attribution: '© OpenStreetMap'
   }).addTo(_map);
-  _map.setView([36.784, 126.452], 11);
+  _map.setView([36.678, 126.845], 11);
   setTimeout(() => { if (_map) _map.invalidateSize(); }, 120);
   return _map;
 }
-/* ── 노선도 모달: TAGO 실시간 버스 위치 (15초 자동 갱신, 예산 34370) ─────────────
-   Worker의 action=loc(서산 노선 조회)은 쓰지 않는다. 노선번호 → TAGO routeId 를 직접
-   조회하고, 그 routeId 로 예산(cityCode 34370) 차량 위치를 받는다. 보령 사이트와 같은 방식. */
-const RLOC = {
+/* ── 노선도 모달: TAGO 실시간 버스 위치 (15초 자동 갱신) ───────────── */
+const RLOC = { api: 'https://seosan-bus.aitalk-private.workers.dev/?action=loc&routeNo=',
   path: 'https://seosan-bus.aitalk-private.workers.dev/?path=',
   timer: null, seq: 0, no: null, layer: null, droute: null, dynKey: null, viewKey: null, stops: {} };
 const rlEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -3309,7 +3321,7 @@ function rlStops(rid){
   if (!rid) return Promise.resolve(null);
   const hit = RLOC.stops[rid];
   if (hit) return hit;
-  const p = fetch(RLOC.path + 'BusRouteInfoInqireService/getRouteAcctoThrghSttnList&cityCode=' + TAGO.city + '&routeId=' + encodeURIComponent(rid) + '&numOfRows=300&pageNo=1&_=' + Date.now(), { cache: 'no-store' })
+  const p = fetch(RLOC.path + 'BusRouteInfoInqireService/getRouteAcctoThrghSttnList&cityCode=' + BM_CITY + '&routeId=' + encodeURIComponent(rid) + '&numOfRows=300&pageNo=1&_=' + Date.now(), { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(j => bmItems(j).map(s => ({ ord: Math.round(+s.nodeord), nm: String(s.nodenm || ''), lat: +s.gpslati, lng: +s.gpslong, id: s.nodeid }))
       .filter(s => isFinite(s.lat) && isFinite(s.lng) && isFinite(s.ord)).sort((a, b) => a.ord - b.ord))
@@ -3361,7 +3373,7 @@ function rlDraw(items, byId){
     const no = String(it.routenm == null ? RLOC.no : it.routenm).replace(/\*/g, '').trim() || String(RLOC.no || '');
     const veh = String(it.vehicleno == null ? '' : it.vehicleno).trim();
     const stop = String(it.nodenm == null ? '' : it.nodenm).trim();
-    const d = rlDir(it, byId && byId[String(it.routeid || '')]);
+    const d = rlDir(it, byId && byId[String(it._rid || it.routeid || '')]);
     const arrow = d ? '<i class="bd" style="transform:rotate(' + d.deg + 'deg)" aria-hidden="true">\u25B2</i>' : '';
     const icon = L.divIcon({
       className: 'bbus-w', iconSize: [70, 28], iconAnchor: [35, 26], popupAnchor: [0, -24],
@@ -3416,65 +3428,33 @@ function rlRender(items, byId){
     rlStatus('none', '현재 운행 중인 버스가 없습니다 (배차 대기 중) <span style="color:#8a948d">· TAGO 실시간 위치</span>', '');
   }
 }
-/* 노선번호 → TAGO routeId (예산 34370). 같은 번호가 방향별로 여러 개라 최대 4개까지 받는다. */
-function rlRouteIds(no){
-  const nm = String(no == null ? '' : no).trim();
-  if (!nm) return Promise.resolve([]);
-  return tagoGet('BusRouteInfoInqireService/getRouteNoList&cityCode=' + TAGO.city
-      + '&routeNo=' + encodeURIComponent(nm) + '&numOfRows=20')
-    .then(tagoItems)
-    .then(list => list.filter(r => String(r.routeno).trim() === nm)
-      .map(r => String(r.routeid || '')).filter(Boolean).slice(0, 4))
-    .catch(() => []);
-}
-/* 노선 한 대의 실시간 차량 위치 — TAGO BusLcInfoInqireService */
-function rlBusItems(rid){
-  return tagoGet('BusLcInfoInqireService/getRouteAcctoBusLcList&cityCode=' + TAGO.city
-      + '&routeId=' + encodeURIComponent(rid) + '&numOfRows=40')
-    .then(tagoItems)
-    .then(list => list.map(b => { b._rid = rid; return b; })
-      .filter(b => b && isFinite(Number(b.gpslati)) && isFinite(Number(b.gpslong))))
-    .catch(() => []);
-}
-/* TAGO 동시 세션 보호 — routeId 목록을 2개씩 순서대로 조회 */
-function rlEach(list, limit, fn){
-  return new Promise(resolve => {
-    const out = new Array(list.length);
-    let i = 0, left = list.length;
-    if (!left) return resolve(out);
-    const done = (k, v) => { out[k] = v; if (--left === 0) resolve(out); else next(); };
-    const next = () => {
-      if (i >= list.length) return;
-      const k = i++;
-      let p;
-      try { p = Promise.resolve(fn(list[k], k)); } catch(e){ p = Promise.reject(e); }
-      p.then(v => done(k, v), () => done(k, null));
-    };
-    for (let n = 0; n < Math.min(limit, list.length); n++) next();
-  });
-}
 function rlLoad(no){
   if (!RM.on || RM.no !== no) return;
   const seq = ++RLOC.seq;
-  rlRouteIds(no)
-    .then(ids => {
+  bmTago('BusRouteInfoInqireService/getRouteNoList&routeNo=' + encodeURIComponent(no) + '&numOfRows=20')
+    .then(j => {
       if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
+      const ids = bmItems(j).filter(x => String(x.routeno).trim() === String(no))
+        .map(x => String(x.routeid || '')).filter(Boolean).slice(0, 6);
       if (!ids.length){ rlRender([], null); return; }
-      return rlEach(ids, 2, rid => rlBusItems(rid))
-        .then(lists => {
+      return Promise.all(ids.map(id =>
+        bmTago('BusLcInfoInqireService/getRouteAcctoBusLcList&routeId=' + encodeURIComponent(id) + '&numOfRows=40')
+          .then(j2 => bmItems(j2).map(b => { b._rid = id; return b; }))
+          .catch(() => [])
+      )).then(lists => {
+        if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
+        const items = [].concat.apply([], lists).filter(b => b && isFinite(Number(b.gpslati)));
+        if (!items.length){ rlRender(items, null); return; }
+        const idsIn = [];
+        items.forEach(it => { const id = String(it._rid || it.routeid || ''); if (id && idsIn.indexOf(id) < 0) idsIn.push(id); });
+        return Promise.all(idsIn.map(id => rlStops(id))).then(list => {
           if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
-          const items = [].concat.apply([], lists.filter(Boolean));
-          if (!items.length){ rlRender(items, null); return; }
-          const idsIn = [];
-          items.forEach(it => { const id = String(it._rid || it.routeid || ''); if (id && idsIn.indexOf(id) < 0) idsIn.push(id); });
-          return Promise.all(idsIn.map(id => rlStops(id))).then(list => {
-            if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
-            const byId = {};
-            idsIn.forEach((id, k) => { byId[id] = list[k]; });
-            rlRender(items, byId);
-            rlLiveRoute(list.filter(Boolean));
-          });
+          const byId = {};
+          idsIn.forEach((id, k) => { byId[id] = list[k]; });
+          rlRender(items, byId);
+          rlLiveRoute(list.filter(Boolean));
         });
+      });
     })
     .catch(() => {
       if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
@@ -3482,6 +3462,7 @@ function rlLoad(no){
       rlStatus('err', '실시간 버스 위치를 불러오지 못했습니다 <span style="color:#9c7226">· 잠시 후 다시 시도합니다</span>', '');
     });
 }
+
 function rlStart(no){
   rlStop();
   const key = String(no).replace(/[^0-9-]/g, '');

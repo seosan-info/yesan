@@ -110,7 +110,7 @@ function renderCity(){
       <div class="badges"><span class="badge">첫차 ${r.first || '—'}</span><span class="badge">막차 ${r.last || '—'}</span></div>
       <p class="desc">${dest} 방면</p>
       <div class="tc-times many">${times}</div>
-      <div class="acts"><a class="btn" href="${kakaoBusUrl(r.no)}" target="_blank" rel="noopener">${svg('bus')}카카오맵 버스</a></div>
+      <div class="acts"><button class="btn solid" type="button" data-route="${r.no}">${svg('pin')}노선도</button>${liveBtn(r.no, 'btn')}</div>
     </article>`;
   }).join('');
   el.list.innerHTML = nsShell()
@@ -225,8 +225,46 @@ function cityRouteCard(r){
       ${favBtn('cbus:' + r.no)}
     </div>
     ${r.via ? `<p class="desc">${r.via} 방면</p>` : ''}
-    <div class="acts"><a class="btn" href="${kakaoBusUrl(r.no)}" target="_blank" rel="noopener">${svg('bus')}카카오맵 버스</a></div>
+    <div class="acts"><button class="btn solid" type="button" data-route="${r.no}">${svg('pin')}노선도</button>${liveBtn(r.no, 'btn')}</div>
   </article>`;
+}
+"""
+
+# ── 노선도 모달의 실시간 위치: 예산군(34370) 노선은 Worker action=loc 이 찾지 못한다.
+#    노선번호 → routeId(getRouteNoList) → 차량 위치(BusLcInfoInqireService) 로 직접 받는다.
+RL_LOAD_JS = r"""function rlLoad(no){
+  if (!RM.on || RM.no !== no) return;
+  const seq = ++RLOC.seq;
+  bmTago('BusRouteInfoInqireService/getRouteNoList&routeNo=' + encodeURIComponent(no) + '&numOfRows=20')
+    .then(j => {
+      if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
+      const ids = bmItems(j).filter(x => String(x.routeno).trim() === String(no))
+        .map(x => String(x.routeid || '')).filter(Boolean).slice(0, 6);
+      if (!ids.length){ rlRender([], null); return; }
+      return Promise.all(ids.map(id =>
+        bmTago('BusLcInfoInqireService/getRouteAcctoBusLcList&routeId=' + encodeURIComponent(id) + '&numOfRows=40')
+          .then(j2 => bmItems(j2).map(b => { b._rid = id; return b; }))
+          .catch(() => [])
+      )).then(lists => {
+        if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
+        const items = [].concat.apply([], lists).filter(b => b && isFinite(Number(b.gpslati)));
+        if (!items.length){ rlRender(items, null); return; }
+        const idsIn = [];
+        items.forEach(it => { const id = String(it._rid || it.routeid || ''); if (id && idsIn.indexOf(id) < 0) idsIn.push(id); });
+        return Promise.all(idsIn.map(id => rlStops(id))).then(list => {
+          if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
+          const byId = {};
+          idsIn.forEach((id, k) => { byId[id] = list[k]; });
+          rlRender(items, byId);
+          rlLiveRoute(list.filter(Boolean));
+        });
+      });
+    })
+    .catch(() => {
+      if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
+      if (RLOC.layer) RLOC.layer.clearLayers();
+      rlStatus('err', '실시간 버스 위치를 불러오지 못했습니다 <span style="color:#9c7226">· 잠시 후 다시 시도합니다</span>', '');
+    });
 }
 """
 
@@ -257,6 +295,8 @@ def build():
     s = s.replace('https://seosan-info.github.io/seosancity/', 'https://seosan-info.github.io/yesan/')
     s = rep(s, '<meta property="og:site_name" content="서산 시내권 생활정보">',
             '<meta property="og:site_name" content="예산 생활정보">', 'og:site_name')
+    s = rep(s, '<img src="./banner.jpg" alt="햇살 좋은 동네 산책로를 가족이 걷는 모습을 그린 일러스트" width="1400" height="933" fetchpriority="high" decoding="async">',
+            '<img src="./banner.jpg" alt="예당호 출렁다리와 사과밭, 황새가 있는 예산 시골마을을 그린 일러스트" width="1400" height="933" fetchpriority="high" decoding="async">', 'hero banner alt')
     s = rep(s, '<meta property="og:image:alt" content="호수공원을 걷는 가족 일러스트 — 서산 시내권 생활정보">',
             '<meta property="og:image:alt" content="동네 산책로를 걷는 가족 일러스트 — 예산 생활정보">', 'og:alt')
     s = rep(s, '<meta name="twitter:title" content="서산 생활정보 한 장 — 병의원·마트·놀이터부터 축제·공연까지">',
@@ -441,6 +481,24 @@ document.getElementById('totop').addEventListener('click', e => {""", 'town bind
             "  const num = String(no).replace(/[^0-9-]/g, '');", 'bmDynRoute hyphen')
     s = rep(s, "  const key = String(no).replace(/[^0-9]/g, '');",
             "  const key = String(no).replace(/[^0-9-]/g, '');", 'rlStart hyphen')
+    # bmOpen 이 rlStart·카카오맵 링크로 넘길 때도 가지번호(-2)를 버리지 않게
+    s = rep(s, "  rlStart(String(no).replace(/[^0-9]/g, ''));",
+            "  rlStart(String(no).replace(/[^0-9-]/g, ''));", 'bmOpen rlStart hyphen')
+    s = rep(s, "  bmLive.href = kakaoBusUrl(String(no).replace(/[^0-9]/g, ''));",
+            "  bmLive.href = kakaoBusUrl(String(no).replace(/[^0-9-]/g, ''));", 'bmOpen kakao hyphen')
+    # ── 예산 TAGO 라이브: Worker 기본 도시코드가 서산(34050)이라
+    #    path= 호출에는 예산군(34370)을 붙이고, 실시간 위치는 노선번호 → routeId → 차량 위치로 직접 받는다.
+    s = rep(s, """function bmTago(p){
+  return fetch(BM_API + '?path=' + p + '&_=' + Date.now(), { cache: 'no-store' })""",
+            """const BM_CITY = '34370';      /* 국토부 TAGO · 예산군 */
+function bmTago(p){
+  const q = /[?&]cityCode=/.test(p) ? p : (p + '&cityCode=' + BM_CITY);
+  return fetch(BM_API + '?path=' + q + '&_=' + Date.now(), { cache: 'no-store' })""", 'bmTago cityCode')
+    s = rep(s, "fetch(RLOC.path + 'BusRouteInfoInqireService/getRouteAcctoThrghSttnList&routeId='",
+            "fetch(RLOC.path + 'BusRouteInfoInqireService/getRouteAcctoThrghSttnList&cityCode=' + BM_CITY + '&routeId='", 'rlStops cityCode')
+    s = rep(s, "byId[String(it.routeid || '')]", "byId[String(it._rid || it.routeid || '')]", 'rlDraw _rid')
+    s = rep(s, "_map.setView([36.784, 126.452], 11);", "_map.setView([36.678, 126.845], 11);", 'map center yesan')
+    s = rep_re(s, r"function rlLoad\(no\)\{.*?\n\}\nfunction rlStart\(no\)\{", RL_LOAD_JS + "\nfunction rlStart(no){", 'rlLoad tago', re.S)
 
     # ── 할인 카드 지점별 지도 링크 스타일 (384px에서도 줄바꿈만 되고 넘치지 않게)
     s = rep(s, '</style>\n</head>',
@@ -490,11 +548,15 @@ document.getElementById('totop').addEventListener('click', e => {""", 'town bind
         "self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));\n"
         "self.addEventListener('fetch', () => {});\n")
 
-    # 정적 자산 복제
-    for f in ['icon-180.png', 'icon-192.png', 'icon-512.png', 'og.jpg', 'banner.jpg']:
+    # 정적 자산: 아이콘만 템플릿(seosancity)에서 복제하고,
+    # 배너·og 이미지는 예산 전용 그림을 덮어쓰지 않는다.
+    for f in ['icon-180.png', 'icon-192.png', 'icon-512.png']:
         src = os.path.join(WS, 'seosancity', f)
         if os.path.exists(src):
             shutil.copyfile(src, os.path.join(WY, f))
+    for f in ['banner.jpg', 'og.jpg']:
+        self_file = os.path.join(WY, f)
+        assert os.path.exists(self_file), '예산 전용 ' + f + ' 가 없습니다 (덮어쓰지 않도록 직접 준비)'
     print('wrote', OUT, os.path.getsize(OUT), 'bytes')
 
 

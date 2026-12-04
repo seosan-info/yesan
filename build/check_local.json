@@ -28,17 +28,17 @@
    },
    {
     "tab": "mart",
-    "count": "🛒 마트·편의 26곳을 정리했습니다",
-    "cards": 26,
+    "count": "🛒 마트·편의 25곳을 정리했습니다",
+    "cards": 25,
     "groups": 4,
     "subs": [
      "대형마트·슈퍼4",
-     "동네마트·식자재18",
+     "동네마트·식자재17",
      "전통시장3",
      "편의점1",
      "생활·편의0"
     ],
-    "listH": 7286,
+    "listH": 7012,
     "overflow": false
    },
    {
@@ -111,7 +111,7 @@
      "버거·치킨·피자15",
      "마트1"
     ],
-    "listH": 23049,
+    "listH": 23502,
     "overflow": false
    },
    {
@@ -123,7 +123,7 @@
      "시내버스38",
      "시외·고속·기차8"
     ],
-    "listH": 10007,
+    "listH": 10062,
     "overflow": false
    },
    {
@@ -143,8 +143,8 @@
   "town_sapgyo_clinic": "🏥 병의원·약국 14곳을 정리했습니다",
   "deal_map": {
    "rows": 2,
-   "rowMaps": 2,
-   "naver": "네이버지도 (지점 전체)|https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EC%98%88%EC%82%B0"
+   "rowMaps": 0,
+   "naver": "네이버지도 (지점 전체)|https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EA%B5%B0%20%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8"
   },
   "deal_map_single": "네이버지도|https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%B6%A9%EB%82%A8%EC%98%88%EC%82%B0%EC%A0%90%20%EC%98%88%EC%82%B0",
   "bus": {
@@ -186,17 +186,17 @@
    },
    {
     "tab": "mart",
-    "count": "🛒 마트·편의 26곳을 정리했습니다",
-    "cards": 26,
+    "count": "🛒 마트·편의 25곳을 정리했습니다",
+    "cards": 25,
     "groups": 4,
     "subs": [
      "대형마트·슈퍼4",
-     "동네마트·식자재18",
+     "동네마트·식자재17",
      "전통시장3",
      "편의점1",
      "생활·편의0"
     ],
-    "listH": 7326,
+    "listH": 7052,
     "overflow": false
    },
    {
@@ -269,7 +269,7 @@
      "버거·치킨·피자15",
      "마트1"
     ],
-    "listH": 24819,
+    "listH": 24737,
     "overflow": false
    },
    {
@@ -281,7 +281,7 @@
      "시내버스38",
      "시외·고속·기차8"
     ],
-    "listH": 10133,
+    "listH": 10150,
     "overflow": false
    },
    {
@@ -301,8 +301,8 @@
   "town_sapgyo_clinic": "🏥 병의원·약국 14곳을 정리했습니다",
   "deal_map": {
    "rows": 2,
-   "rowMaps": 2,
-   "naver": "네이버지도 (지점 전체)|https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EC%98%88%EC%82%B0"
+   "rowMaps": 0,
+   "naver": "네이버지도 (지점 전체)|https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EA%B5%B0%20%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8"
   },
   "deal_map_single": "네이버지도|https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%B6%A9%EB%82%A8%EC%98%88%EC%82%B0%EC%A0%90%20%EC%98%88%EC%82%B0",
   "bus": {
@@ -344,12 +344,12 @@
    },
    {
     "tab": "mart",
-    "count": "🛒 마트·편의 26곳을 정리했습니다",
-    "cards": 26,
+    "count": "🛒 마트·편의 25곳을 정리했습니다",
+    "cards": 25,
     "groups": 4,
     "subs": [
      "대형마트·슈퍼4",
-     "동네마트·식자재18",
+     "동네마트·식자재17",
      "전통시장3",
      "편의점1",
      "생활·편의0"
@@ -427,7 +427,7 @@
      "버거·치킨·피자15",
      "마트1"
     ],
-    "listH": 10114,
+    "listH": 10051,
     "overflow": false
    },
    {
@@ -459,8 +459,8 @@
   "town_sapgyo_clinic": "🏥 병의원·약국 14곳을 정리했습니다",
   "deal_map": {
    "rows": 2,
-   "rowMaps": 2,
-   "naver": "네이버지도 (지점 전체)|https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EC%98%88%EC%82%B0"
+   "rowMaps": 0,
+   "naver": "네이버지도 (지점 전체)|https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EA%B5%B0%20%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8"
   },
   "deal_map_single": "네이버지도|https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%B6%A9%EB%82%A8%EC%98%88%EC%82%B0%EC%A0%90%20%EC%98%88%EC%82%B0",
   "bus": {
