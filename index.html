@@ -2249,8 +2249,20 @@ function selectTier(id){
   if (id === 'bus' || id === 'fav'){ state.q = ''; el.q.value = ''; el.searchbox.classList.remove('has-q'); }
   el.searchbox.style.display = id === 'bus' ? 'none' : '';
   renderAll();
+  scrollListTop();
+}
+
+function scrollListTop(){
   const tb = document.querySelector('.toolbar');
-  if (window.scrollY > tb.offsetTop) window.scrollTo({ top: tb.offsetTop, behavior:'smooth' });
+  if (!tb) return;
+  const stick = parseFloat(getComputedStyle(tb).top) || 0;
+  if (tb.getBoundingClientRect().top > stick + 1) return;
+  const de = document.documentElement, keep = de.style.scrollBehavior;
+  de.style.scrollBehavior = 'auto';
+  window.scrollTo(0, 0);
+  const y = Math.round(tb.getBoundingClientRect().top);
+  if (y > stick) window.scrollTo(0, y);
+  de.style.scrollBehavior = keep;
 }
 
 el.tabs.addEventListener('click', e => {

@@ -292,6 +292,31 @@ function renderBus(){
 }
 '''
 
+# ── 6-0. 탭 전환 상단 스크롤 — sticky .toolbar 의 offsetTop 오작동 수정 ──
+#   offsetTop 은 흐름상 위치라서 위에 붙은 특가 띠(dock) 높이를 반영하지 못하고,
+#   스크롤 중에는 실제 화면 위치와도 어긋난다. 잠깐 맨 위로 올려 툴바의 흐름상
+#   위치를 잰 뒤 그 지점으로 맞추는 scrollListTop() 으로 교체한다.
+_SCROLL_OLD = """  const tb = document.querySelector('.toolbar');
+  if (window.scrollY > tb.offsetTop) window.scrollTo({ top: tb.offsetTop, behavior:'smooth' });
+}"""
+_SCROLL_NEW = """  scrollListTop();
+}
+
+function scrollListTop(){
+  const tb = document.querySelector('.toolbar');
+  if (!tb) return;
+  const stick = parseFloat(getComputedStyle(tb).top) || 0;
+  if (tb.getBoundingClientRect().top > stick + 1) return;
+  const de = document.documentElement, keep = de.style.scrollBehavior;
+  de.style.scrollBehavior = 'auto';
+  window.scrollTo(0, 0);
+  const y = Math.round(tb.getBoundingClientRect().top);
+  if (y > stick) window.scrollTo(0, y);
+  de.style.scrollBehavior = keep;
+}"""
+assert s.count(_SCROLL_OLD) == 1, 'scroll fix target not found: %d' % s.count(_SCROLL_OLD)
+s = s.replace(_SCROLL_OLD, _SCROLL_NEW)
+
 # ── 6. 렌더러 직접 패치 (문자열 정확 일치) ─────────────────
 s = s.replace("const fn = key.indexOf('park_') === 0 ? parkCard : (key === '1h' || key === '2h') ? kidCard : placeCard;",
               "const fn = key.indexOf('park_') === 0 ? parkCard : (key === '1h' || key === '2h' || key === '예산') ? kidCard : placeCard;")
