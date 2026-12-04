@@ -21,10 +21,11 @@ with sync_playwright() as p:
             h1: (document.querySelector('h1')||{}).innerText,
             count: (document.getElementById('count')||{}).innerText,
             dup: document.querySelectorAll('#list .card').length,
-            title: document.title })""")
+            title: document.title,
+            food: (document.body.innerText.includes('맛집') || document.body.innerHTML.includes('data-tier="food"')) })""")
         pg.screenshot(path=f'{OUT}/live-{tag}-top.png')
         if tag == '390':
-            for name in ('clinic', 'mart', 'food', 'park', 'kids', 'events'):
+            for name in ('clinic', 'mart', 'park', 'kids', 'events'):
                 pg.click(f'.tab[data-tier="{name}"]')
                 pg.wait_for_timeout(450)
                 res['tabs'][name] = pg.evaluate("() => ({count: document.querySelector('#count').innerText, cards: document.querySelectorAll('#list .card').length})")

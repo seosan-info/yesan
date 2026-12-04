@@ -6,6 +6,13 @@ SRC = 'work-littly/dangjincity/index.html'
 OUT = 'work/naepo/yesan/index.html'
 D = json.load(open('work/naepo/yesan/data.json', encoding='utf-8'))
 
+_n_clinic = sum(1 for x in D['places'] if x['cat'] in ('clinic', 'pharm'))
+_n_mart = sum(1 for x in D['places'] if x['cat'] == 'mart')
+_n_park = len(D['parks'])
+_n_kid = len(D['kids'])
+_n_event = len(D['events'])
+_n_total = _n_clinic + _n_mart + _n_park + _n_kid
+
 s = open(SRC, encoding='utf-8').read()
 
 
@@ -36,21 +43,21 @@ def replace_const(src, name, value_text):
 
 
 # ── 1. head ───────────────────────────────────────────────
-s = s.replace('<title>당진 시내권 생활정보 | 병원·약국·마트·맛집·놀이터 220곳 · 축제·공연 33건</title>',
-              '<title>예산 생활정보 | 삽교(내포)·예산읍 병원·약국·마트·맛집 243곳 · 나들이·축제·버스</title>')
-s = re.sub(r'<title>[^<]*</title>', '<title>예산 생활정보 | 삽교(내포)·예산읍 병원·약국·마트·맛집 243곳 · 나들이·축제·버스</title>', s, count=1)
+TITLE = '예산 생활정보 | 삽교(내포)·예산읍 병원·약국·마트 %d곳 · 나들이·축제·버스' % _n_total
+s = re.sub(r'<title>[^<]*</title>', '<title>' + TITLE + '</title>', s, count=1)
 
 DESC = ('충남 예산군 삽교읍(내포 예산권)과 예산읍 생활 정보를 한 장에. '
-        '병의원·약국 103곳, 마트·시장·편의점 28곳, 맛집·카페 112곳, 공원·놀이터·키즈카페 22곳, '
-        '예당호 출렁다리·수덕사·황새공원 등 나들이 16곳, 겨울 축제·공연 4건, '
-        '농어촌버스·시외버스·장항선 예산역·삽교역 시간표까지 2026년 12월 4일 기준으로 정리했습니다.')
+        '병의원·약국 %d곳, 마트·시장 %d곳, 공원·놀이터·키즈카페 %d곳, '
+        '예당호 출렁다리·수덕사·황새공원 등 나들이 %d곳, 겨울 축제·공연 %d건, '
+        '농어촌버스·시외버스·장항선 예산역·삽교역 시간표까지 2026년 12월 4일 기준으로 정리했습니다.'
+        % (_n_clinic, _n_mart, _n_park, _n_kid, _n_event))
 s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + DESC + '">', s, count=1)
 s = s.replace('https://seosan-info.github.io/dangjincity/', 'https://seosan-info.github.io/yesan/')
 s = s.replace('당진 시내권 생활정보', '예산 생활정보')
 s = s.replace('당진 시내권', '예산')
-s = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="예산 생활정보 한 장 — 삽교·예산읍 병원·마트·맛집부터 나들이·버스까지">', s, count=1)
+s = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="예산 생활정보 한 장 — 삽교·예산읍 병원·마트부터 나들이·버스까지">', s, count=1)
 s = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + DESC + '">', s, count=1)
-s = re.sub(r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="예산 생활정보 한 장 — 삽교·예산읍 병원·마트·맛집부터 나들이·버스까지">', s, count=1)
+s = re.sub(r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="예산 생활정보 한 장 — 삽교·예산읍 병원·마트부터 나들이·버스까지">', s, count=1)
 s = re.sub(r'<meta name="twitter:description" content="[^"]*">', '<meta name="twitter:description" content="' + DESC + '">', s, count=1)
 s = s.replace('<meta name="theme-color" content="#f5f6f2">', '<meta name="theme-color" content="#f5f6f2">')
 # 앱 이름·아이콘 설명
@@ -72,7 +79,7 @@ hero_new = '''<div class="hero-cta">
       '''
 s = s[:hero_old_start] + hero_new + s[hero_old_end:]
 
-s = s.replace('placeholder="나들이·지역·연령 검색"', 'placeholder="이름·진료과·메뉴·지역 검색"')
+s = s.replace('placeholder="나들이·지역·연령 검색"', 'placeholder="이름·진료과·지역 검색"')
 
 # 동네 필터 (검색창과 큰 분류 사이)
 s = s.replace('''    <div class="tabs" id="tabs" role="tablist" aria-label="큰 분류"></div>''',
@@ -121,10 +128,6 @@ TIERS = [
     {'id': 'mart', 'label': '🛒 마트·시장', 'sm': '🛒 마트·시장', 'icon': 'mart', 'cat': 'mart',
      'subs': [['대형마트·슈퍼', '대형마트·슈퍼'], ['동네마트·식자재', '동네마트·식자재'],
               ['전통시장', '전통시장'], ['편의점', '편의점']]},
-    {'id': 'food', 'label': '🍚 맛집·카페', 'sm': '🍚 맛집·카페', 'icon': 'korean', 'cat': 'food',
-     'subs': [['한식', '한식'], ['국밥·면·분식', '국밥·면·분식'], ['고기·구이', '고기·구이'],
-              ['닭·오리', '닭·오리'], ['중식', '중식'], ['일식·회', '일식·회'], ['양식·피자', '양식·피자'],
-              ['치킨', '치킨'], ['카페·디저트', '카페·디저트'], ['베이커리', '베이커리'], ['호프·주점', '호프·주점']]},
     {'id': 'park', 'label': '🛝 놀이터·키즈', 'sm': '🛝 놀이터·키즈', 'icon': 'park', 'cat': 'park',
      'subs': [['놀이터·공원', '놀이터·공원'], ['키즈카페', '키즈카페']]},
     {'id': 'kids', 'label': '🚗 나들이·명소', 'sm': '🚗 나들이·명소', 'icon': 'kids', 'cat': 'kids',
@@ -142,18 +145,16 @@ GROUP_TITLE = {
     'clinic': '병원 · 의원', 'pharm': '약국',
     'mart_big': '대형마트 · 슈퍼', 'mart_small': '동네마트 · 식자재',
     'mart_market': '전통시장', 'mart_cvs': '편의점',
-    'food': '맛집 · 카페',
     'park_play': '근린공원 · 놀이터', 'park_kids': '키즈카페 · 실내놀이터',
     '예산': '예산군 안 나들이 · 명소', '1h': '차로 1시간 이내 나들이',
 }
 s = replace_const(s, 'GROUP_TITLE', json.dumps(GROUP_TITLE, ensure_ascii=False))
 
 BLOCKS = {
-    'all': ['clinic', 'pharm', 'mart_big', 'mart_small', 'mart_market', 'mart_cvs', 'food',
+    'all': ['clinic', 'pharm', 'mart_big', 'mart_small', 'mart_market', 'mart_cvs',
             'park_play', 'park_kids', '예산', '1h'],
     'clinic': ['clinic', 'pharm'],
     'mart': ['mart_big', 'mart_small', 'mart_market', 'mart_cvs'],
-    'food': ['food'],
     'park': ['park_play', 'park_kids'],
     'kids': ['예산', '1h'],
     'events': [], 'bus': [],
@@ -167,7 +168,6 @@ META = {
     'mart_small': {'c': '#5f6b46', 'tint': '#f0f2e8', 'icon': 'mart'},
     'mart_market': {'c': '#a97512', 'tint': '#fbf2dd', 'icon': 'building'},
     'mart_cvs': {'c': '#5d7a3c', 'tint': '#eff4e7', 'icon': 'cvs'},
-    'food': {'c': '#a9512b', 'tint': '#fbece4', 'icon': 'korean'},
     'park_play': {'c': '#3f7f4f', 'tint': '#eaf3ec', 'icon': 'park'},
     'park_kids': {'c': '#7a5a2f', 'tint': '#f4efe5', 'icon': 'kids'},
     'kids': {'c': '#4b6b7a', 'tint': '#ecf2f4', 'icon': 'kids'},
@@ -186,7 +186,7 @@ s = s.replace("const state = { tier:'kids', sub:'all', evm:'all', evt:'all', q:'
               "const state = { tier:'all', sub:'all', evm:'all', evt:'all', q:'', pos:null, town:'all' };")
 
 s = s.replace("""  if (tier === 'clinic' || tier === 'mart' || tier === 'park') return o.sub === sub;""",
-              """  if (tier === 'clinic' || tier === 'mart' || tier === 'park' || tier === 'food') return o.sub === sub;""")
+              """  if (tier === 'clinic' || tier === 'mart' || tier === 'park') return o.sub === sub;""")
 
 s = s.replace("""  if (key === '1h' || key === '2h'){
     return KIDS.filter(k => k.band === key && inSub(k, tier, state.sub) && matchQ(k));
@@ -212,7 +212,6 @@ s = s.replace("""  el.q.placeholder = id === 'fav' ? '즐겨찾기에서 검색'
               """  el.q.placeholder = id === 'fav' ? '즐겨찾기에서 검색'
     : id === 'events' ? '축제·공연·지역 검색'
     : id === 'kids' ? '나들이·지역·연령 검색'
-    : id === 'food' ? '이름·메뉴·동네 검색'
     : '이름·진료과·지역 검색';
   const tr = document.getElementById('townrow');
   if (tr) tr.style.display = (id === 'bus' || id === 'events' || id === 'fav') ? 'none' : '';""")
@@ -315,18 +314,7 @@ s = s.replace("""  if (state.tier === 'bus'){
 s = s.replace("const where = state.tier === 'all' ? '' : `<span class=\"where\">${t.label}${subLabel ? ' · ' + subLabel : ''}</span> `;",
               "const where = state.tier === 'all' ? '' : `<span class=\"where\">${t.label.replace(/^[^가-힣]+/, '')}${subLabel ? ' · ' + subLabel : ''}</span> `;")
 s = s.replace("<dt>${isPark ? '이용' : '영업'}</dt>", "<dt>${isPark ? '이용' : ((p.cat === 'clinic' || p.cat === 'pharm') ? '진료' : '영업')}</dt>")
-s = s.replace('243곳', '281곳')
 
-# ── 7. 수록 건수 표기를 데이터에서 계산 ───────────────────
-_n_clinic = sum(1 for x in D['places'] if x['cat'] in ('clinic', 'pharm'))
-_n_mart = sum(1 for x in D['places'] if x['cat'] == 'mart')
-_n_food = sum(1 for x in D['places'] if x['cat'] == 'food')
-_n_park = len(D['parks'])
-_n_kid = len(D['kids'])
-_n_total = _n_clinic + _n_mart + _n_food + _n_park + _n_kid
-s = re.sub(r'281곳', f'{_n_total}곳', s)
-s = re.sub(r'병의원·약국 103곳, 마트·시장·편의점 28곳, 맛집·카페 112곳, 공원·놀이터·키즈카페 22곳, 예당호 출렁다리·수덕사·황새공원 등 나들이 16곳',
-           f'병의원·약국 {_n_clinic}곳, 마트·시장 {_n_mart}곳, 맛집·카페 {_n_food}곳, 공원·놀이터·키즈카페 {_n_park}곳, 예당호 출렁다리·수덕사·황새공원 등 나들이 {_n_kid}곳', s)
 i = s.rindex('</script>')
 s = s[:i] + EXTRA_JS + '\n' + s[i:]
 
