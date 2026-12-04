@@ -1,0 +1,240 @@
+{
+ "390": {
+  "label": "390",
+  "routes": 38,
+  "kakao_links": 38,
+  "kakao_sample": [
+   "https://map.kakao.com/?map_type=TYPE_MAP&mode=bus&urlLevel=10&q=%EC%98%88%EC%82%B0%20544-2%EB%B2%88%EB%B2%84%EC%8A%A4",
+   "https://map.kakao.com/?map_type=TYPE_MAP&mode=bus&urlLevel=10&q=%EC%98%88%EC%82%B0%20545-4%EB%B2%88%EB%B2%84%EC%8A%A4",
+   "https://map.kakao.com/?map_type=TYPE_MAP&mode=bus&urlLevel=10&q=%EC%98%88%EC%82%B0%20530%EB%B2%88%EB%B2%84%EC%8A%A4"
+  ],
+  "kakao_bad": [],
+  "search_count": 2,
+  "all_stops": 9,
+  "hubs": [
+   "예산종합터미널",
+   "쌍송정류장",
+   "예산역"
+  ],
+  "modals": [
+   {
+    "hub": "예산종합터미널",
+    "modal": true,
+    "title": "예산종합터미널",
+    "map_tiles": 6,
+    "links": [
+     "https://map.kakao.com/link/map/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90,36.694515,126.832361",
+     "https://map.kakao.com/link/to/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90,36.694515,126.832361",
+     "https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90%20%EC%A0%95%EB%A5%98%EC%9E%A5"
+    ],
+    "arr_box": true,
+    "arr_text": "실시간 도착 | 01:47 기준 | 지금 도착 예정인 버스가 없습니다. 운행 시간(첫차~막차)이 아니거나 배차 대기 중입니다. |  | 국토부 TAGO 예산군 농어촌버스 · 30초마다 갱신",
+    "arr_items": 1
+   },
+   {
+    "hub": "쌍송정류장",
+    "modal": true,
+    "title": "쌍송버스정류장공중화장실",
+    "map_tiles": 6,
+    "links": [
+     "https://map.kakao.com/link/map/%EC%8C%8D%EC%86%A1%EB%B2%84%EC%8A%A4%EC%A0%95%EB%A5%98%EC%9E%A5%EA%B3%B5%EC%A4%91%ED%99%94%EC%9E%A5%EC%8B%A4,36.6805655,126.8514923",
+     "https://map.kakao.com/link/to/%EC%8C%8D%EC%86%A1%EB%B2%84%EC%8A%A4%EC%A0%95%EB%A5%98%EC%9E%A5%EA%B3%B5%EC%A4%91%ED%99%94%EC%9E%A5%EC%8B%A4,36.6805655,126.8514923",
+     "https://map.naver.com/p/search/%EC%8C%8D%EC%86%A1%EB%B2%84%EC%8A%A4%EC%A0%95%EB%A5%98%EC%9E%A5%EA%B3%B5%EC%A4%91%ED%99%94%EC%9E%A5%EC%8B%A4%20%EC%A0%95%EB%A5%98%EC%9E%A5"
+    ],
+    "arr_box": true,
+    "arr_text": "실시간 도착 | 01:47 기준 | 지금 도착 예정인 버스가 없습니다. 운행 시간(첫차~막차)이 아니거나 배차 대기 중입니다. |  | 국토부 TAGO 예산군 농어촌버스 · 30초마다 갱신",
+    "arr_items": 1
+   },
+   {
+    "hub": "예산역",
+    "modal": true,
+    "title": "예산역 장항선",
+    "map_tiles": 6,
+    "links": [
+     "https://map.kakao.com/link/map/%EC%98%88%EC%82%B0%EC%97%AD%20%EC%9E%A5%ED%95%AD%EC%84%A0,36.6867258,126.8288869",
+     "https://map.kakao.com/link/to/%EC%98%88%EC%82%B0%EC%97%AD%20%EC%9E%A5%ED%95%AD%EC%84%A0,36.6867258,126.8288869",
+     "https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EC%97%AD%20%EC%9E%A5%ED%95%AD%EC%84%A0%20%EC%A0%95%EB%A5%98%EC%9E%A5"
+    ],
+    "arr_box": true,
+    "arr_text": "실시간 도착 | 01:47 기준 | 지금 도착 예정인 버스가 없습니다. 운행 시간(첫차~막차)이 아니거나 배차 대기 중입니다. |  | 국토부 TAGO 예산군 농어촌버스 · 30초마다 갱신",
+    "arr_items": 1
+   }
+  ],
+  "row_modal": {
+   "open": true,
+   "arr_items": 1,
+   "arr_text": "실시간 도착 | 01:47 기준 | 지금 도착 예정인 버스가 없습니다. 운행 시간(첫차~막차)이 아니거나 배차 대기 중입니다. |  | 국토부 TAGO 예산군 농어촌버스 · 30초마다 갱신"
+  },
+  "inter": {
+   "cards": 8,
+   "book_links": [
+    {
+     "t": "예매하기",
+     "h": "https://www.bustago.or.kr/newweb/kr/ticket/ticket.do"
+    },
+    {
+     "t": "예매하기",
+     "h": "https://www.bustago.or.kr/newweb/kr/ticket/ticket.do"
+    },
+    {
+     "t": "예매하기",
+     "h": "https://www.bustago.or.kr/newweb/kr/ticket/ticket.do"
+    },
+    {
+     "t": "예매하기",
+     "h": "https://www.bustago.or.kr/newweb/kr/ticket/ticket.do"
+    },
+    {
+     "t": "예매하기",
+     "h": "https://www.bustago.or.kr/newweb/kr/ticket/ticket.do"
+    },
+    {
+     "t": "코레일 예매",
+     "h": "https://www.letskorail.com/"
+    },
+    {
+     "t": "코레일 예매",
+     "h": "https://www.letskorail.com/"
+    },
+    {
+     "t": "코레일 예매",
+     "h": "https://www.letskorail.com/"
+    }
+   ],
+   "meta": [
+    "약 2시간 · 하루 4회",
+    "약 2시간 10분 · 하루 2회",
+    "약 2시간 · 하루 5회",
+    "약 1시간 10~50분 · 일부 시각만 표시",
+    "약 2시간 · 일부 시각만 표시",
+    "무궁화 8,300원 · ITX-새마을 12,300원 · 무궁화 1시간 51~2시간 1분 · ITX-새마을 1시간 46~52분",
+    "무궁화 8,800원 · 새마을 13,100원 · 약 2시간",
+    "무궁화 2,600원 · ITX-마음·새마을 4,800원 · 6~9분"
+   ],
+   "countbar": ""
+  },
+  "inter_search_seoul": 3,
+  "console_errors": [],
+  "pageerrors": [],
+  "http_failed": []
+ },
+ "desktop": {
+  "label": "desktop",
+  "routes": 38,
+  "kakao_links": 38,
+  "kakao_sample": [
+   "https://map.kakao.com/?map_type=TYPE_MAP&mode=bus&urlLevel=10&q=%EC%98%88%EC%82%B0%20544-2%EB%B2%88%EB%B2%84%EC%8A%A4",
+   "https://map.kakao.com/?map_type=TYPE_MAP&mode=bus&urlLevel=10&q=%EC%98%88%EC%82%B0%20545-4%EB%B2%88%EB%B2%84%EC%8A%A4",
+   "https://map.kakao.com/?map_type=TYPE_MAP&mode=bus&urlLevel=10&q=%EC%98%88%EC%82%B0%20530%EB%B2%88%EB%B2%84%EC%8A%A4"
+  ],
+  "kakao_bad": [],
+  "search_count": 2,
+  "all_stops": 9,
+  "hubs": [
+   "예산종합터미널",
+   "쌍송정류장",
+   "예산역"
+  ],
+  "modals": [
+   {
+    "hub": "예산종합터미널",
+    "modal": true,
+    "title": "예산종합터미널",
+    "map_tiles": 6,
+    "links": [
+     "https://map.kakao.com/link/map/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90,36.694515,126.832361",
+     "https://map.kakao.com/link/to/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90,36.694515,126.832361",
+     "https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90%20%EC%A0%95%EB%A5%98%EC%9E%A5"
+    ],
+    "arr_box": true,
+    "arr_text": "실시간 도착 | 01:47 기준 | 지금 도착 예정인 버스가 없습니다. 운행 시간(첫차~막차)이 아니거나 배차 대기 중입니다. |  | 국토부 TAGO 예산군 농어촌버스 · 30초마다 갱신",
+    "arr_items": 1
+   },
+   {
+    "hub": "쌍송정류장",
+    "modal": true,
+    "title": "쌍송버스정류장공중화장실",
+    "map_tiles": 9,
+    "links": [
+     "https://map.kakao.com/link/map/%EC%8C%8D%EC%86%A1%EB%B2%84%EC%8A%A4%EC%A0%95%EB%A5%98%EC%9E%A5%EA%B3%B5%EC%A4%91%ED%99%94%EC%9E%A5%EC%8B%A4,36.6805655,126.8514923",
+     "https://map.kakao.com/link/to/%EC%8C%8D%EC%86%A1%EB%B2%84%EC%8A%A4%EC%A0%95%EB%A5%98%EC%9E%A5%EA%B3%B5%EC%A4%91%ED%99%94%EC%9E%A5%EC%8B%A4,36.6805655,126.8514923",
+     "https://map.naver.com/p/search/%EC%8C%8D%EC%86%A1%EB%B2%84%EC%8A%A4%EC%A0%95%EB%A5%98%EC%9E%A5%EA%B3%B5%EC%A4%91%ED%99%94%EC%9E%A5%EC%8B%A4%20%EC%A0%95%EB%A5%98%EC%9E%A5"
+    ],
+    "arr_box": true,
+    "arr_text": "실시간 도착 | 01:47 기준 | 지금 도착 예정인 버스가 없습니다. 운행 시간(첫차~막차)이 아니거나 배차 대기 중입니다. |  | 국토부 TAGO 예산군 농어촌버스 · 30초마다 갱신",
+    "arr_items": 1
+   },
+   {
+    "hub": "예산역",
+    "modal": true,
+    "title": "예산역 장항선",
+    "map_tiles": 12,
+    "links": [
+     "https://map.kakao.com/link/map/%EC%98%88%EC%82%B0%EC%97%AD%20%EC%9E%A5%ED%95%AD%EC%84%A0,36.6867258,126.8288869",
+     "https://map.kakao.com/link/to/%EC%98%88%EC%82%B0%EC%97%AD%20%EC%9E%A5%ED%95%AD%EC%84%A0,36.6867258,126.8288869",
+     "https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EC%97%AD%20%EC%9E%A5%ED%95%AD%EC%84%A0%20%EC%A0%95%EB%A5%98%EC%9E%A5"
+    ],
+    "arr_box": true,
+    "arr_text": "실시간 도착 | 01:47 기준 | 지금 도착 예정인 버스가 없습니다. 운행 시간(첫차~막차)이 아니거나 배차 대기 중입니다. |  | 국토부 TAGO 예산군 농어촌버스 · 30초마다 갱신",
+    "arr_items": 1
+   }
+  ],
+  "row_modal": {
+   "open": true,
+   "arr_items": 1,
+   "arr_text": "실시간 도착 | 01:47 기준 | 지금 도착 예정인 버스가 없습니다. 운행 시간(첫차~막차)이 아니거나 배차 대기 중입니다. |  | 국토부 TAGO 예산군 농어촌버스 · 30초마다 갱신"
+  },
+  "inter": {
+   "cards": 8,
+   "book_links": [
+    {
+     "t": "예매하기",
+     "h": "https://www.bustago.or.kr/newweb/kr/ticket/ticket.do"
+    },
+    {
+     "t": "예매하기",
+     "h": "https://www.bustago.or.kr/newweb/kr/ticket/ticket.do"
+    },
+    {
+     "t": "예매하기",
+     "h": "https://www.bustago.or.kr/newweb/kr/ticket/ticket.do"
+    },
+    {
+     "t": "예매하기",
+     "h": "https://www.bustago.or.kr/newweb/kr/ticket/ticket.do"
+    },
+    {
+     "t": "예매하기",
+     "h": "https://www.bustago.or.kr/newweb/kr/ticket/ticket.do"
+    },
+    {
+     "t": "코레일 예매",
+     "h": "https://www.letskorail.com/"
+    },
+    {
+     "t": "코레일 예매",
+     "h": "https://www.letskorail.com/"
+    },
+    {
+     "t": "코레일 예매",
+     "h": "https://www.letskorail.com/"
+    }
+   ],
+   "meta": [
+    "약 2시간 · 하루 4회",
+    "약 2시간 10분 · 하루 2회",
+    "약 2시간 · 하루 5회",
+    "약 1시간 10~50분 · 일부 시각만 표시",
+    "약 2시간 · 일부 시각만 표시",
+    "무궁화 8,300원 · ITX-새마을 12,300원 · 무궁화 1시간 51~2시간 1분 · ITX-새마을 1시간 46~52분",
+    "무궁화 8,800원 · 새마을 13,100원 · 약 2시간",
+    "무궁화 2,600원 · ITX-마음·새마을 4,800원 · 6~9분"
+   ],
+   "countbar": ""
+  },
+  "inter_search_seoul": 3,
+  "console_errors": [],
+  "pageerrors": [],
+  "http_failed": []
+ }
+}
