@@ -2259,9 +2259,10 @@ function scrollListTop(){
   if (tb.getBoundingClientRect().top > stick + 1) return;
   const de = document.documentElement, keep = de.style.scrollBehavior;
   de.style.scrollBehavior = 'auto';
-  window.scrollTo(0, 0);
+  void de.offsetHeight;  /* 스타일을 지금 반영 — 미루면 html 의 scroll-behavior:smooth 가 그대로 먹어 부드럽게 흘러간다 */
+  window.scrollTo({ top: 0, behavior: 'auto' });
   const y = Math.round(tb.getBoundingClientRect().top);
-  if (y > stick) window.scrollTo(0, y);
+  if (y > stick) window.scrollTo({ top: y, behavior: 'auto' });
   de.style.scrollBehavior = keep;
 }
 
