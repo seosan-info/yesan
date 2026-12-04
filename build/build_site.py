@@ -97,7 +97,7 @@ function renderBus(){ if (state.sub === 'inter') renderInter(); else renderCity(
 
 function renderCity(){
   const rows = BUS.city || [];
-  el.count.innerHTML = `<b>${rows.length}</b>개 노선 <span class="where">예산교통 농어촌버스 · 예산종합터미널 출발</span>`;
+  el.count.innerHTML = `<b>${rows.length}</b>개 노선 <span class="where">· 예산종합터미널 출발</span>`;
   const cards = rows.map(r => {
     const times = (r.times || []).map(t => `<span class="tt">${t}</span>`).join('');
     const dest = String(r.dest || '').split('.').filter(Boolean).join(' · ');
@@ -164,14 +164,13 @@ function bstopPaint(){
     box.innerHTML = '<p class="nstop-empty">‘' + bstopEsc(BSTOP.q) + '’ 이름의 정류장이 없습니다. 다른 낱말로 찾아보세요.</p>';
     return;
   }
-  box.innerHTML = '<ul class="nstop-grid" style="list-style:none;padding:0;margin:0">' + list.map(s => {
+  box.innerHTML = '<ul class="bstops">' + list.map(s => {
     const hub = BSTOP_HUB.indexOf(s.name) > -1;
-    return '<li style="margin:0"><article class="ndir">'
-      + '<header><button type="button" class="ndir-nm" data-stop-map data-nm="' + bstopEsc(s.naver_name || s.name) + '" data-no="' + bstopEsc(s.no || '') + '"'
-      + ' data-lat="' + (s.lat == null ? '' : s.lat) + '" data-lng="' + (s.lng == null ? '' : s.lng) + '" title="정류장 위치 보기">'
-      + bstopEsc(s.name) + '</button>' + (hub ? '<span class="ndir-dir">거점</span>' : '') + '</header>'
-      + '<p class="nfoot" style="margin:6px 0 0">' + bstopEsc(s.addr || '') + '</p>'
-      + '</article></li>';
+    return '<li><span class="bsn">' + bstopEsc(s.name) + (hub ? '<i>거점</i>' : '') + '</span>'
+      + '<span class="bsa">' + bstopEsc(String(s.addr || '').replace(/^충청남도 예산군 /, '')) + '</span>'
+      + '<button type="button" class="bsgo" data-stop-map data-nm="' + bstopEsc(s.naver_name || s.name) + '" data-no="' + bstopEsc(s.no || '') + '"'
+      + ' data-lat="' + (s.lat == null ? '' : s.lat) + '" data-lng="' + (s.lng == null ? '' : s.lng) + '"'
+      + ' aria-label="' + bstopEsc(s.name) + ' 위치 지도 보기">지도</button></li>';
   }).join('') + '</ul>';
 }
 function bstopBind(){
@@ -271,7 +270,16 @@ def build():
     s = rep_re(s, r'      <div class="hero-cta">.*?\n      </div>\n', HERO_HTML, 'hero cta', re.S)
 
     # ── 동네 필터 ────────────────────────────────────────────
-    s = rep(s, '</style>\n</head>', TOWN_CSS + '</head>', 'town css')
+    s = rep(s, '</style>\n</head>', '.count{word-break:keep-all}\n.upd{font-size:11.2px}\n'
+            + '.bstops{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}'
+            + '.bstops li{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line2)}'
+            + '.bstops li:last-child{border-bottom:0}'
+            + '.bstops .bsn{font-size:13.6px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}'
+            + '.bstops .bsn i{font-style:normal;margin-left:5px;font-size:10.5px;font-weight:700;color:var(--green);background:var(--green-s);border-radius:999px;padding:2px 6px}'
+            + '.bstops .bsa{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.6px;color:var(--muted)}'
+            + '.bstops .bsgo{flex:0 0 auto;appearance:none;border:1px solid var(--green-l);background:#fff;color:var(--green);font:inherit;font-size:11.8px;font-weight:750;padding:5px 10px;border-radius:8px;cursor:pointer}'
+            + '.bstops .bsgo:hover{background:var(--green-s)}'
+            + TOWN_CSS + '</head>', 'town css')
     s = rep(s, '    <div class="tabs" id="tabs" role="tablist" aria-label="큰 분류"></div>\n',
             '    <div class="tabs" id="tabs" role="tablist" aria-label="큰 분류"></div>\n' + TOWN_HTML, 'town html')
 
