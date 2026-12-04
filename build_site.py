@@ -312,7 +312,8 @@ function scrollListTop(){
   void de.offsetHeight;  /* 스타일을 지금 반영 — 미루면 html 의 scroll-behavior:smooth 가 그대로 먹어 부드럽게 흘러간다 */
   window.scrollTo({ top: 0, behavior: 'auto' });
   const y = Math.round(tb.getBoundingClientRect().top);
-  if (y > stick) window.scrollTo({ top: y, behavior: 'auto' });
+  /* 툴바는 top:stick 에 붙어 있으니 그만큼 빼야 목록 첫 줄이 툴바 밑에 가리지 않는다 */
+  if (y > stick) window.scrollTo({ top: y - stick, behavior: 'auto' });
   de.style.scrollBehavior = keep;
 }"""
 assert s.count(_SCROLL_OLD) == 1, 'scroll fix target not found: %d' % s.count(_SCROLL_OLD)
