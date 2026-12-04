@@ -23,7 +23,7 @@
      "🌙 야간진료13",
      "🗓 일·공휴일 진료9"
     ],
-    "listH": 32749,
+    "listH": 32647,
     "overflow": false
    },
    {
@@ -116,14 +116,14 @@
    },
    {
     "tab": "bus",
-    "count": "38개 노선 예산교통 농어촌버스 · 예산종합터미널 출발",
+    "count": "38개 노선 · 예산종합터미널 출발",
     "cards": 38,
     "groups": 1,
     "subs": [
      "시내버스38",
      "시외·고속·기차8"
     ],
-    "listH": 10280,
+    "listH": 10007,
     "overflow": false
    },
    {
@@ -149,11 +149,11 @@
   "deal_map_single": "네이버지도|https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%B6%A9%EB%82%A8%EC%98%88%EC%82%B0%EC%A0%90%20%EC%98%88%EC%82%B0",
   "bus": {
    "cards": 38,
-   "stops": 9,
+   "stops": 0,
    "hub": 3,
-   "count": "38개 노선 예산교통 농어촌버스 · 예산종합터미널 출발"
+   "count": "38개 노선 · 예산종합터미널 출발"
   },
-  "bus_search": 2,
+  "bus_search": 0,
   "smodal_open": true,
   "errors_after": []
  },
@@ -181,7 +181,7 @@
      "🌙 야간진료13",
      "🗓 일·공휴일 진료9"
     ],
-    "listH": 34489,
+    "listH": 34387,
     "overflow": false
    },
    {
@@ -274,14 +274,14 @@
    },
    {
     "tab": "bus",
-    "count": "38개 노선 예산교통 농어촌버스 · 예산종합터미널 출발",
+    "count": "38개 노선 · 예산종합터미널 출발",
     "cards": 38,
     "groups": 1,
     "subs": [
      "시내버스38",
      "시외·고속·기차8"
     ],
-    "listH": 10406,
+    "listH": 10133,
     "overflow": false
    },
    {
@@ -307,11 +307,11 @@
   "deal_map_single": "네이버지도|https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%B6%A9%EB%82%A8%EC%98%88%EC%82%B0%EC%A0%90%20%EC%98%88%EC%82%B0",
   "bus": {
    "cards": 38,
-   "stops": 9,
+   "stops": 0,
    "hub": 3,
-   "count": "38개 노선 예산교통 농어촌버스 · 예산종합터미널 출발"
+   "count": "38개 노선 · 예산종합터미널 출발"
   },
-  "bus_search": 2,
+  "bus_search": 0,
   "smodal_open": true,
   "errors_after": []
  },
@@ -339,7 +339,7 @@
      "🌙 야간진료13",
      "🗓 일·공휴일 진료9"
     ],
-    "listH": 12233,
+    "listH": 12153,
     "overflow": false
    },
    {
@@ -432,14 +432,14 @@
    },
    {
     "tab": "bus",
-    "count": "38개 노선 예산교통 농어촌버스 · 예산종합터미널 출발",
+    "count": "38개 노선 · 예산종합터미널 출발",
     "cards": 38,
     "groups": 1,
     "subs": [
      "시내버스38",
      "시외·고속·기차8"
     ],
-    "listH": 4043,
+    "listH": 4091,
     "overflow": false
    },
    {
@@ -465,11 +465,11 @@
   "deal_map_single": "네이버지도|https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%B6%A9%EB%82%A8%EC%98%88%EC%82%B0%EC%A0%90%20%EC%98%88%EC%82%B0",
   "bus": {
    "cards": 38,
-   "stops": 9,
+   "stops": 0,
    "hub": 3,
-   "count": "38개 노선 예산교통 농어촌버스 · 예산종합터미널 출발"
+   "count": "38개 노선 · 예산종합터미널 출발"
   },
-  "bus_search": 2,
+  "bus_search": 0,
   "smodal_open": true,
   "errors_after": []
  }

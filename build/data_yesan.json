@@ -1317,13 +1317,7 @@
    "specs": [
     "치과"
    ],
-   "badges": [
-    {
-     "k": "check",
-     "t": "똑덕 정보 없음",
-     "s": ""
-    }
-   ],
+   "badges": [],
    "naver": "https://map.naver.com/p/search/%EA%B3%A0%EC%88%98%EC%B9%98%EA%B3%BC%20%EB%82%B4%ED%8F%AC%EC%8B%A0%EB%8F%84%EC%8B%9C%EC%A0%90%20%EC%98%88%EC%82%B0",
    "kakao": "https://place.map.kakao.com/959952989",
    "lat": 36.66532009,
@@ -1746,13 +1740,7 @@
    "specs": [
     "치과"
    ],
-   "badges": [
-    {
-     "k": "check",
-     "t": "똑덕 정보 없음",
-     "s": ""
-    }
-   ],
+   "badges": [],
    "naver": "https://map.naver.com/p/search/%ED%95%9C%EA%B8%B8%EC%B9%98%EA%B3%BC%ED%81%B4%EB%A6%AC%EB%8B%89%20%EC%98%88%EC%82%B0",
    "kakao": "https://place.map.kakao.com/9614290",
    "lat": 36.68186589,
@@ -2752,13 +2740,7 @@
    "specs": [
     "신경외과"
    ],
-   "badges": [
-    {
-     "k": "check",
-     "t": "똑덕 정보 없음",
-     "s": ""
-    }
-   ],
+   "badges": [],
    "naver": "https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%8B%A0%EA%B2%BD%EC%99%B8%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%98%88%EC%82%B0",
    "kakao": "https://place.map.kakao.com/1208143559",
    "lat": 36.67948313,

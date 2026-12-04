@@ -189,7 +189,8 @@ def build():
             sub = '전통시장'
         kak = str(p.get('kakao_id') or '')
         hx = hx_from_oh((panel.get(kak) or {}).get('open_hours')) or hx_from_text(p.get('hours'))
-        badges = [b for b in (p.get('badges') or []) if b.get('k') != 'off']
+        badges = [b for b in (p.get('badges') or [])
+                  if b.get('k') not in ('off', 'check') and '똑' not in (b.get('t') or '')]
         q = {
             'n': p['n'], 'g': g, 'sub': sub, 'addr': p['addr'],
             'jibun': fix_jibun(p.get('jibun')), 'tel': p.get('tel') or '',
