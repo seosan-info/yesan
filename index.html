@@ -3164,7 +3164,7 @@ document.addEventListener('click', e => {
 });
 
 /* ── 노선도 모달 (Leaflet) ── */
-let _routes = null, _map = null, _layer = null, _cur = null, _hasCourse = false;
+let _map = null, _layer = null, _cur = null, _hasCourse = false;
 const RM = { on:false, no:null };
 const bm = document.getElementById('bmodal');
 const bmTitle = document.getElementById('bmtitle');
@@ -3188,16 +3188,8 @@ function bmOpen(no){
   bmSub.textContent = '';
   bmStops.innerHTML = '<li><span class="sq"></span><span class="snm">정류장을 불러오는 중…</span><span class="sno"></span></li>';
   bmList.innerHTML = '';
-  loadRoutes().then(rs => {
-    const r = rs.routes.find(x => x.no === no);
-    if (!r) return bmDynRoute(no);
-    bmSub.textContent = r.type || '시내버스';
-    bmKakao.href = (r.k || ('https://map.kakao.com/?q=' + encodeURIComponent(no + '번버스 예산')));
-    if (r.cs.length > 1){
-      bmList.innerHTML = r.cs.map((c, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-course="${i}">${rlEsc(c.f)} → ${rlEsc(c.t)}</button>`).join('');
-    }
-    drawCourse(r, 0);
-  }).catch(() => { bmDynRoute(no); });
+  /* 예산은 정적 routes.json 없이 TAGO(34370)에서 바로 조회한다 — 없는 파일을 매번 찾던 404 제거 */
+  bmDynRoute(no);
 }
 /* 정적 routes.json에 없는 노선 → TAGO에서 정류장·방향을 즉석 조회 (111·732 등) */
 const BM_API = 'https://seosan-bus.aitalk-private.workers.dev/';
@@ -3250,10 +3242,6 @@ function bmReset(){
   if (RLOC.droute){ try { RLOC.droute.clearLayers(); } catch(e){} RLOC.droute = null; }
   RLOC.dynKey = null; RLOC.viewKey = null;
   if (_layer){ try { _layer.remove(); } catch(e){} _layer = null; }
-}
-function loadRoutes(){
-  if (_routes) return Promise.resolve(_routes);
-  return fetch('./routes.json', { cache: 'force-cache' }).then(r => r.json()).then(d => { _routes = d; return d; });
 }
 function drawCourse(r, idx){
   const c = r.cs[idx];
