@@ -207,6 +207,23 @@ def build():
             q['hx'] = hx
         places.append(q)
 
+    # 같은 주소·같은 전화가 두 이름으로 올라온 중복 정리 (2026-12-05 재점검)
+    #  · 현대슈퍼 / 현대할인마트 신례원점: 창신로 53, 041-334-3823 으로 동일.
+    #    네이버지도에 '현대할인마트 신례원점'(리뷰 218)이 영업 중으로 남아 있고
+    #    구글 지도는 '현대슈퍼'를 폐업으로 표시해 옛 이름 쪽을 뺀다.
+    DROP_NAMES = {'현대슈퍼'}
+    _seen = {}
+    _clean = []
+    for p in places:
+        key = (re.sub(r'\s+', '', p.get('addr') or ''), re.sub(r'\D', '', p.get('tel') or ''))
+        if p['n'] in DROP_NAMES:
+            continue
+        if key[1] and key in _seen:
+            continue
+        _seen[key] = p['n']
+        _clean.append(p)
+    places = _clean
+
     parks = []
     for p in d['parks']:
         parks.append({
@@ -319,7 +336,7 @@ def build():
         b = brand_src.get(bid)
         if not b:
             continue
-        stores = [s for s in v['stores'] if 'ATM' not in s['n']]
+        stores = [s for s in v['stores'] if 'ATM' not in s['n'] and not s['n'].startswith('동행복권판매점')]
         if not stores:
             continue
         stores.sort(key=lambda s: (s['town'] != '예산읍', s['n']))
@@ -328,13 +345,20 @@ def build():
         n = len(stores)
         areas = '예산읍' if all(s['town'] == '예산읍' for s in stores) else ('삽교읍' if all(s['town'] == '삽교(내포)' for s in stores) else '예산읍·삽교읍')
         desc = re.sub(r'^서산 시내권 [^.]*?\.\s*', '', b.get('desc', '')).strip()
+        # 서산 시내권 매장 사정이 붙어 온 문구는 예산에 맞지 않아 뺀다 (2026-12-05 재점검)
+        desc = desc.replace('※목요일 1+1 행사 제외 매장(성연 테크노밸리점만 온라인 1+1 진행). ', '')
         if not desc:
             desc = b.get('desc', '')
         nb = dict(b)
         ev2 = []
+        # 원자료에서 이미 404가 난 공식 링크 교체 (2026-12-05 실 클릭 확인)
+        URL_FIX = {
+            'https://order.banolimpizza.com/event': 'https://order.banolimpizza.com/event/list?eventStatus=ongoing',
+        }
         for e in (b.get('events') or []):
             e = dict(e)
             e['d'] = (e.get('d') or '').replace('(서산점·서산테크노밸리점 포함)', '(예산점 포함)')
+            e['u'] = URL_FIX.get(e.get('u'), e.get('u'))
             ev2.append(e)
         nb['events'] = ev2
         # 오늘(2026-12-05) 기준으로 이벤트가 끝난 브랜드는 '이벤트 중'에서 뺀다
@@ -358,7 +382,7 @@ def build():
             'tel': s['tel'], 'lat': s['lat'], 'lng': s['lng'],
             'kakao': s['kakao'], 'naver': s['naver'], 'town': s['town'],
         } for s in stores]
-        nb['desc'] = f'예산 {areas} {n}곳. {desc}'
+        nb['desc'] = f'{areas} {n}곳. {desc}'
         nb['note'] = (b.get('note') or '')
         nb['city'] = '예산'
         deals_brands.append(nb)

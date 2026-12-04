@@ -1,0 +1,2208 @@
+{
+ "390": {
+  "status": 200,
+  "overflow_top": {
+   "docW": 390,
+   "clientW": 390,
+   "bad": []
+  },
+  "tabs": [
+   {
+    "id": "clinic",
+    "label": "🏥 병의원·약국 103",
+    "num": "103"
+   },
+   {
+    "id": "mart",
+    "label": "🛒 마트·편의 25",
+    "num": "25"
+   },
+   {
+    "id": "fitness",
+    "label": "💪 운동·체육 50",
+    "num": "50"
+   },
+   {
+    "id": "park",
+    "label": "🛝 놀이터·키즈 22",
+    "num": "22"
+   },
+   {
+    "id": "kids",
+    "label": "🚗 나들이 16",
+    "num": "16"
+   },
+   {
+    "id": "events",
+    "label": "🎉 축제·공연 4",
+    "num": "4"
+   },
+   {
+    "id": "deal",
+    "label": "🎁 내주변할인 31",
+    "num": "31"
+   },
+   {
+    "id": "bus",
+    "label": "🚌 버스노선표",
+    "num": null
+   },
+   {
+    "id": "fav",
+    "label": "⭐ 즐겨찾기 0",
+    "num": "0"
+   }
+  ],
+  "tabs_detail": [
+   {
+    "id": "clinic",
+    "label": "🏥 병의원·약국 103",
+    "count": "🏥 병의원·약국 103곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 4
+    },
+    "overflow": {
+     "docW": 390,
+     "clientW": 390,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "소아청소년과",
+      "label": "소아청소년과 1",
+      "count": "🏥 병의원·약국 · 소아청소년과 1곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "내과·가정의학과",
+      "label": "내과·가정의학과 8",
+      "count": "🏥 병의원·약국 · 내과·가정의학과 8곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "이비인후과",
+      "label": "이비인후과 1",
+      "count": "🏥 병의원·약국 · 이비인후과 1곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "정형외과·외과",
+      "label": "정형외과·외과 6",
+      "count": "🏥 병의원·약국 · 정형외과·외과 6곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "산부인과",
+      "label": "산부인과 1",
+      "count": "🏥 병의원·약국 · 산부인과 1곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "피부과·비뇨기과·신경과",
+      "label": "피부과·비뇨기과·신경과 0",
+      "count": "🏥 병의원·약국 · 피부과·비뇨기과·신경과 0곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "일반의원",
+      "label": "일반의원 8",
+      "count": "🏥 병의원·약국 · 일반의원 8곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "치과",
+      "label": "치과 20",
+      "count": "🏥 병의원·약국 · 치과 20곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "한의원·한방",
+      "label": "한의원·한방 14",
+      "count": "🏥 병의원·약국 · 한의원·한방 14곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "안과·기타 전문과",
+      "label": "안과·기타 0",
+      "count": "🏥 병의원·약국 · 안과·기타 0곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "종합병원·응급",
+      "label": "종합병원·응급 3",
+      "count": "🏥 병의원·약국 · 종합병원·응급 3곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "약국",
+      "label": "약국 33",
+      "count": "🏥 병의원·약국 · 약국 33곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "night",
+      "label": "🌙 야간진료 13",
+      "count": "🏥 병의원·약국 · 🌙 야간진료 13곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "holiday",
+      "label": "🗓 일·공휴일 진료 9",
+      "count": "🏥 병의원·약국 · 🗓 일·공휴일 진료 9곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "mart",
+    "label": "🛒 마트·편의 25",
+    "count": "🛒 마트·편의 25곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 8
+    },
+    "overflow": {
+     "docW": 390,
+     "clientW": 390,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "대형마트·슈퍼",
+      "label": "대형마트·슈퍼 4",
+      "count": "🛒 마트·편의 · 대형마트·슈퍼 4곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "동네마트·식자재",
+      "label": "동네마트·식자재 17",
+      "count": "🛒 마트·편의 · 동네마트·식자재 17곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "전통시장",
+      "label": "전통시장 3",
+      "count": "🛒 마트·편의 · 전통시장 3곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "편의점",
+      "label": "편의점 1",
+      "count": "🛒 마트·편의 · 편의점 1곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "생활·편의",
+      "label": "생활·편의 0",
+      "count": "🛒 마트·편의 · 생활·편의 0곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "fitness",
+    "label": "💪 운동·체육 50",
+    "count": "💪 운동·체육 50곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 10
+    },
+    "overflow": {
+     "docW": 390,
+     "clientW": 390,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "공공체육·수영",
+      "label": "공공체육·수영 7",
+      "count": "💪 운동·체육 · 공공체육·수영 7곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "헬스·PT",
+      "label": "헬스·PT 17",
+      "count": "💪 운동·체육 · 헬스·PT 17곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "요가·필라테스",
+      "label": "요가·필라테스 7",
+      "count": "💪 운동·체육 · 요가·필라테스 7곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "골프",
+      "label": "골프 10",
+      "count": "💪 운동·체육 · 골프 10곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "태권도·무예",
+      "label": "태권도·무예 9",
+      "count": "💪 운동·체육 · 태권도·무예 9곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "park",
+    "label": "🛝 놀이터·키즈 22",
+    "count": "🛝 놀이터·키즈 22곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 4
+    },
+    "overflow": {
+     "docW": 390,
+     "clientW": 390,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "근린공원·놀이터",
+      "label": "근린공원·놀이터 17",
+      "count": "🛝 놀이터·키즈 · 근린공원·놀이터 17곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "키즈카페",
+      "label": "키즈카페 5",
+      "count": "🛝 놀이터·키즈 · 키즈카페 5곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "kids",
+    "label": "🚗 나들이 16",
+    "count": "🚗 나들이 16곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 4
+    },
+    "overflow": {
+     "docW": 390,
+     "clientW": 390,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "예산",
+      "label": "군내 11",
+      "count": "🚗 나들이 · 군내 11곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "1h",
+      "label": "1시간 내 5",
+      "count": "🚗 나들이 · 1시간 내 5곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "2h",
+      "label": "1~2시간 내 0",
+      "count": "🚗 나들이 · 1~2시간 내 0곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "indoor",
+      "label": "복합몰·실내 2",
+      "count": "🚗 나들이 · 복합몰·실내 2곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "events",
+    "label": "🎉 축제·공연 4",
+    "count": "4건을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 4
+    },
+    "overflow": {
+     "docW": 390,
+     "clientW": 390,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "축제·행사",
+      "label": "축제·행사 2",
+      "count": "축제·행사 2건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "공연",
+      "label": "공연 1",
+      "count": "공연 1건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "체험·프로그램",
+      "label": "체험·프로그램 1",
+      "count": "체험·프로그램 1건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "2026-12",
+      "label": "12월 3",
+      "count": "2026년 12월 · 체험·프로그램 1건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "2027-01",
+      "label": "1월 2",
+      "count": "2027년 1월 · 체험·프로그램 0건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "2027-02",
+      "label": "2월 1",
+      "count": "2027년 2월 · 체험·프로그램 0건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "deal",
+    "label": "🎁 내주변할인 31",
+    "count": "31개 브랜드 · 이벤트 중 31곳",
+    "cards": {
+     "cards": 0,
+     "groups": 2
+    },
+    "overflow": {
+     "docW": 390,
+     "clientW": 390,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "live",
+      "label": "🔥 이벤트 중 31",
+      "count": "🔥 이벤트 중 31개 브랜드 · 이벤트 중 31곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "cvs",
+      "label": "편의점 4",
+      "count": "편의점 4개 브랜드 · 이벤트 중 4곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "beauty",
+      "label": "뷰티·생활 2",
+      "count": "뷰티·생활 2개 브랜드 · 이벤트 중 2곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "cafe",
+      "label": "카페·빵·간식 9",
+      "count": "카페·빵·간식 9개 브랜드 · 이벤트 중 9곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "chicken",
+      "label": "버거·치킨·피자 15",
+      "count": "버거·치킨·피자 15개 브랜드 · 이벤트 중 15곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "mart",
+      "label": "마트 1",
+      "count": "마트 1개 브랜드 · 이벤트 중 1곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "deal": {
+     "brands": 1,
+     "whole_map": [
+      {
+       "t": "네이버지도 (지점 전체)",
+       "h": "https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EA%B5%B0%20%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8"
+      }
+     ],
+     "store_map_links": [
+      {
+       "t": "네이버",
+       "h": "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EC%98%88%EC%82%B0%EC%A0%90%20%EC%98%88%EC%82%B0"
+      },
+      {
+       "t": "카카오",
+       "h": "https://place.map.kakao.com/10858112"
+      },
+      {
+       "t": "네이버",
+       "h": "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EB%82%B4%ED%8F%AC%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8%EC%A0%90%20%EC%98%88%EC%82%B0"
+      },
+      {
+       "t": "카카오",
+       "h": "https://place.map.kakao.com/1476963317"
+      }
+     ]
+    },
+    "console_errors": []
+   },
+   {
+    "id": "bus",
+    "label": "🚌 버스노선표",
+    "count": "38개 노선 · 예산종합터미널 출발",
+    "cards": {
+     "cards": 0,
+     "groups": 5
+    },
+    "overflow": {
+     "docW": 390,
+     "clientW": 390,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "city",
+      "label": "시내버스 38",
+      "count": "38개 노선 · 예산종합터미널 출발",
+      "cards": {
+       "cards": 0,
+       "groups": 5
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "inter",
+      "label": "시외·고속·기차 8",
+      "count": "",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "bus": {
+     "city_rows": 38,
+     "first_route": "544-2번",
+     "kakao_bus_href": "https://map.kakao.com/?map_type=TYPE_MAP&mode=bus&urlLevel=10&q=%EC%98%88%EC%82%B0%20544-2%EB%B2%88%EB%B2%84%EC%8A%A4",
+     "stop_buttons": 9,
+     "modal_open": true,
+     "modal_title": "정류장 위치",
+     "modal_map_html_len": 4039,
+     "modal_img": [
+      "https://c.tile.openstreetmap.org/17/111714/51155.png",
+      "https://a.tile.openstreetmap.org/17/111714/51156.png"
+     ],
+     "modal_links": [
+      "http://127.0.0.1:8115/index.html#close",
+      "http://127.0.0.1:8115/index.html#",
+      "http://127.0.0.1:8115/index.html#",
+      "https://leafletjs.com/",
+      "https://www.openstreetmap.org/copyright",
+      "https://map.kakao.com/link/map/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90,36.694515,126.832361",
+      "https://map.kakao.com/link/to/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90,36.694515,126.832361",
+      "https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90%20%EC%A0%95%EB%A5%98%EC%9E%A5"
+     ],
+     "modal_closed": true
+    },
+    "console_errors": []
+   },
+   {
+    "id": "fav",
+    "label": "⭐ 즐겨찾기 0",
+    "count": "⭐ 즐겨찾기 0개 항목",
+    "cards": {
+     "cards": 0,
+     "groups": 1
+    },
+    "overflow": {
+     "docW": 390,
+     "clientW": 390,
+     "bad": []
+    },
+    "subs": [],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   }
+  ],
+  "search_dental": "🏥 병의원·약국 20곳이 검색되었습니다",
+  "console_errors": [],
+  "console_warnings": [],
+  "pageerrors": [],
+  "failed_requests": [],
+  "secs": 20.8
+ },
+ "360": {
+  "status": 200,
+  "overflow_top": {
+   "docW": 360,
+   "clientW": 360,
+   "bad": []
+  },
+  "tabs": [
+   {
+    "id": "clinic",
+    "label": "🏥 병의원·약국 103",
+    "num": "103"
+   },
+   {
+    "id": "mart",
+    "label": "🛒 마트·편의 25",
+    "num": "25"
+   },
+   {
+    "id": "fitness",
+    "label": "💪 운동·체육 50",
+    "num": "50"
+   },
+   {
+    "id": "park",
+    "label": "🛝 놀이터·키즈 22",
+    "num": "22"
+   },
+   {
+    "id": "kids",
+    "label": "🚗 나들이 16",
+    "num": "16"
+   },
+   {
+    "id": "events",
+    "label": "🎉 축제·공연 4",
+    "num": "4"
+   },
+   {
+    "id": "deal",
+    "label": "🎁 내주변할인 31",
+    "num": "31"
+   },
+   {
+    "id": "bus",
+    "label": "🚌 버스노선표",
+    "num": null
+   },
+   {
+    "id": "fav",
+    "label": "⭐ 즐겨찾기 0",
+    "num": "0"
+   }
+  ],
+  "tabs_detail": [
+   {
+    "id": "clinic",
+    "label": "🏥 병의원·약국 103",
+    "count": "🏥 병의원·약국 103곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 4
+    },
+    "overflow": {
+     "docW": 360,
+     "clientW": 360,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "소아청소년과",
+      "label": "소아청소년과 1",
+      "count": "🏥 병의원·약국 · 소아청소년과 1곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "내과·가정의학과",
+      "label": "내과·가정의학과 8",
+      "count": "🏥 병의원·약국 · 내과·가정의학과 8곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "이비인후과",
+      "label": "이비인후과 1",
+      "count": "🏥 병의원·약국 · 이비인후과 1곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "정형외과·외과",
+      "label": "정형외과·외과 6",
+      "count": "🏥 병의원·약국 · 정형외과·외과 6곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "산부인과",
+      "label": "산부인과 1",
+      "count": "🏥 병의원·약국 · 산부인과 1곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "피부과·비뇨기과·신경과",
+      "label": "피부과·비뇨기과·신경과 0",
+      "count": "🏥 병의원·약국 · 피부과·비뇨기과·신경과 0곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "일반의원",
+      "label": "일반의원 8",
+      "count": "🏥 병의원·약국 · 일반의원 8곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "치과",
+      "label": "치과 20",
+      "count": "🏥 병의원·약국 · 치과 20곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "한의원·한방",
+      "label": "한의원·한방 14",
+      "count": "🏥 병의원·약국 · 한의원·한방 14곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "안과·기타 전문과",
+      "label": "안과·기타 0",
+      "count": "🏥 병의원·약국 · 안과·기타 0곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "종합병원·응급",
+      "label": "종합병원·응급 3",
+      "count": "🏥 병의원·약국 · 종합병원·응급 3곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "약국",
+      "label": "약국 33",
+      "count": "🏥 병의원·약국 · 약국 33곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "night",
+      "label": "🌙 야간진료 13",
+      "count": "🏥 병의원·약국 · 🌙 야간진료 13곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "holiday",
+      "label": "🗓 일·공휴일 진료 9",
+      "count": "🏥 병의원·약국 · 🗓 일·공휴일 진료 9곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "mart",
+    "label": "🛒 마트·편의 25",
+    "count": "🛒 마트·편의 25곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 8
+    },
+    "overflow": {
+     "docW": 360,
+     "clientW": 360,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "대형마트·슈퍼",
+      "label": "대형마트·슈퍼 4",
+      "count": "🛒 마트·편의 · 대형마트·슈퍼 4곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "동네마트·식자재",
+      "label": "동네마트·식자재 17",
+      "count": "🛒 마트·편의 · 동네마트·식자재 17곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "전통시장",
+      "label": "전통시장 3",
+      "count": "🛒 마트·편의 · 전통시장 3곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "편의점",
+      "label": "편의점 1",
+      "count": "🛒 마트·편의 · 편의점 1곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "생활·편의",
+      "label": "생활·편의 0",
+      "count": "🛒 마트·편의 · 생활·편의 0곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "fitness",
+    "label": "💪 운동·체육 50",
+    "count": "💪 운동·체육 50곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 10
+    },
+    "overflow": {
+     "docW": 360,
+     "clientW": 360,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "공공체육·수영",
+      "label": "공공체육·수영 7",
+      "count": "💪 운동·체육 · 공공체육·수영 7곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "헬스·PT",
+      "label": "헬스·PT 17",
+      "count": "💪 운동·체육 · 헬스·PT 17곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "요가·필라테스",
+      "label": "요가·필라테스 7",
+      "count": "💪 운동·체육 · 요가·필라테스 7곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "골프",
+      "label": "골프 10",
+      "count": "💪 운동·체육 · 골프 10곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "태권도·무예",
+      "label": "태권도·무예 9",
+      "count": "💪 운동·체육 · 태권도·무예 9곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "park",
+    "label": "🛝 놀이터·키즈 22",
+    "count": "🛝 놀이터·키즈 22곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 4
+    },
+    "overflow": {
+     "docW": 360,
+     "clientW": 360,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "근린공원·놀이터",
+      "label": "근린공원·놀이터 17",
+      "count": "🛝 놀이터·키즈 · 근린공원·놀이터 17곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "키즈카페",
+      "label": "키즈카페 5",
+      "count": "🛝 놀이터·키즈 · 키즈카페 5곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "kids",
+    "label": "🚗 나들이 16",
+    "count": "🚗 나들이 16곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 4
+    },
+    "overflow": {
+     "docW": 360,
+     "clientW": 360,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "예산",
+      "label": "군내 11",
+      "count": "🚗 나들이 · 군내 11곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "1h",
+      "label": "1시간 내 5",
+      "count": "🚗 나들이 · 1시간 내 5곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "2h",
+      "label": "1~2시간 내 0",
+      "count": "🚗 나들이 · 1~2시간 내 0곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "indoor",
+      "label": "복합몰·실내 2",
+      "count": "🚗 나들이 · 복합몰·실내 2곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "events",
+    "label": "🎉 축제·공연 4",
+    "count": "4건을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 4
+    },
+    "overflow": {
+     "docW": 360,
+     "clientW": 360,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "축제·행사",
+      "label": "축제·행사 2",
+      "count": "축제·행사 2건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "공연",
+      "label": "공연 1",
+      "count": "공연 1건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "체험·프로그램",
+      "label": "체험·프로그램 1",
+      "count": "체험·프로그램 1건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "2026-12",
+      "label": "12월 3",
+      "count": "2026년 12월 · 체험·프로그램 1건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "2027-01",
+      "label": "1월 2",
+      "count": "2027년 1월 · 체험·프로그램 0건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "2027-02",
+      "label": "2월 1",
+      "count": "2027년 2월 · 체험·프로그램 0건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "deal",
+    "label": "🎁 내주변할인 31",
+    "count": "31개 브랜드 · 이벤트 중 31곳",
+    "cards": {
+     "cards": 0,
+     "groups": 2
+    },
+    "overflow": {
+     "docW": 360,
+     "clientW": 360,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "live",
+      "label": "🔥 이벤트 중 31",
+      "count": "🔥 이벤트 중 31개 브랜드 · 이벤트 중 31곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "cvs",
+      "label": "편의점 4",
+      "count": "편의점 4개 브랜드 · 이벤트 중 4곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "beauty",
+      "label": "뷰티·생활 2",
+      "count": "뷰티·생활 2개 브랜드 · 이벤트 중 2곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "cafe",
+      "label": "카페·빵·간식 9",
+      "count": "카페·빵·간식 9개 브랜드 · 이벤트 중 9곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "chicken",
+      "label": "버거·치킨·피자 15",
+      "count": "버거·치킨·피자 15개 브랜드 · 이벤트 중 15곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "mart",
+      "label": "마트 1",
+      "count": "마트 1개 브랜드 · 이벤트 중 1곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "deal": {
+     "brands": 1,
+     "whole_map": [
+      {
+       "t": "네이버지도 (지점 전체)",
+       "h": "https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EA%B5%B0%20%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8"
+      }
+     ],
+     "store_map_links": [
+      {
+       "t": "네이버",
+       "h": "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EC%98%88%EC%82%B0%EC%A0%90%20%EC%98%88%EC%82%B0"
+      },
+      {
+       "t": "카카오",
+       "h": "https://place.map.kakao.com/10858112"
+      },
+      {
+       "t": "네이버",
+       "h": "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EB%82%B4%ED%8F%AC%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8%EC%A0%90%20%EC%98%88%EC%82%B0"
+      },
+      {
+       "t": "카카오",
+       "h": "https://place.map.kakao.com/1476963317"
+      }
+     ]
+    },
+    "console_errors": []
+   },
+   {
+    "id": "bus",
+    "label": "🚌 버스노선표",
+    "count": "38개 노선 · 예산종합터미널 출발",
+    "cards": {
+     "cards": 0,
+     "groups": 5
+    },
+    "overflow": {
+     "docW": 360,
+     "clientW": 360,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "city",
+      "label": "시내버스 38",
+      "count": "38개 노선 · 예산종합터미널 출발",
+      "cards": {
+       "cards": 0,
+       "groups": 5
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "inter",
+      "label": "시외·고속·기차 8",
+      "count": "",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "bus": {
+     "city_rows": 38,
+     "first_route": "544-2번",
+     "kakao_bus_href": "https://map.kakao.com/?map_type=TYPE_MAP&mode=bus&urlLevel=10&q=%EC%98%88%EC%82%B0%20544-2%EB%B2%88%EB%B2%84%EC%8A%A4",
+     "stop_buttons": 9,
+     "modal_open": true,
+     "modal_title": "정류장 위치",
+     "modal_map_html_len": 3630,
+     "modal_img": [
+      "https://b.tile.openstreetmap.org/17/111713/51155.png",
+      "https://c.tile.openstreetmap.org/17/111714/51155.png"
+     ],
+     "modal_links": [
+      "http://127.0.0.1:8115/index.html#close",
+      "http://127.0.0.1:8115/index.html#",
+      "http://127.0.0.1:8115/index.html#",
+      "https://leafletjs.com/",
+      "https://www.openstreetmap.org/copyright",
+      "https://map.kakao.com/link/map/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90,36.694515,126.832361",
+      "https://map.kakao.com/link/to/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90,36.694515,126.832361",
+      "https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90%20%EC%A0%95%EB%A5%98%EC%9E%A5"
+     ],
+     "modal_closed": true
+    },
+    "console_errors": []
+   },
+   {
+    "id": "fav",
+    "label": "⭐ 즐겨찾기 0",
+    "count": "⭐ 즐겨찾기 0개 항목",
+    "cards": {
+     "cards": 0,
+     "groups": 1
+    },
+    "overflow": {
+     "docW": 360,
+     "clientW": 360,
+     "bad": []
+    },
+    "subs": [],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   }
+  ],
+  "search_dental": "🏥 병의원·약국 20곳이 검색되었습니다",
+  "console_errors": [],
+  "console_warnings": [],
+  "pageerrors": [],
+  "failed_requests": [],
+  "secs": 20.4
+ },
+ "desktop": {
+  "status": 200,
+  "overflow_top": {
+   "docW": 1280,
+   "clientW": 1280,
+   "bad": []
+  },
+  "tabs": [
+   {
+    "id": "clinic",
+    "label": "🏥 병의원·약국 103",
+    "num": "103"
+   },
+   {
+    "id": "mart",
+    "label": "🛒 마트·편의 25",
+    "num": "25"
+   },
+   {
+    "id": "fitness",
+    "label": "💪 운동·체육 50",
+    "num": "50"
+   },
+   {
+    "id": "park",
+    "label": "🛝 놀이터·키즈 22",
+    "num": "22"
+   },
+   {
+    "id": "kids",
+    "label": "🚗 나들이 16",
+    "num": "16"
+   },
+   {
+    "id": "events",
+    "label": "🎉 축제·공연 4",
+    "num": "4"
+   },
+   {
+    "id": "deal",
+    "label": "🎁 내주변할인 31",
+    "num": "31"
+   },
+   {
+    "id": "bus",
+    "label": "🚌 버스노선표",
+    "num": null
+   },
+   {
+    "id": "fav",
+    "label": "⭐ 즐겨찾기 0",
+    "num": "0"
+   }
+  ],
+  "tabs_detail": [
+   {
+    "id": "clinic",
+    "label": "🏥 병의원·약국 103",
+    "count": "🏥 병의원·약국 103곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 4
+    },
+    "overflow": {
+     "docW": 1280,
+     "clientW": 1280,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "소아청소년과",
+      "label": "소아청소년과 1",
+      "count": "🏥 병의원·약국 · 소아청소년과 1곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "내과·가정의학과",
+      "label": "내과·가정의학과 8",
+      "count": "🏥 병의원·약국 · 내과·가정의학과 8곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "이비인후과",
+      "label": "이비인후과 1",
+      "count": "🏥 병의원·약국 · 이비인후과 1곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "정형외과·외과",
+      "label": "정형외과·외과 6",
+      "count": "🏥 병의원·약국 · 정형외과·외과 6곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "산부인과",
+      "label": "산부인과 1",
+      "count": "🏥 병의원·약국 · 산부인과 1곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "피부과·비뇨기과·신경과",
+      "label": "피부과·비뇨기과·신경과 0",
+      "count": "🏥 병의원·약국 · 피부과·비뇨기과·신경과 0곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "일반의원",
+      "label": "일반의원 8",
+      "count": "🏥 병의원·약국 · 일반의원 8곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "치과",
+      "label": "치과 20",
+      "count": "🏥 병의원·약국 · 치과 20곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "한의원·한방",
+      "label": "한의원·한방 14",
+      "count": "🏥 병의원·약국 · 한의원·한방 14곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "안과·기타 전문과",
+      "label": "안과·기타 0",
+      "count": "🏥 병의원·약국 · 안과·기타 0곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "종합병원·응급",
+      "label": "종합병원·응급 3",
+      "count": "🏥 병의원·약국 · 종합병원·응급 3곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "약국",
+      "label": "약국 33",
+      "count": "🏥 병의원·약국 · 약국 33곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "night",
+      "label": "🌙 야간진료 13",
+      "count": "🏥 병의원·약국 · 🌙 야간진료 13곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "holiday",
+      "label": "🗓 일·공휴일 진료 9",
+      "count": "🏥 병의원·약국 · 🗓 일·공휴일 진료 9곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "mart",
+    "label": "🛒 마트·편의 25",
+    "count": "🛒 마트·편의 25곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 8
+    },
+    "overflow": {
+     "docW": 1280,
+     "clientW": 1280,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "대형마트·슈퍼",
+      "label": "대형마트·슈퍼 4",
+      "count": "🛒 마트·편의 · 대형마트·슈퍼 4곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "동네마트·식자재",
+      "label": "동네마트·식자재 17",
+      "count": "🛒 마트·편의 · 동네마트·식자재 17곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "전통시장",
+      "label": "전통시장 3",
+      "count": "🛒 마트·편의 · 전통시장 3곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "편의점",
+      "label": "편의점 1",
+      "count": "🛒 마트·편의 · 편의점 1곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "생활·편의",
+      "label": "생활·편의 0",
+      "count": "🛒 마트·편의 · 생활·편의 0곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "fitness",
+    "label": "💪 운동·체육 50",
+    "count": "💪 운동·체육 50곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 10
+    },
+    "overflow": {
+     "docW": 1280,
+     "clientW": 1280,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "공공체육·수영",
+      "label": "공공체육·수영 7",
+      "count": "💪 운동·체육 · 공공체육·수영 7곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "헬스·PT",
+      "label": "헬스·PT 17",
+      "count": "💪 운동·체육 · 헬스·PT 17곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "요가·필라테스",
+      "label": "요가·필라테스 7",
+      "count": "💪 운동·체육 · 요가·필라테스 7곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "골프",
+      "label": "골프 10",
+      "count": "💪 운동·체육 · 골프 10곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "태권도·무예",
+      "label": "태권도·무예 9",
+      "count": "💪 운동·체육 · 태권도·무예 9곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "park",
+    "label": "🛝 놀이터·키즈 22",
+    "count": "🛝 놀이터·키즈 22곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 4
+    },
+    "overflow": {
+     "docW": 1280,
+     "clientW": 1280,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "근린공원·놀이터",
+      "label": "근린공원·놀이터 17",
+      "count": "🛝 놀이터·키즈 · 근린공원·놀이터 17곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "키즈카페",
+      "label": "키즈카페 5",
+      "count": "🛝 놀이터·키즈 · 키즈카페 5곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "kids",
+    "label": "🚗 나들이 16",
+    "count": "🚗 나들이 16곳을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 4
+    },
+    "overflow": {
+     "docW": 1280,
+     "clientW": 1280,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "예산",
+      "label": "군내 11",
+      "count": "🚗 나들이 · 군내 11곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "1h",
+      "label": "1시간 내 5",
+      "count": "🚗 나들이 · 1시간 내 5곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "2h",
+      "label": "1~2시간 내 0",
+      "count": "🚗 나들이 · 1~2시간 내 0곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "indoor",
+      "label": "복합몰·실내 2",
+      "count": "🚗 나들이 · 복합몰·실내 2곳을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "events",
+    "label": "🎉 축제·공연 4",
+    "count": "4건을 정리했습니다",
+    "cards": {
+     "cards": 0,
+     "groups": 4
+    },
+    "overflow": {
+     "docW": 1280,
+     "clientW": 1280,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "축제·행사",
+      "label": "축제·행사 2",
+      "count": "축제·행사 2건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 4
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "공연",
+      "label": "공연 1",
+      "count": "공연 1건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "체험·프로그램",
+      "label": "체험·프로그램 1",
+      "count": "체험·프로그램 1건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "2026-12",
+      "label": "12월 3",
+      "count": "2026년 12월 · 체험·프로그램 1건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "2027-01",
+      "label": "1월 2",
+      "count": "2027년 1월 · 체험·프로그램 0건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "2027-02",
+      "label": "2월 1",
+      "count": "2027년 2월 · 체험·프로그램 0건을 정리했습니다",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   },
+   {
+    "id": "deal",
+    "label": "🎁 내주변할인 31",
+    "count": "31개 브랜드 · 이벤트 중 31곳",
+    "cards": {
+     "cards": 0,
+     "groups": 2
+    },
+    "overflow": {
+     "docW": 1280,
+     "clientW": 1280,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "live",
+      "label": "🔥 이벤트 중 31",
+      "count": "🔥 이벤트 중 31개 브랜드 · 이벤트 중 31곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "cvs",
+      "label": "편의점 4",
+      "count": "편의점 4개 브랜드 · 이벤트 중 4곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "beauty",
+      "label": "뷰티·생활 2",
+      "count": "뷰티·생활 2개 브랜드 · 이벤트 중 2곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "cafe",
+      "label": "카페·빵·간식 9",
+      "count": "카페·빵·간식 9개 브랜드 · 이벤트 중 9곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "chicken",
+      "label": "버거·치킨·피자 15",
+      "count": "버거·치킨·피자 15개 브랜드 · 이벤트 중 15곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "mart",
+      "label": "마트 1",
+      "count": "마트 1개 브랜드 · 이벤트 중 1곳",
+      "cards": {
+       "cards": 0,
+       "groups": 2
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "deal": {
+     "brands": 1,
+     "whole_map": [
+      {
+       "t": "네이버지도 (지점 전체)",
+       "h": "https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EA%B5%B0%20%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8"
+      }
+     ],
+     "store_map_links": [
+      {
+       "t": "네이버",
+       "h": "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EC%98%88%EC%82%B0%EC%A0%90%20%EC%98%88%EC%82%B0"
+      },
+      {
+       "t": "카카오",
+       "h": "https://place.map.kakao.com/10858112"
+      },
+      {
+       "t": "네이버",
+       "h": "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EB%82%B4%ED%8F%AC%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8%EC%A0%90%20%EC%98%88%EC%82%B0"
+      },
+      {
+       "t": "카카오",
+       "h": "https://place.map.kakao.com/1476963317"
+      }
+     ]
+    },
+    "console_errors": []
+   },
+   {
+    "id": "bus",
+    "label": "🚌 버스노선표",
+    "count": "38개 노선 · 예산종합터미널 출발",
+    "cards": {
+     "cards": 0,
+     "groups": 5
+    },
+    "overflow": {
+     "docW": 1280,
+     "clientW": 1280,
+     "bad": []
+    },
+    "subs": [
+     {
+      "key": "city",
+      "label": "시내버스 38",
+      "count": "38개 노선 · 예산종합터미널 출발",
+      "cards": {
+       "cards": 0,
+       "groups": 5
+      },
+      "overflow_bad": 0
+     },
+     {
+      "key": "inter",
+      "label": "시외·고속·기차 8",
+      "count": "",
+      "cards": {
+       "cards": 0,
+       "groups": 1
+      },
+      "overflow_bad": 0
+     }
+    ],
+    "scrollY_after_tab": 0,
+    "bus": {
+     "city_rows": 38,
+     "first_route": "544-2번",
+     "kakao_bus_href": "https://map.kakao.com/?map_type=TYPE_MAP&mode=bus&urlLevel=10&q=%EC%98%88%EC%82%B0%20544-2%EB%B2%88%EB%B2%84%EC%8A%A4",
+     "stop_buttons": 9,
+     "modal_open": true,
+     "modal_title": "정류장 위치",
+     "modal_map_html_len": 4034,
+     "modal_img": [
+      "https://c.tile.openstreetmap.org/17/111714/51155.png",
+      "https://a.tile.openstreetmap.org/17/111714/51156.png"
+     ],
+     "modal_links": [
+      "http://127.0.0.1:8115/index.html#close",
+      "http://127.0.0.1:8115/index.html#",
+      "http://127.0.0.1:8115/index.html#",
+      "https://leafletjs.com/",
+      "https://www.openstreetmap.org/copyright",
+      "https://map.kakao.com/link/map/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90,36.694515,126.832361",
+      "https://map.kakao.com/link/to/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90,36.694515,126.832361",
+      "https://map.naver.com/p/search/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90%20%EC%A0%95%EB%A5%98%EC%9E%A5"
+     ],
+     "modal_closed": true
+    },
+    "console_errors": []
+   },
+   {
+    "id": "fav",
+    "label": "⭐ 즐겨찾기 0",
+    "count": "⭐ 즐겨찾기 0개 항목",
+    "cards": {
+     "cards": 0,
+     "groups": 1
+    },
+    "overflow": {
+     "docW": 1280,
+     "clientW": 1280,
+     "bad": []
+    },
+    "subs": [],
+    "scrollY_after_tab": 0,
+    "console_errors": []
+   }
+  ],
+  "search_dental": "🏥 병의원·약국 20곳이 검색되었습니다",
+  "console_errors": [],
+  "console_warnings": [],
+  "pageerrors": [],
+  "failed_requests": [],
+  "secs": 20.6
+ },
+ "hero": {
+  "links": [
+   {
+    "t": "내포·홍성",
+    "h": "https://seosan-info.github.io/naepo/",
+    "target": null
+   },
+   {
+    "t": "보령",
+    "h": "https://seosan-info.github.io/boryeong/",
+    "target": null
+   }
+  ],
+  "내포·홍성": {
+   "url": "https://seosan-info.github.io/naepo/",
+   "status": 200,
+   "title": "내포·홍성 생활정보 | 병의원·약국 113 · 마트·편의 120 · 버스",
+   "h1": "내포·홍성 생활정보"
+  },
+  "보령": {
+   "url": "https://seosan-info.github.io/boryeong/",
+   "status": 200,
+   "title": "보령 생활정보 | 병의원·약국·마트·놀이터 362곳 · 축제·공연 5건",
+   "h1": "보령 생활정보"
+  },
+  "popups": []
+ },
+ "tracking": {
+  "plain_first": {
+   "patches": []
+  },
+  "notrack_param": {
+   "patches": [],
+   "ls": {
+    "stat_notrack": "1"
+   }
+  },
+  "after_notrack_plain": {
+   "patches": []
+  },
+  "track_param": {
+   "patches": [
+    "PATCH yesan.json"
+   ],
+   "ls": {}
+  },
+  "after_track_plain": {
+   "patches": [
+    "PATCH yesan.json"
+   ]
+  },
+  "me_param": {
+   "patches": [],
+   "ls": {
+    "stat_ignore_me": "1"
+   }
+  },
+  "after_me_plain": {
+   "patches": []
+  }
+ }
+}

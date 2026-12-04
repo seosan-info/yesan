@@ -61,9 +61,23 @@ def parse_times(s):
 def main():
     d = json.load(open(os.path.join(WY, 'data.json'), encoding='utf-8'))
     b = d['bus']
+    # TAGO(국토교통부) 예산군 정류장 ID — 2026-12-05 실호출(BusSttnInfoInqireService, cityCode 34370)로
+    # 이름·좌표가 50~300m 안에서 맞는 정류장만 골랐다. 정류장 모달의 실시간 도착에 쓴다.
+    TAGO_STOPS = {
+        '예산종합터미널': ['CNB298001003', 'CNB298000809'],
+        '쌍송정류장': ['CNB298001231', 'CNB298000569'],          # TAGO 이름 '쌍송배기'
+        '예산역': ['CNB298001100', 'CNB298000582', 'CNB298000255'],
+        '삽교역': ['CNB298000538'],
+        '내포신도시고속시외정류소': ['CNB298000029', 'CNB297000040'],
+        '신례원정류소': ['CNB298001218'],                          # TAGO 이름 '신례원터미널'
+        '덕산스파정류소': ['CNB298000192', 'CNB298000829'],        # TAGO 이름 '스파캐슬'
+        '예산군청': ['CNB298000992', 'CNB298000660'],
+        '삽교읍행정복지센터': ['CNB298000301', 'CNB298000665'],    # TAGO 이름 '삽교읍'
+    }
     stops = []
     for label, q, hint in STOP_QUERIES:
         s = find_stop(label, q, hint)
+        s['tago'] = TAGO_STOPS.get(label, [])
         print(label, '->', s['naver_name'], s['lat'], s['lng'], flush=True)
         stops.append(s)
         time.sleep(0.25)
@@ -78,6 +92,7 @@ def main():
     for i, r in enumerate(b['inter']):
         times = parse_times(r['times'])
         cnt = re.search(r'1일\s*\d+회', r['times'])
+        n_decl = int(re.search(r'\d+', cnt.group(0)).group(0)) if cnt else 0
         inter.append({
             'id': 'inter-' + str(i + 1), 'dest': r['dest'], 'kind': r['kind'],
             'fare': '', 'dur': r.get('dur') or '',
@@ -85,6 +100,8 @@ def main():
             'times': [t[0] for t in times],
             'book': 'bustago', 'srch': r['dest'],
             'note': (cnt.group(0) if cnt else '') + (' · 예산종합터미널 출발' if True else ''),
+            # 확인한 시각이 하루 운행 편수보다 적으면 '하루 N회'라고 단정하지 않는다
+            'partial': bool(n_decl and len(times) < n_decl),
         })
     tr = b['train']
     for i, r in enumerate(tr['rows']):
@@ -93,7 +110,7 @@ def main():
             'fare': r.get('fare') or '', 'dur': r.get('dur') or '',
             'dirs': [{'d': '', 'p': '', 't': [[r.get('first', ''), '첫차'], [r.get('last', ''), '막차']]}],
             'times': [r.get('first', ''), r.get('last', '')],
-            'book': 'bustago', 'srch': r['from'],
+            'book': 'korail', 'srch': r['from'],
             'note': f"{r.get('count', '')} · {tr.get('note', '')[:60]}",
         })
 

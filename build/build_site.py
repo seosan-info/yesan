@@ -123,8 +123,8 @@ function renderCity(){
 """
 
 STOP_JS = r"""/* ══ 📍 예산 정류장 찾기 (정류장 이름 → 지도) ══════════════════════
-   · 예산 농어촌버스는 TAGO 실시간 도착정보가 연동되지 않아, 확인된 정류장의 위치만
-     보여주고 실시간 위치는 카카오맵 버스로 넘긴다. */
+   · 예산 농어촌버스는 TAGO(도시코드 34370)에 정류장·도착정보가 올라와 있다.
+     이 패널은 확인된 정류장 위치를 보여주고, 모달에서 실시간 도착을 붙인다(bus_tago.js). */
 function nstopStop(){}
 function nstopStart(){}
 function nsPad(n){ return (n < 10 ? '0' : '') + n; }
@@ -139,9 +139,9 @@ function bstopList(){
 function nsShell(){
   return '<section class="nstop" id="nstop" aria-labelledby="nstopT">'
     + '<p class="nstop-live" id="nstopLive"><i class="live-dot" aria-hidden="true"></i><b>정류장</b> '
-    + '<span id="nstopLiveTxt">이름으로 찾으면 정류장 위치를 지도로 보여드립니다</span></p>'
+    + '<span id="nstopLiveTxt">이름으로 찾으면 위치와 실시간 도착을 함께 보여드립니다</span></p>'
     + '<div class="nstop-h"><h2 id="nstopT"><span aria-hidden="true">📍</span>예산 정류장 찾기'
-    + '<span class="nstop-top">위치 지도</span></h2></div>'
+    + '<span class="nstop-top">위치 · 도착</span></h2></div>'
     + '<div class="nstop-find">'
     + '<div class="nstop-search" id="nstopSearch">'
     + '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.7 15.7 4.6 4.6"/></svg>'
@@ -152,8 +152,8 @@ function nsShell(){
     + BSTOP_HUB.map((t, i) => '<button type="button" class="nstop-hub" data-ns-hub="' + i + '" aria-pressed="false">' + bstopEsc(t) + '</button>').join('')
     + '</div></div>'
     + '<div id="nstopBody"></div>'
-    + '<p class="nstop-upd">실시간 도착정보(TAGO)는 예산 농어촌버스가 연동되어 있지 않습니다. '
-    + '카카오맵에서 ‘예산 544번버스’처럼 검색하면 차량 위치를 볼 수 있습니다.</p>'
+    + '<p class="nstop-upd">정류장을 열면 예산 농어촌버스 실시간 도착이 나옵니다(국토부 TAGO 예산군, 30초 갱신). '
+    + '운행 시간(첫차~막차)이 아니면 비어 있을 수 있고, 노선 전체 차량 위치는 카카오맵에서 ‘예산 544번버스’처럼 검색하면 볼 수 있습니다.</p>'
     + '</section>';
 }
 function bstopPaint(){
@@ -301,6 +301,12 @@ def build():
     # ── 화면 문구·설정 ───────────────────────────────────────
     s = rep(s, "const STAT_URL = 'https://pickle-office-hwan-default-rtdb.asia-southeast1.firebasedatabase.app/site_stats/seosancity.json';",
             "const STAT_URL = 'https://pickle-office-hwan-default-rtdb.asia-southeast1.firebasedatabase.app/site_stats/yesan.json';", 'STAT_URL')
+    # 조회수 제외 키 — 같은 origin(seosan-info.github.io)의 성연·서산·당진·내포는 'site_notrack'을 쓴다.
+    # 예산 초기 버전이 쓰던 'stat_notrack'도 함께 읽고 함께 남겨, 어느 사이트에서 ?notrack=1 을 눌러도 모두 빠지게 한다.
+    s = rep(s, "const STAT_ME_KEY = 'stat_ignore_me';\nconst STAT_NT_KEY = 'stat_notrack';",
+            "const STAT_ME_KEY = 'stat_ignore_me';\n"
+            "const STAT_NT_KEY = 'site_notrack';      /* 공통 키 — 성연·서산·당진·내포와 같음 */\n"
+            "const STAT_NT_OLD = 'stat_notrack';      /* 예산 초기 키 — 함께 읽고 함께 지운다 */", 'STAT keys')
     s = s.replace('Firebase RTDB(site_stats/seosancity)', 'Firebase RTDB(site_stats/yesan)')
     s = rep(s, "const FAV_KEY = 'seosancity_favs';", "const FAV_KEY = 'yesan_favs';", 'FAV_KEY')
     stat_js = open(os.path.join(HERE, 'js', 'stat.js'), encoding='utf-8').read()
@@ -339,23 +345,35 @@ def build():
     s = rep(s, '<span class="chip">${b.catLabel} · 서산 시내권 ${b.stores.length}곳</span>',
             '<span class="chip">${b.catLabel} · 예산 ${b.stores.length}곳</span>', 'deal chip')
     s = rep(s, '<b>서산 시내권 ${b.stores.length}곳</b>', '<b>예산 ${b.stores.length}곳</b>', 'deal brhead')
+    # 다지점 브랜드: 지점마다 네이버·카카오 링크, 하단은 '지역 전체 지점' 검색(2026-12-05 공통 규격)
     s = rep(s, "const multi = b.stores.length > 3;",
-            "const multi = b.stores.length > 3;\n  const bmap = b.stores.length > 1 ? ('https://map.naver.com/p/search/' + encodeURIComponent(b.name + ' 예산')) : null;", 'deal bmap')
+            "const multi = b.stores.length > 3;\n"
+            "  const many = b.stores.length > 1;\n"
+            "  const areaQ = '예산군 ' + b.name;\n"
+            "  const bmap = many ? ('https://map.naver.com/p/search/' + encodeURIComponent(areaQ)) : null;\n"
+            "  const kmap = many ? ('https://map.kakao.com/?q=' + encodeURIComponent(areaQ)) : null;", 'deal bmap')
     s = rep(s, """  const rows = b.stores.map((s, i) =>
     `<li data-more="${i >= 3 ? '1' : '0'}"${i >= 3 ? ' hidden' : ''}><span class="bn">${s.n}</span><span class="bh">${s.hours}</span></li>`).join('');""",
-            """  const rows = b.stores.map((s, i) =>
-    `<li data-more="${i >= 3 ? '1' : '0'}"${i >= 3 ? ' hidden' : ''}><span class="bn">${s.n}</span><span class="bh">${s.hours}</span>`
-    + `<a class="brmap" href="${s.naver || ('https://map.naver.com/p/search/' + encodeURIComponent(s.n + ' 예산'))}" target="_blank" rel="noopener" title="${s.n} 네이버지도로 보기" aria-label="${s.n} 네이버지도로 보기">지도</a></li>`).join('');""", 'deal rows map')
-    s = rep(s, """      <a class="btn" href="${st.naver}" target="_blank" rel="noopener"><span class="brand n" aria-hidden="true"></span>네이버지도</a>
+            """  const rows = b.stores.map((s, i) => {
+    const kk = /kakao\\.com/.test(s.kakao || '') ? s.kakao
+      : 'https://map.kakao.com/?q=' + encodeURIComponent(s.n + ' 예산');
+    const links = many
+      ? `<span class="blm"><a class="nv" href="${s.naver || ('https://map.naver.com/p/search/' + encodeURIComponent(s.n + ' 예산'))}" target="_blank" rel="noopener" aria-label="${s.n} 네이버지도">네이버</a><a class="kk" href="${kk}" target="_blank" rel="noopener" aria-label="${s.n} 카카오맵">카카오</a></span>`
+      : '';
+    return `<li data-more="${i >= 3 ? '1' : '0'}"${i >= 3 ? ' hidden' : ''}><span class="bn">${s.n}</span><span class="bh">${s.hours}</span>${links}</li>`;
+  }).join('');""", 'deal rows map')
+    s = rep(s, """      <a class="btn" href="${st.kakao}" target="_blank" rel="noopener"><span class="brand k" aria-hidden="true"></span>카카오맵</a>
+      <a class="btn" href="${st.naver}" target="_blank" rel="noopener"><span class="brand n" aria-hidden="true"></span>네이버지도</a>
     </div>
   </article>`;
 }
 function renderDeals(){""",
-            """      <a class="btn" href="${bmap || st.naver}" target="_blank" rel="noopener"><span class="brand n" aria-hidden="true"></span>네이버지도${bmap ? ' (지점 전체)' : ''}</a>
+            """      <a class="btn" href="${kmap || st.kakao}" target="_blank" rel="noopener"><span class="brand k" aria-hidden="true"></span>카카오맵${kmap ? ' (지점 전체)' : ''}</a>
+      <a class="btn" href="${bmap || st.naver}" target="_blank" rel="noopener"><span class="brand n" aria-hidden="true"></span>네이버지도${bmap ? ' (지점 전체)' : ''}</a>
     </div>
   </article>`;
 }
-function renderDeals(){""", 'deal naver btn')
+function renderDeals(){""", 'deal map buttons')
 
     s = rep(s, "    : `<span class=\"badge perf\">${svg('ev')}${e.tlabel === '전시' ? '전시' : '공연'}</span>`;",
             "    : `<span class=\"badge perf\">${svg('ev')}${e.tlabel === '전시' ? '전시' : (e.tlabel === '체험·프로그램' ? '체험·프로그램' : '공연')}</span>`;", 'event badge label')
@@ -401,9 +419,52 @@ inSub = function(o, tier, sub){""", 'town filter inTier')
 })();
 document.getElementById('totop').addEventListener('click', e => {""", 'town bind')
 
-    # 할인 카드 지도 링크 스타일
+    # ── 예산 실시간 버스(TAGO 34370): 정류장 도착정보·노선 위치 ───────
+    bus_js = open(os.path.join(HERE, 'js', 'bus_tago.js'), encoding='utf-8').read()
+    s = rep(s, 'renderAll();\ntry{ statMeSetup(); }catch(e){}',
+            bus_js + '\nrenderAll();\ntry{ statMeSetup(); }catch(e){}', 'bus tago js')
+    s = rep(s, "const TERM_BOOK = {\n  kobus: 'https://www.kobus.co.kr/mrs/rotinf.do',\n  bustago: 'https://www.bustago.or.kr/newweb/kr/ticket/ticket.do'\n};",
+            "const TERM_BOOK = {\n  kobus: 'https://www.kobus.co.kr/mrs/rotinf.do',\n  bustago: 'https://www.bustago.or.kr/newweb/kr/ticket/ticket.do',\n  korail: 'https://www.letskorail.com/'      /* 기차: 코레일 예매 */\n};", 'TERM_BOOK korail')
+    s = rep(s, "      <a class=\"tbook\" href=\"${TERM_BOOK[r.book]}\" target=\"_blank\" rel=\"noopener\">예매하기</a>",
+            "      <a class=\"tbook\" href=\"${TERM_BOOK[r.book] || TERM_BOOK.bustago}\" target=\"_blank\" rel=\"noopener\">${r.kind === '기차' ? '코레일 예매' : '예매하기'}</a>", 'tbook label')
+    # 대전 노선처럼 확인한 시각이 하루 편수보다 적으면 '하루 1회'라고 단정하지 않는다
+    s = rep(s, "    || (TERM_ST.band === 'all' ? '하루 ' + total + '회' : termBandLabel(TERM_ST.band) + ' ' + shown + '회');",
+            "    || (r.kind === '기차' ? ''\n      : (r.partial ? '일부 시각만 표시'\n        : (TERM_ST.band === 'all' ? '하루 ' + total + '회' : termBandLabel(TERM_ST.band) + ' ' + shown + '회')));", 'partial counts')
+    s = rep(s, "bmKakao.href = (r.k || ('https://map.kakao.com/?q=' + encodeURIComponent(no + '번버스 서산')));",
+            "bmKakao.href = (r.k || ('https://map.kakao.com/?q=' + encodeURIComponent(no + '번버스 예산')));", 'kakao fallback 1')
+    s = rep(s, "bmKakao.href = 'https://map.kakao.com/?q=' + encodeURIComponent(num + '번버스 서산');",
+            "bmKakao.href = 'https://map.kakao.com/?q=' + encodeURIComponent(num + '번버스 예산');", 'kakao fallback 2')
+    # 노선 번호의 -2 같은 가지번호를 버리지 않는다(544와 544-2는 다른 노선)
+    s = rep(s, "const routeKey = no => String(no || '').replace(/[^0-9]/g, '');",
+            "const routeKey = no => String(no || '').replace(/[^0-9-]/g, '');", 'routeKey hyphen')
+    s = rep(s, "  const num = String(no).replace(/[^0-9]/g, '');",
+            "  const num = String(no).replace(/[^0-9-]/g, '');", 'bmDynRoute hyphen')
+    s = rep(s, "  const key = String(no).replace(/[^0-9]/g, '');",
+            "  const key = String(no).replace(/[^0-9-]/g, '');", 'rlStart hyphen')
+
+    # ── 할인 카드 지점별 지도 링크 스타일 (384px에서도 줄바꿈만 되고 넘치지 않게)
     s = rep(s, '</style>\n</head>',
-            '.brmap{margin-left:8px;font-size:11.4px;font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap}\n.brmap:hover{text-decoration:underline}\n</style>\n</head>', 'brmap css')
+            '.brlist li{flex-wrap:wrap;gap:3px 8px}\n'
+            '.brlist .bn{flex:1 1 auto;min-width:0}\n'
+            '.brlist .blm{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:4px;margin-left:auto}\n'
+            '.brlist .blm a{font-size:10.3px;font-weight:750;letter-spacing:-.01em;line-height:1.45;padding:0 5px;border-radius:5px;'
+            'border:1px solid var(--line2);background:#fff;text-decoration:none;white-space:nowrap;color:var(--muted)}\n'
+            '.brlist .blm a.nv{color:#0a8a45}\n'
+            '.brlist .blm a.kk{color:#7a5c12}\n'
+            '@media(hover:hover){.brlist .blm a:hover{border-color:#ccd5cd;background:#fafaf6}}\n'
+            '@media(max-width:420px){.brlist .blm a{font-size:9.8px;padding:0 4px}}\n'
+            '.sm-arr{margin-top:2px;border:1px solid var(--line);border-radius:12px;background:#fbfdf9;padding:10px 12px}\n'
+            '.sm-arr-h{display:flex;align-items:baseline;gap:8px}\n'
+            '.sm-arr-h b{font-size:13px;font-weight:800;color:var(--ink)}\n'
+            '.sm-arr-at{margin-left:auto;font-size:11px;color:var(--muted2);font-variant-numeric:tabular-nums}\n'
+            '.sm-arr-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}\n'
+            '.sm-arr-list li{display:flex;align-items:baseline;gap:8px;font-size:13px;line-height:1.35}\n'
+            '.sm-arr-no{flex:0 0 auto;font-weight:800;color:var(--green)}\n'
+            '.sm-arr-m{flex:0 0 auto;font-weight:750;color:var(--ink)}\n'
+            '.sm-arr-s{font-size:11.5px;color:var(--muted2)}\n'
+            '.sm-arr-e,.smarr-e,.smarr-l{font-size:12.5px;color:var(--muted);word-break:keep-all}\n'
+            '.sm-arr-n{margin:7px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted2)}\n'
+            '</style>\n</head>', 'blm css')
 
     # 버스 출처 문구 (BUS 상수 뒤에 삽입)
     note = (B.get('note_city') or '').replace("'", "\\'")
