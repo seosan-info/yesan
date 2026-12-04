@@ -3214,12 +3214,12 @@ function bmDynRoute(no){
   if (!num) return;
   bmSub.textContent = 'TAGO 확인 중…';
   bmStops.innerHTML = '<li><span class="sq"></span><span class="snm">TAGO에서 정류장을 불러오는 중…</span><span class="sno"></span></li>';
-  bmTago('BusRouteInfoInqireService/getRouteNoList&routeNo=' + encodeURIComponent(num) + '&numOfRows=20')
+  bmTago('BusRouteInfoInqireService/getRouteNoList&cityCode=' + TAGO.city + '&routeNo=' + encodeURIComponent(num) + '&numOfRows=20')
     .then(j => {
       const rts = bmItems(j).filter(x => String(x.routeno) === num);
       if (!rts.length) throw new Error('no route');
       return Promise.all(rts.slice(0, 4).map(rt =>
-        bmTago('BusRouteInfoInqireService/getRouteAcctoThrghSttnList&routeId=' + encodeURIComponent(rt.routeid) + '&numOfRows=300')
+        bmTago('BusRouteInfoInqireService/getRouteAcctoThrghSttnList&cityCode=' + TAGO.city + '&routeId=' + encodeURIComponent(rt.routeid) + '&numOfRows=300')
           .then(j2 => {
             const st = bmItems(j2).sort((a, b) => (+a.nodeord) - (+b.nodeord))
               .map(s => [s.nodenm, s.nodeno ? String(s.nodeno) : '', +s.gpslati, +s.gpslong])
@@ -3289,8 +3289,10 @@ function ensureMap(){
   setTimeout(() => { if (_map) _map.invalidateSize(); }, 120);
   return _map;
 }
-/* ── 노선도 모달: TAGO 실시간 버스 위치 (15초 자동 갱신) ───────────── */
-const RLOC = { api: 'https://seosan-bus.aitalk-private.workers.dev/?action=loc&routeNo=',
+/* ── 노선도 모달: TAGO 실시간 버스 위치 (15초 자동 갱신, 예산 34370) ─────────────
+   Worker의 action=loc(서산 노선 조회)은 쓰지 않는다. 노선번호 → TAGO routeId 를 직접
+   조회하고, 그 routeId 로 예산(cityCode 34370) 차량 위치를 받는다. 보령 사이트와 같은 방식. */
+const RLOC = {
   path: 'https://seosan-bus.aitalk-private.workers.dev/?path=',
   timer: null, seq: 0, no: null, layer: null, droute: null, dynKey: null, viewKey: null, stops: {} };
 const rlEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -3319,7 +3321,7 @@ function rlStops(rid){
   if (!rid) return Promise.resolve(null);
   const hit = RLOC.stops[rid];
   if (hit) return hit;
-  const p = fetch(RLOC.path + 'BusRouteInfoInqireService/getRouteAcctoThrghSttnList&routeId=' + encodeURIComponent(rid) + '&numOfRows=300&pageNo=1&_=' + Date.now(), { cache: 'no-store' })
+  const p = fetch(RLOC.path + 'BusRouteInfoInqireService/getRouteAcctoThrghSttnList&cityCode=' + TAGO.city + '&routeId=' + encodeURIComponent(rid) + '&numOfRows=300&pageNo=1&_=' + Date.now(), { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(j => bmItems(j).map(s => ({ ord: Math.round(+s.nodeord), nm: String(s.nodenm || ''), lat: +s.gpslati, lng: +s.gpslong, id: s.nodeid }))
       .filter(s => isFinite(s.lat) && isFinite(s.lng) && isFinite(s.ord)).sort((a, b) => a.ord - b.ord))
@@ -3426,24 +3428,65 @@ function rlRender(items, byId){
     rlStatus('none', '현재 운행 중인 버스가 없습니다 (배차 대기 중) <span style="color:#8a948d">· TAGO 실시간 위치</span>', '');
   }
 }
+/* 노선번호 → TAGO routeId (예산 34370). 같은 번호가 방향별로 여러 개라 최대 4개까지 받는다. */
+function rlRouteIds(no){
+  const nm = String(no == null ? '' : no).trim();
+  if (!nm) return Promise.resolve([]);
+  return tagoGet('BusRouteInfoInqireService/getRouteNoList&cityCode=' + TAGO.city
+      + '&routeNo=' + encodeURIComponent(nm) + '&numOfRows=20')
+    .then(tagoItems)
+    .then(list => list.filter(r => String(r.routeno).trim() === nm)
+      .map(r => String(r.routeid || '')).filter(Boolean).slice(0, 4))
+    .catch(() => []);
+}
+/* 노선 한 대의 실시간 차량 위치 — TAGO BusLcInfoInqireService */
+function rlBusItems(rid){
+  return tagoGet('BusLcInfoInqireService/getRouteAcctoBusLcList&cityCode=' + TAGO.city
+      + '&routeId=' + encodeURIComponent(rid) + '&numOfRows=40')
+    .then(tagoItems)
+    .then(list => list.map(b => { b._rid = rid; return b; })
+      .filter(b => b && isFinite(Number(b.gpslati)) && isFinite(Number(b.gpslong))))
+    .catch(() => []);
+}
+/* TAGO 동시 세션 보호 — routeId 목록을 2개씩 순서대로 조회 */
+function rlEach(list, limit, fn){
+  return new Promise(resolve => {
+    const out = new Array(list.length);
+    let i = 0, left = list.length;
+    if (!left) return resolve(out);
+    const done = (k, v) => { out[k] = v; if (--left === 0) resolve(out); else next(); };
+    const next = () => {
+      if (i >= list.length) return;
+      const k = i++;
+      let p;
+      try { p = Promise.resolve(fn(list[k], k)); } catch(e){ p = Promise.reject(e); }
+      p.then(v => done(k, v), () => done(k, null));
+    };
+    for (let n = 0; n < Math.min(limit, list.length); n++) next();
+  });
+}
 function rlLoad(no){
   if (!RM.on || RM.no !== no) return;
   const seq = ++RLOC.seq;
-  fetch(RLOC.api + encodeURIComponent(no) + '&_=' + Date.now(), { cache: 'no-store' })
-    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(j => {
+  rlRouteIds(no)
+    .then(ids => {
       if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
-      const items = Array.isArray(j && j.items) ? j.items : [];
-      if (!items.length){ rlRender(items, null); return; }
-      const ids = [];
-      items.forEach(it => { const id = String(it.routeid || ''); if (id && ids.indexOf(id) < 0) ids.push(id); });
-      Promise.all(ids.map(id => rlStops(id))).then(list => {
-        if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
-        const byId = {};
-        ids.forEach((id, k) => { byId[id] = list[k]; });
-        rlRender(items, byId);
-        rlLiveRoute(list.filter(Boolean));
-      });
+      if (!ids.length){ rlRender([], null); return; }
+      return rlEach(ids, 2, rid => rlBusItems(rid))
+        .then(lists => {
+          if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
+          const items = [].concat.apply([], lists.filter(Boolean));
+          if (!items.length){ rlRender(items, null); return; }
+          const idsIn = [];
+          items.forEach(it => { const id = String(it._rid || it.routeid || ''); if (id && idsIn.indexOf(id) < 0) idsIn.push(id); });
+          return Promise.all(idsIn.map(id => rlStops(id))).then(list => {
+            if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
+            const byId = {};
+            idsIn.forEach((id, k) => { byId[id] = list[k]; });
+            rlRender(items, byId);
+            rlLiveRoute(list.filter(Boolean));
+          });
+        });
     })
     .catch(() => {
       if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
