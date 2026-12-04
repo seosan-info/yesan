@@ -1,0 +1,476 @@
+[
+ {
+  "w": 390,
+  "tabs": [
+   {
+    "tab": "clinic",
+    "count": "🏥 병의원·약국 103곳을 정리했습니다",
+    "cards": 103,
+    "groups": 2,
+    "subs": [
+     "소아청소년과1",
+     "내과·가정의학과8",
+     "이비인후과1",
+     "정형외과·외과6",
+     "산부인과1",
+     "피부과·비뇨기과·신경과0",
+     "일반의원8",
+     "치과20",
+     "한의원·한방14",
+     "안과·기타0",
+     "종합병원·응급3",
+     "약국33",
+     "🌙 야간진료13",
+     "🗓 일·공휴일 진료9"
+    ],
+    "listH": 32749,
+    "overflow": false
+   },
+   {
+    "tab": "mart",
+    "count": "🛒 마트·편의 26곳을 정리했습니다",
+    "cards": 26,
+    "groups": 4,
+    "subs": [
+     "대형마트·슈퍼4",
+     "동네마트·식자재18",
+     "전통시장3",
+     "편의점1",
+     "생활·편의0"
+    ],
+    "listH": 7286,
+    "overflow": false
+   },
+   {
+    "tab": "fitness",
+    "count": "💪 운동·체육 50곳을 정리했습니다",
+    "cards": 50,
+    "groups": 5,
+    "subs": [
+     "공공체육·수영7",
+     "헬스·PT17",
+     "요가·필라테스7",
+     "골프10",
+     "태권도·무예9"
+    ],
+    "listH": 16673,
+    "overflow": false
+   },
+   {
+    "tab": "park",
+    "count": "🛝 놀이터·키즈 22곳을 정리했습니다",
+    "cards": 22,
+    "groups": 2,
+    "subs": [
+     "근린공원·놀이터17",
+     "키즈카페5"
+    ],
+    "listH": 5819,
+    "overflow": false
+   },
+   {
+    "tab": "kids",
+    "count": "🚗 나들이 16곳을 정리했습니다",
+    "cards": 16,
+    "groups": 2,
+    "subs": [
+     "군내11",
+     "1시간 내5",
+     "1~2시간 내0",
+     "복합몰·실내2"
+    ],
+    "listH": 5305,
+    "overflow": false
+   },
+   {
+    "tab": "events",
+    "count": "4건을 정리했습니다",
+    "cards": 4,
+    "groups": 2,
+    "subs": [
+     "축제·행사2",
+     "공연1",
+     "체험·프로그램1",
+     "12월3",
+     "1월2",
+     "2월1"
+    ],
+    "listH": 1961,
+    "overflow": false
+   },
+   {
+    "tab": "deal",
+    "count": "31개 브랜드 · 이벤트 중 31곳",
+    "cards": 31,
+    "groups": 1,
+    "subs": [
+     "🔥 이벤트 중31",
+     "편의점4",
+     "뷰티·생활2",
+     "카페·빵·간식9",
+     "버거·치킨·피자15",
+     "마트1"
+    ],
+    "listH": 23049,
+    "overflow": false
+   },
+   {
+    "tab": "bus",
+    "count": "38개 노선 예산교통 농어촌버스 · 예산종합터미널 출발",
+    "cards": 38,
+    "groups": 1,
+    "subs": [
+     "시내버스38",
+     "시외·고속·기차8"
+    ],
+    "listH": 10280,
+    "overflow": false
+   },
+   {
+    "tab": "fav",
+    "count": "⭐ 즐겨찾기 0개 항목",
+    "cards": 0,
+    "groups": 0,
+    "subs": [],
+    "listH": 219,
+    "overflow": false
+   }
+  ],
+  "errors": [],
+  "docW": 390,
+  "vw": 390,
+  "town_yesan_clinic": "🏥 병의원·약국 89곳을 정리했습니다",
+  "town_sapgyo_clinic": "🏥 병의원·약국 14곳을 정리했습니다",
+  "deal_map": {
+   "rows": 2,
+   "rowMaps": 2,
+   "naver": "네이버지도 (지점 전체)|https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EC%98%88%EC%82%B0"
+  },
+  "deal_map_single": "네이버지도|https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%B6%A9%EB%82%A8%EC%98%88%EC%82%B0%EC%A0%90%20%EC%98%88%EC%82%B0",
+  "bus": {
+   "cards": 38,
+   "stops": 9,
+   "hub": 3,
+   "count": "38개 노선 예산교통 농어촌버스 · 예산종합터미널 출발"
+  },
+  "bus_search": 2,
+  "smodal_open": true,
+  "errors_after": []
+ },
+ {
+  "w": 360,
+  "tabs": [
+   {
+    "tab": "clinic",
+    "count": "🏥 병의원·약국 103곳을 정리했습니다",
+    "cards": 103,
+    "groups": 2,
+    "subs": [
+     "소아청소년과1",
+     "내과·가정의학과8",
+     "이비인후과1",
+     "정형외과·외과6",
+     "산부인과1",
+     "피부과·비뇨기과·신경과0",
+     "일반의원8",
+     "치과20",
+     "한의원·한방14",
+     "안과·기타0",
+     "종합병원·응급3",
+     "약국33",
+     "🌙 야간진료13",
+     "🗓 일·공휴일 진료9"
+    ],
+    "listH": 34489,
+    "overflow": false
+   },
+   {
+    "tab": "mart",
+    "count": "🛒 마트·편의 26곳을 정리했습니다",
+    "cards": 26,
+    "groups": 4,
+    "subs": [
+     "대형마트·슈퍼4",
+     "동네마트·식자재18",
+     "전통시장3",
+     "편의점1",
+     "생활·편의0"
+    ],
+    "listH": 7326,
+    "overflow": false
+   },
+   {
+    "tab": "fitness",
+    "count": "💪 운동·체육 50곳을 정리했습니다",
+    "cards": 50,
+    "groups": 5,
+    "subs": [
+     "공공체육·수영7",
+     "헬스·PT17",
+     "요가·필라테스7",
+     "골프10",
+     "태권도·무예9"
+    ],
+    "listH": 16846,
+    "overflow": false
+   },
+   {
+    "tab": "park",
+    "count": "🛝 놀이터·키즈 22곳을 정리했습니다",
+    "cards": 22,
+    "groups": 2,
+    "subs": [
+     "근린공원·놀이터17",
+     "키즈카페5"
+    ],
+    "listH": 5859,
+    "overflow": false
+   },
+   {
+    "tab": "kids",
+    "count": "🚗 나들이 16곳을 정리했습니다",
+    "cards": 16,
+    "groups": 2,
+    "subs": [
+     "군내11",
+     "1시간 내5",
+     "1~2시간 내0",
+     "복합몰·실내2"
+    ],
+    "listH": 5419,
+    "overflow": false
+   },
+   {
+    "tab": "events",
+    "count": "4건을 정리했습니다",
+    "cards": 4,
+    "groups": 2,
+    "subs": [
+     "축제·행사2",
+     "공연1",
+     "체험·프로그램1",
+     "12월3",
+     "1월2",
+     "2월1"
+    ],
+    "listH": 2045,
+    "overflow": false
+   },
+   {
+    "tab": "deal",
+    "count": "31개 브랜드 · 이벤트 중 31곳",
+    "cards": 31,
+    "groups": 1,
+    "subs": [
+     "🔥 이벤트 중31",
+     "편의점4",
+     "뷰티·생활2",
+     "카페·빵·간식9",
+     "버거·치킨·피자15",
+     "마트1"
+    ],
+    "listH": 24819,
+    "overflow": false
+   },
+   {
+    "tab": "bus",
+    "count": "38개 노선 예산교통 농어촌버스 · 예산종합터미널 출발",
+    "cards": 38,
+    "groups": 1,
+    "subs": [
+     "시내버스38",
+     "시외·고속·기차8"
+    ],
+    "listH": 10406,
+    "overflow": false
+   },
+   {
+    "tab": "fav",
+    "count": "⭐ 즐겨찾기 0개 항목",
+    "cards": 0,
+    "groups": 0,
+    "subs": [],
+    "listH": 219,
+    "overflow": false
+   }
+  ],
+  "errors": [],
+  "docW": 360,
+  "vw": 360,
+  "town_yesan_clinic": "🏥 병의원·약국 89곳을 정리했습니다",
+  "town_sapgyo_clinic": "🏥 병의원·약국 14곳을 정리했습니다",
+  "deal_map": {
+   "rows": 2,
+   "rowMaps": 2,
+   "naver": "네이버지도 (지점 전체)|https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EC%98%88%EC%82%B0"
+  },
+  "deal_map_single": "네이버지도|https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%B6%A9%EB%82%A8%EC%98%88%EC%82%B0%EC%A0%90%20%EC%98%88%EC%82%B0",
+  "bus": {
+   "cards": 38,
+   "stops": 9,
+   "hub": 3,
+   "count": "38개 노선 예산교통 농어촌버스 · 예산종합터미널 출발"
+  },
+  "bus_search": 2,
+  "smodal_open": true,
+  "errors_after": []
+ },
+ {
+  "w": 1280,
+  "tabs": [
+   {
+    "tab": "clinic",
+    "count": "🏥 병의원·약국 103곳을 정리했습니다",
+    "cards": 103,
+    "groups": 2,
+    "subs": [
+     "소아청소년과1",
+     "내과·가정의학과8",
+     "이비인후과1",
+     "정형외과·외과6",
+     "산부인과1",
+     "피부과·비뇨기과·신경과0",
+     "일반의원8",
+     "치과20",
+     "한의원·한방14",
+     "안과·기타0",
+     "종합병원·응급3",
+     "약국33",
+     "🌙 야간진료13",
+     "🗓 일·공휴일 진료9"
+    ],
+    "listH": 12233,
+    "overflow": false
+   },
+   {
+    "tab": "mart",
+    "count": "🛒 마트·편의 26곳을 정리했습니다",
+    "cards": 26,
+    "groups": 4,
+    "subs": [
+     "대형마트·슈퍼4",
+     "동네마트·식자재18",
+     "전통시장3",
+     "편의점1",
+     "생활·편의0"
+    ],
+    "listH": 3078,
+    "overflow": false
+   },
+   {
+    "tab": "fitness",
+    "count": "💪 운동·체육 50곳을 정리했습니다",
+    "cards": 50,
+    "groups": 5,
+    "subs": [
+     "공공체육·수영7",
+     "헬스·PT17",
+     "요가·필라테스7",
+     "골프10",
+     "태권도·무예9"
+    ],
+    "listH": 6815,
+    "overflow": false
+   },
+   {
+    "tab": "park",
+    "count": "🛝 놀이터·키즈 22곳을 정리했습니다",
+    "cards": 22,
+    "groups": 2,
+    "subs": [
+     "근린공원·놀이터17",
+     "키즈카페5"
+    ],
+    "listH": 2224,
+    "overflow": false
+   },
+   {
+    "tab": "kids",
+    "count": "🚗 나들이 16곳을 정리했습니다",
+    "cards": 16,
+    "groups": 2,
+    "subs": [
+     "군내11",
+     "1시간 내5",
+     "1~2시간 내0",
+     "복합몰·실내2"
+    ],
+    "listH": 2151,
+    "overflow": false
+   },
+   {
+    "tab": "events",
+    "count": "4건을 정리했습니다",
+    "cards": 4,
+    "groups": 2,
+    "subs": [
+     "축제·행사2",
+     "공연1",
+     "체험·프로그램1",
+     "12월3",
+     "1월2",
+     "2월1"
+    ],
+    "listH": 1119,
+    "overflow": false
+   },
+   {
+    "tab": "deal",
+    "count": "31개 브랜드 · 이벤트 중 31곳",
+    "cards": 31,
+    "groups": 1,
+    "subs": [
+     "🔥 이벤트 중31",
+     "편의점4",
+     "뷰티·생활2",
+     "카페·빵·간식9",
+     "버거·치킨·피자15",
+     "마트1"
+    ],
+    "listH": 10114,
+    "overflow": false
+   },
+   {
+    "tab": "bus",
+    "count": "38개 노선 예산교통 농어촌버스 · 예산종합터미널 출발",
+    "cards": 38,
+    "groups": 1,
+    "subs": [
+     "시내버스38",
+     "시외·고속·기차8"
+    ],
+    "listH": 4043,
+    "overflow": false
+   },
+   {
+    "tab": "fav",
+    "count": "⭐ 즐겨찾기 0개 항목",
+    "cards": 0,
+    "groups": 0,
+    "subs": [],
+    "listH": 197,
+    "overflow": false
+   }
+  ],
+  "errors": [],
+  "docW": 1280,
+  "vw": 1280,
+  "town_yesan_clinic": "🏥 병의원·약국 89곳을 정리했습니다",
+  "town_sapgyo_clinic": "🏥 병의원·약국 14곳을 정리했습니다",
+  "deal_map": {
+   "rows": 2,
+   "rowMaps": 2,
+   "naver": "네이버지도 (지점 전체)|https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%ED%95%98%EC%9D%B4%EB%A7%88%ED%8A%B8%20%EC%98%88%EC%82%B0"
+  },
+  "deal_map_single": "네이버지도|https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%B6%A9%EB%82%A8%EC%98%88%EC%82%B0%EC%A0%90%20%EC%98%88%EC%82%B0",
+  "bus": {
+   "cards": 38,
+   "stops": 9,
+   "hub": 3,
+   "count": "38개 노선 예산교통 농어촌버스 · 예산종합터미널 출발"
+  },
+  "bus_search": 2,
+  "smodal_open": true,
+  "errors_after": []
+ }
+]
