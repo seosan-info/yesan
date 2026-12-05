@@ -585,6 +585,7 @@ main{padding:20px 0 46px}
 .badge svg{width:12px;height:12px}
 .badge.time{background:var(--green-s);color:var(--green-d)}
 .badge.h2b{background:#edf1f9;color:#3a4f86}
+.badge.h3b{background:#f3ecf9;color:#6a3f86}
 .badge.fest{background:var(--gold-s);color:#7d5a0e}
 .badge.perf{background:var(--blue-s);color:#2b4f83}
 .badge.live{background:#eef4ef;color:#356b4e}
@@ -1440,7 +1441,7 @@ const TIERS = [
   { id:'park',    label:'🛝 놀이터·키즈',  sm:'🛝 놀이터·키즈', icon:'park', cat:'park',
     subs:[['근린공원·놀이터','근린공원·놀이터'],['키즈카페','키즈카페']] },
   { id:'kids',    label:'🚗 나들이',       sm:'🚗 나들이', icon:'kids', cat:'kids',
-    subs:[['예산','군내'],['1h','1시간 내'],['2h','1~2시간 내'],['indoor','복합몰·실내']] },
+    subs:[['예산','군내'],['1h','1시간 내'],['2h','1~2시간 내'],['3h','2~3시간'],['indoor','복합몰·실내']] },
   { id:'events',  label:'🎉 축제·공연',    sm:'🎉 축제·공연',   icon:'ev', cat:'events', subs:[] },
   { id:'deal',    label:'🎁 내주변할인',   sm:'🎁 내주변할인',  icon:'gift', cat:'deal',
     subs:[['live','🔥 이벤트 중'],['cvs','편의점'],['beauty','뷰티·생활'],
@@ -1471,6 +1472,7 @@ const META = {
   kids:{ c:'#3f7f4f', tint:'#eaf3ec', icon:'kids' },
   '1h':{ c:'#3f7f4f', tint:'#eaf3ec', icon:'kids' },
   '2h':{ c:'#4b6b7a', tint:'#ecf2f4', icon:'kids' },
+  '3h':{ c:'#6a4b86', tint:'#f2ecf8', icon:'kids' },
   festival:{ c:'#a8450f', tint:'#fdeadd', icon:'star' },
   perf:{ c:'#2f5f9e', tint:'#eaf0f9', icon:'ev' }
 };
@@ -1481,16 +1483,16 @@ const GROUP_TITLE = {
   fit_golf:'골프 · 스크린골프', fit_martial:'태권도 · 무예',
   park_play:'근린공원 · 놀이터', park_kids:'키즈카페 · 실내놀이터', mart_market:'전통시장',
   '예산':'예산군 안 시골 마을·계곡·체험',
-  '예산':'예산군 안 시골 마을·계곡·체험', '1h':'예산읍에서 차로 1시간 이내', '2h':'예산읍에서 차로 1시간 ~ 2시간'
+  '예산':'예산군 안 시골 마을·계곡·체험', '1h':'예산읍에서 차로 1시간 이내', '2h':'예산읍에서 차로 1시간 ~ 2시간', '3h':'예산읍에서 차로 2시간 ~ 3시간'
 };
 const BLOCKS = {
   all:['clinic','pharm','mart_big','mart_small','mart_market','mart_cvs','mart_life','fit_public','fit_gym','fit_yoga','fit_golf','fit_martial',
-       'park_play','park_kids','예산','1h','2h'],
+       'park_play','park_kids','예산','1h','2h','3h'],
   clinic:['clinic','pharm'],
   mart:['mart_big','mart_small','mart_market','mart_cvs','mart_life'],
   fitness:['fit_public','fit_gym','fit_yoga','fit_golf','fit_martial'],
   park:['park_play','park_kids'],
-  kids:['예산','1h','2h'],
+  kids:['예산','1h','2h','3h'],
   events:[],
   deal:[],
   bus:[]
@@ -1642,7 +1644,7 @@ function squash(s){ return norm(s).replace(/\s+/g,''); }
 
 function haystack(o){
   if (isKid(o)){
-    const band = o.band === '1h' ? '1시간 내 60분 이내' : '1~2시간 2시간 내 90분';
+    const band = o.band === '1h' ? '1시간 내 60분 이내' : (o.band === '3h' ? '2~3시간 3시간 내 180분' : '1~2시간 2시간 내 90분');
     return norm([o.n, o.region, o.age, o.desc, o.fee, o.hours, o.tags, band, '아이나들이 나들이'].join(' '));
   }
   if (isPark(o)){
@@ -1832,7 +1834,9 @@ function kidCard(k){
     ? `<span class="badge time">${svg('car')}차 ${k.min}분</span>`
     : (k.band === '예산'
       ? `<span class="badge time">${svg('car')}군내 · 차 ${k.min}분</span>`
-      : `<span class="badge h2b">${svg('car')}차 ${k.min}분</span>`);
+      : (k.band === '3h'
+        ? `<span class="badge h3b">${svg('car')}차 ${k.min}분</span>`
+        : `<span class="badge h2b">${svg('car')}차 ${k.min}분</span>`));
   const inbadge = k.indoor ? `<span class="badge live">실내·복합몰</span>` : '';
   return `<article class="card" data-cat="kids" data-g="${k.band}" style="--c:${META.kids.c};--tint:${META.kids.tint}">
     <div class="card-top">
@@ -1895,7 +1899,7 @@ function blockItems(key, tier, q){
     const hay = haystack(o);
     return hay.includes(q) || hay.replace(/\s+/g, '').includes(qf);
   };
-  if (key === '1h' || key === '2h' || key === '예산'){
+  if (key === '1h' || key === '2h' || key === '3h' || key === '예산'){
     return KIDS.filter(k => k.band === key && inSub(k, tier, state.sub) && matchQ(k));
   }
   return PLACES.filter(p => p.g === key && inSub(p, tier, state.sub) && matchQ(p));
@@ -1911,7 +1915,7 @@ function renderPlaces(){
     const items = blockItems(key, state.tier, q);
     if (!items.length) return;
     shownN += items.length;
-    const fn = (key === '1h' || key === '2h' || key === '예산') ? kidCard : placeCard;
+    const fn = (key === '1h' || key === '2h' || key === '3h' || key === '예산') ? kidCard : placeCard;
     parts.push(grpHead(key, items) + `<div class="grid">${items.map(fn).join('')}</div>`);
   });
 
