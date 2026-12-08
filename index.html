@@ -4269,19 +4269,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
     }catch(e){}
     finally{ setTimeout(function(){ busy = false; }, 0); }
   }
-  function infeedStat(kind){
-    try{
-      if (typeof statOff === 'function' && statOff()) return;
-      var k = String(kind || '').replace(/[^a-z0-9_]/gi, '') || 'etc';
-      var o = {};
-      o['littly/' + k] = {'.sv':{increment:1}};
-      if (typeof statSend === 'function') statSend(o);
-    }catch(e){}
-  }
-  document.addEventListener('click', function(e){
-    var a = e.target && e.target.closest && e.target.closest('[data-infeed-go]');
-    if (a) infeedStat(a.getAttribute('data-infeed-go'));
-  }, true);
+  /* 클릭 집계는 리틀리(litt.ly) 자체 통계로 본다.
+     site_stats 는 조회수·탭 경로만 쓰기 허용이라 littly/* 를 새로 쓰면 거부되므로 시도하지 않는다. */
   var _renderInfeed = render;
   render = function(){ _renderInfeed(); infeedMount(); };
   /* 전주처럼 render() 를 거치지 않고 목록을 다시 그리는 패치(80곳 더 보기)도
