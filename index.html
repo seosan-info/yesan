@@ -1334,9 +1334,9 @@ body.lock{overflow:hidden}
 </head>
 <body>
 
-<a class="dealdock" data-littly-topbar="1" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener noreferrer" aria-label="사이트가 맘에 드셨다면, 오늘의 특가모음도 한 번씩 구경해 보세요 (새 탭)">
+<a class="dealdock" data-littly-topbar="1" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener noreferrer" aria-label="유아세제 71%·전기요 67%·시리얼 7,020원! 오늘 쿠팡 역대급 특가 (새 탭)">
   <span class="dl-in">
-    <b><span aria-hidden="true">🎁</span> 사이트가 맘에 드셨다면,<br class="db-br"> 오늘의 특가모음도 한 번씩 구경해 보세요 <span class="db-cta">보러가기 <span aria-hidden="true">→</span></span></b>
+    <b><span aria-hidden="true">🔥</span> 유아세제 71%·전기요 67%<br class="db-br"> 시리얼 7,020원! 쿠팡 역대급 특가 <span class="db-cta">확인하기 <span aria-hidden="true">→</span></span></b>
   </span>
 </a>
 
@@ -4225,11 +4225,14 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
 (function(){
   if (window.__infeedDealCard) return;
   window.__infeedDealCard = true;
+  /* 2026-12-08 litt.ly/coupanghalin 실제 특가 기준 — 가격·상품이 바뀌면 이 블록만 고치면 된다. */
   var DEF = {
-    deal: { icon:'🎁', title:'쿠팡 오늘의 생필품·육아 특가 모음', badge:'오늘의 특가',
-            desc:'동네 할인 챙기실 때 함께 많이 보시는 로켓배송·생활 특가만 따로 모았어요' },
-    kids: { icon:'🎒', title:'나들이 준비물·간식 특가 모음', badge:'추천 특가',
-            desc:'아이랑 나가기 전 물티슈·간식·휴대용품 최저가 한 번에 모아뒀어요' }
+    deal: { icon:'🎁', title:'유아세제 71%·전기요 67% 오늘의 초특가', badge:'오늘만 역대급',
+            desc:'네이쳐러브메레 유아세제 8개 21,900원 · 후루트링 1.2kg 7,020원 · 방풍비닐 68% 외',
+            go:'오늘 특가 바로 확인' },
+    kids: { icon:'🎒', title:'아기물티슈 10팩 10,890원·나들이 간식 특가', badge:'육아·겨울 필수',
+            desc:'코멧 물티슈 10팩 40% · 한일 전기요 67% · 아동 방수 털부츠 46% 등 최저가 확인',
+            go:'특가 상품 보러가기' }
   };
   function infeedCardHTML(kind){
     var d = DEF[kind];
@@ -4238,7 +4241,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
       + '<div class="card-id"><h3>' + d.title + '</h3>'
       + '<span class="chip ifchip">' + d.badge + ' · 쿠팡 로켓배송</span></div></div>'
       + '<p class="desc">' + d.desc + '</p>'
-      + '<div class="acts"><a class="btn infeed-go" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener" data-infeed-go="' + kind + '">특가 보러가기 →</a></div>'
+      + '<div class="acts"><a class="btn infeed-go" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener" data-infeed-go="' + kind + '">' + d.go + ' →</a></div>'
       + '</div>';
   }
   var busy = false;
