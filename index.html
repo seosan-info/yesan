@@ -1317,6 +1317,17 @@ body.lock{overflow:hidden}
   .dealdock .db-cta{animation:ctaGlow 2.2s ease-in-out infinite!important}
   .dealdock .db-cta::after{animation:ctaSheen 2.8s ease-in-out infinite!important}
 }
+/* ── 인피드 특가 카드(리틀리) — 기존 .card 모양 그대로, 배지·테두리만 은은하게 ── */
+.card.infeed{border-color:#e9e6da;background:linear-gradient(180deg,#fffdf7 0%,var(--paper) 58%)}
+.card.infeed::before{opacity:.6;background:#dcae5a}
+.card.infeed .ico{background:#fbf1de;color:#a8781f;font-size:17px;line-height:1}
+.card.infeed .card-id h3{font-size:15.5px}
+.card.infeed .ifchip{background:#fbf1de;color:#96661c}
+.card.infeed .desc{margin-top:9px}
+.card.infeed .acts{padding-top:13px}
+.card.infeed .infeed-go{background:#fffaf0;border-color:#eadfc6;color:#8a5c12;font-weight:700;text-decoration:none}
+@media(hover:hover){.card.infeed .infeed-go:hover{background:#fdf4e3;border-color:#dfcda4;color:#7a4f0c}}
+.card.infeed .infeed-go:active{transform:translateY(1px)}
 </style>
 <meta name="google-site-verification" content="LnQcZxpckdjcC6m1n7itm77sTdT8FqLbrXxszqJqA2k" />
 <meta name="naver-site-verification" content="01f150ed731255cdedc901c8637d83a8ed151143" />
@@ -4206,6 +4217,81 @@ bmList.addEventListener('keydown', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden) bmClose(); });
 
+
+/* ══ 인피드 특가 카드(리틀리) ══════════════════════════════════════════════
+   🎁 내주변할인 · 🚗 아이 나들이 목록의 3번째 카드 뒤(목록이 3개 미만이면 맨 끝)에
+   기존 .card 모양을 그대로 따르는 특가 카드 1장을 끼워 넣는다.
+   DATA(deal/kids) 배열에는 아무것도 넣지 않으므로 탭 카운트·08:30·14:00 갱신과 무관하다. */
+(function(){
+  if (window.__infeedDealCard) return;
+  window.__infeedDealCard = true;
+  var DEF = {
+    deal: { icon:'🎁', title:'쿠팡 오늘의 생필품·육아 특가 모음', badge:'오늘의 특가',
+            desc:'동네 할인 챙기실 때 함께 많이 보시는 로켓배송·생활 특가만 따로 모았어요' },
+    kids: { icon:'🎒', title:'나들이 준비물·간식 특가 모음', badge:'추천 특가',
+            desc:'아이랑 나가기 전 물티슈·간식·휴대용품 최저가 한 번에 모아뒀어요' }
+  };
+  function infeedCardHTML(kind){
+    var d = DEF[kind];
+    return '<div class="card infeed" data-infeed="' + kind + '">'
+      + '<div class="card-top"><span class="ico" aria-hidden="true">' + d.icon + '</span>'
+      + '<div class="card-id"><h3>' + d.title + '</h3>'
+      + '<span class="chip ifchip">' + d.badge + ' · 쿠팡 로켓배송</span></div></div>'
+      + '<p class="desc">' + d.desc + '</p>'
+      + '<div class="acts"><a class="btn infeed-go" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener" data-infeed-go="' + kind + '">특가 보러가기 →</a></div>'
+      + '</div>';
+  }
+  var busy = false;
+  function infeedMount(){
+    if (busy) return;
+    var list = el && el.list;
+    if (!list) return;
+    busy = true;
+    try{
+      var kind = state && state.tier;
+      var want = (kind === 'deal' || kind === 'kids') ? kind : null;
+      var cur = list.querySelector('[data-infeed]');
+      if (cur && want && cur.getAttribute('data-infeed') === want) return;
+      if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
+      if (!want) return;
+      var cards = list.querySelectorAll('.grid > .card');
+      var box = document.createElement('div');
+      box.innerHTML = infeedCardHTML(want);
+      var card = box.firstChild;
+      if (cards.length >= 3){
+        cards[2].parentNode.insertBefore(card, cards[2].nextSibling);
+      } else if (cards.length){
+        cards[cards.length - 1].parentNode.appendChild(card);
+      } else {
+        var grid = list.querySelector('.grid');
+        (grid || list).appendChild(card);
+      }
+    }catch(e){}
+    finally{ setTimeout(function(){ busy = false; }, 0); }
+  }
+  function infeedStat(kind){
+    try{
+      if (typeof statOff === 'function' && statOff()) return;
+      var k = String(kind || '').replace(/[^a-z0-9_]/gi, '') || 'etc';
+      var o = {};
+      o['littly/' + k] = {'.sv':{increment:1}};
+      if (typeof statSend === 'function') statSend(o);
+    }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest && e.target.closest('[data-infeed-go]');
+    if (a) infeedStat(a.getAttribute('data-infeed-go'));
+  }, true);
+  var _renderInfeed = render;
+  render = function(){ _renderInfeed(); infeedMount(); };
+  /* 전주처럼 render() 를 거치지 않고 목록을 다시 그리는 패치(80곳 더 보기)도
+     특가 카드가 사라지지 않도록 목록 변화를 지켜본다. */
+  try{
+    if (window.MutationObserver && el && el.list)
+      new MutationObserver(function(){ infeedMount(); }).observe(el.list, { childList: true });
+  }catch(e){}
+  infeedMount();
+})();
 </script>
 <button class="totop-fab" id="totopFab" type="button" aria-label="맨 위로" title="맨 위로">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/></svg>
