@@ -1859,7 +1859,7 @@ function renderSubs(){
     el.subs.classList.add('on');
     const subs = EV_SUBS.map(t => [t, t, evSubCount(t), state.evt === t]);
     const months = MONTHS.map(m => [m, MONTH_LABEL[m], evMonthCount(m), state.evm === m]);
-    el.subs.innerHTML = chipRow(null, subs, 't', 'evmon') + chipRow(null, months, 'm', 'evmon');
+    el.subs.innerHTML = chipRow(null, months, 'm', 'evmon') + chipRow(null, subs, 't', 'evmon');
     return;
   }
   const list = (t && t.subs) || [];
