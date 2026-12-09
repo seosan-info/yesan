@@ -773,8 +773,11 @@ def build_places_page(site: Site, tabs: list, key: str):
     facts = []
     for sid, sec_name, cnt, groups in sections:
         body.append(f'<h2>{esc(sec_name)} <span class="n">{fmt(cnt)}곳</span></h2>')
-        for gname, arr in groups.items():
-            body.append(f'<h3>{esc(gname)} <span class="n">{fmt(len(arr))}곳</span></h3>')
+        only = list(groups.items())
+        skip_h3 = len(only) == 1 and only[0][0] == sec_name
+        for gname, arr in only:
+            if not skip_h3:
+                body.append(f'<h3>{esc(gname)} <span class="n">{fmt(len(arr))}곳</span></h3>')
             body.append('<ul class="list">')
             for p in arr:
                 body.append(place_li(p))
