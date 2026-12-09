@@ -966,12 +966,33 @@ def event_li(e: dict) -> str:
     return "\n".join(out)
 
 
+def deal_month(site: Site) -> str:
+    """브랜드 이벤트 기간 표기에서 가장 많이 나오는 연·월을 뽑는다(없으면 meta.months)."""
+    cnt = Counter()
+    for b in site.brands:
+        for ev in (b.get("events") or []):
+            if not isinstance(ev, dict):
+                continue
+            for m in re.finditer(r"(20\d{2})\.(\d{1,2})", str(ev.get("w") or "")):
+                cnt[f"{m.group(1)}.{int(m.group(2)):02d}"] += 1
+    ym = ""
+    if cnt:
+        ym = cnt.most_common(1)[0][0]
+    else:
+        months = (site.data.get("meta") or {}).get("months") or []
+        if months:
+            ym = months[0]
+    m = re.match(r"(\d{4})[.-](\d{1,2})", ym)
+    return f"{m.group(1)}년 {int(m.group(2))}월" if m else ""
+
+
 def build_deal_page(site: Site, tabs: list):
     path = "guide/deal/"
     brands = site.brands
     n_events = sum(len([x for x in (b.get("events") or []) if isinstance(x, dict)]) for b in brands)
     n_stores = sum(len([x for x in (b.get("stores") or []) if isinstance(x, dict)]) for b in brands)
-    title = f"{site.label} 할인·이벤트 {fmt(len(brands))}개 브랜드 (12월) | {site.label} 생활정보"
+    dmon = deal_month(site)
+    title = f"{site.label} 할인·이벤트 {fmt(len(brands))}개 브랜드" + (f" ({dmon})" if dmon else "") + f" | {site.label} 생활정보"
     desc = (f"{site.label} 안에 매장이 있는 프랜차이즈 {fmt(len(brands))}개 브랜드의 진행 중 할인·이벤트 {fmt(n_events)}건과 "
             f"지점 {fmt(n_stores)}곳을 정리했습니다. 브랜드별 행사 조건과 우리 동네 지점을 함께 볼 수 있습니다.")
     h1 = f"{site.label}에서 쓸 수 있는 할인·이벤트 {fmt(len(brands))}개 브랜드"
