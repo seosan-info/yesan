@@ -3454,7 +3454,7 @@ function nsShell(){
   return '<section class="nstop" id="nstop" aria-labelledby="nstopT">'
     + '<p class="nstop-live" id="nstopLive"><i class="live-dot" aria-hidden="true"></i><b>실시간</b> '
     + '<span id="nstopLiveTxt">내 위치로 가까운 정류장을 찾아보세요</span>'
-    + '<span class="nstop-cd" aria-hidden="true">·</span><span class="nstop-cd">30초 자동 갱신</span></p>'
+    + '<span class="nstop-cd" aria-hidden="true">·</span><span class="nstop-cd">15초 자동 갱신</span></p>'
     + '<div class="nstop-h"><h2 id="nstopT"><span aria-hidden="true">📍</span>내 위치 가까운 버스정류장'
     + '<span class="nstop-top">상행·하행 TOP 3</span></h2>'
     + '<div class="nstop-tools"><button class="nstop-rf" type="button" id="nstopRf">📍 내 위치로 찾기</button></div></div>'
@@ -3706,6 +3706,74 @@ function nstopPick(i){
 }
 /* '📍 내 위치로 찾기'·'다시 찾기' 버튼 — 누를 때마다 항상 위치를 새로 조회한다 */
 function nstopLocate(){ nsGeoRun(true); }
+/* ── 버스 탭 백그라운드 프리페치 ─────────────────────────────────
+   탭을 누르기 전에 정류장 목록과 도착정보를 미리 받아 둔다.
+   · 버스 탭을 누르면 nstopBind 가 이미 받아 둔 NSTOP.groups·dirs 로 곧바로 그린다.
+   · 위치 권한 팝업은 띄우지 않는다 — 저장한 정류장 → 최근 저장 위치 → 첫 거점 → 기본 중심 순.
+   · 사용자가 먼저 탭을 눌러 조회 중(NSTOP.busy)이거나 목록이 이미 있으면 중복 호출하지 않는다. */
+function nsNearGroups(all, lat, lng, max){
+  const near = all.map(s => ({ s:s, d:Math.round(nsDistance(lat, lng, s.lat, s.lng)) }))
+    .sort((a, b) => a.d - b.d).slice(0, 40);
+  const groups = [];
+  near.forEach(it => {
+    let g = null;
+    for (const x of groups){
+      if (x.name !== it.s.nm || x.nodes.length >= 2) continue;
+      if (nsDistance(x.nodes[0].lat, x.nodes[0].lng, it.s.lat, it.s.lng) < 600){ g = x; break; }
+    }
+    if (!g){ g = { name: it.s.nm, distance: it.d, nodes: [], live: false }; groups.push(g); }
+    g.nodes.push({ id: it.s.id, no: it.s.no, distance: it.d, lat: it.s.lat, lng: it.s.lng, live: 0 });
+  });
+  groups.sort((a, b) => a.distance - b.distance);
+  return groups.slice(0, max || 8);
+}
+function nstopPrefetch(){
+  if (NSTOP.pre || NSTOP.busy || NSTOP.groups.length) return;
+  NSTOP.pre = 1;
+  const guard = setTimeout(() => { NSTOP.pre = 0; }, 25000);   /* 응답이 멈춰도 프리페치 잠금이 남지 않게 */
+  const end = () => { clearTimeout(guard); NSTOP.pre = 0; };
+  const taken = () => !!(NSTOP.busy || NSTOP.groups.length);
+  const p = nsSavedPick();
+  const sv = nsSaved();
+  nsStops().then(all => {
+    if (taken()) return;
+    NSTOP.all = all;
+    if (p){
+      const hb = p.hub ? NS_HUBS.filter(h => h.t === p.hub)[0] : null;
+      const g = hb ? nsHubGroup(all, hb) : nsStopGroup(all, p);
+      if (!g || !g.nodes.length || !g.nodes[0].id) return;
+      NSTOP.mode = 'stop'; NSTOP.note = ''; NSTOP.auto = false;
+      NSTOP.sel = { nm:g.nodes[0].nm, id:g.nodes[0].id, label:(p.label || (hb && hb.t) || p.nm),
+        hub:(hb && hb.t) || '', lat:g.nodes[0].lat, lng:g.nodes[0].lng, no:g.nodes[0].no || '' };
+      NSTOP.groups = [g]; NSTOP.gi = 0;
+      return nstopLoad(true);
+    }
+    if (sv){
+      const groups = nsNearGroups(all, sv.lat, sv.lng, 8);
+      if (!groups.length) return;
+      NSTOP.lat = sv.lat; NSTOP.lng = sv.lng;
+      NSTOP.mode = 'near'; NSTOP.sel = null; NSTOP.note = ''; NSTOP.auto = false;
+      NSTOP.groups = groups; NSTOP.gi = 0;
+      return nstopLoad(true);
+    }
+    const hub = NS_HUBS[0];
+    const hg = hub ? nsHubGroup(all, hub) : null;
+    if (hg && hg.nodes.length && hg.nodes[0].id){
+      NSTOP.mode = 'stop'; NSTOP.note = ''; NSTOP.auto = false;
+      NSTOP.sel = { nm:hg.nodes[0].nm, id:hg.nodes[0].id, label:hub.t, hub:hub.t,
+        lat:hg.nodes[0].lat, lng:hg.nodes[0].lng, no:hg.nodes[0].no || '' };
+      NSTOP.groups = [hg]; NSTOP.gi = 0;
+      return nstopLoad(true);
+    }
+    const groups = nsNearGroups(all, NS_DEF.lat, NS_DEF.lng, 8);
+    if (!groups.length) return;
+    NSTOP.lat = NS_DEF.lat; NSTOP.lng = NS_DEF.lng;
+    NSTOP.mode = 'near'; NSTOP.sel = null; NSTOP.auto = false;
+    NSTOP.note = '아직 위치를 확인하지 않아 ' + NS_DEF_LABEL + ' 기준으로 보여드립니다.';
+    NSTOP.groups = groups; NSTOP.gi = 0;
+    return nstopLoad(true);
+  }).catch(end).then(end);
+}
 function nstopStart(){
   nstopStop();
   NSTOP.timer = setInterval(() => {
@@ -3713,7 +3781,7 @@ function nstopStart(){
     if (!document.getElementById('nstop')){ nstopStop(); return; }
     if (!NSTOP.groups.length) return;
     nstopLoad(true);
-  }, 30000);
+  }, 15000);
 }
 function nstopStop(){ if (NSTOP.timer){ clearInterval(NSTOP.timer); NSTOP.timer = null; } }
 function nstopBind(){
@@ -3871,7 +3939,7 @@ function smArrEnsure(nodes){
     box.className = 'sm-arr';
     box.innerHTML = '<div class="sm-arr-h"><b>실시간 도착</b><span class="sm-arr-at" id="smarrAt"></span></div>'
       + '<ul class="sm-arr-list" id="smarrList"></ul>'
-      + '<p class="sm-arr-n">국토부 TAGO 예산군 농어촌버스 · 30초마다 갱신</p>';
+      + '<p class="sm-arr-n">국토부 TAGO 예산군 농어촌버스 · 15초마다 갱신</p>';
     const links = document.getElementById('smlinks');
     body.insertBefore(box, links || null);
   }
@@ -3881,7 +3949,7 @@ function smArrEnsure(nodes){
     const m = document.getElementById('smodal');
     if (!m || m.hidden){ clearInterval(TAGO.timer); TAGO.timer = null; return; }
     if (!document.hidden) smArrivals(nodes);
-  }, 30000);
+  }, 15000);
 }
 function tagoStopOf(el){
   const nm = el.getAttribute('data-nm') || el.textContent.trim();
@@ -3906,6 +3974,9 @@ document.addEventListener('click', e => {
 });
 
 renderAll();
+
+/* 메인 화면 렌더링을 마친 뒤 버스 탭 자료를 백그라운드로 미리 받아 둔다 — 탭 클릭 즉시 표시 */
+setTimeout(function(){ try{ nstopPrefetch(); }catch(e){} }, 400);
 try{ statMeSetup(); }catch(e){}
 try{ statView(); }catch(e){}
 
