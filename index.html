@@ -1329,15 +1329,87 @@ body.lock{overflow:hidden}
 .card.infeed .infeed-go{background:#fffaf0;border-color:#eadfc6;color:#8a5c12;font-weight:700;text-decoration:none}
 @media(hover:hover){.card.infeed .infeed-go:hover{background:#fdf4e3;border-color:#dfcda4;color:#7a4f0c}}
 .card.infeed .infeed-go:active{transform:translateY(1px)}
+
+
+/* ══ 검색줄 + 작은 즐겨찾기 별 (2026-12-09 파일럿: 3×3 9번째 칸에서 이동) ══ */
+.searchrow{display:flex;align-items:center;gap:8px}
+.searchrow .searchbox{flex:1 1 auto;min-width:0}
+.searchrow.solo{justify-content:flex-end}
+.favstar{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:46px;min-width:54px;padding:0 11px;
+  border:1px solid var(--line);border-radius:14px;background:#fff;color:#9a7a12;font:inherit;cursor:pointer;
+  box-shadow:var(--sh1);transition:background .16s,border-color .16s,color .16s,box-shadow .16s,transform .16s}
+.favstar .fs-ic{font-size:17px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif}
+.favstar .fs-n{font-size:12px;font-weight:750;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1}
+.favstar[aria-pressed="true"]{background:#fff6d9;border-color:#e8c65f;color:#8a6410;box-shadow:0 0 0 3px rgba(232,198,95,.18)}
+.favstar[aria-pressed="true"] .fs-n{color:#8a6410}
+@media(hover:hover){.favstar:hover{background:#fdfaf1;border-color:#e0d6b6;transform:translateY(-1px)}}
+.favstar:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:560px){
+  .favstar{height:44px;min-width:50px;padding:0 9px;border-radius:13px}
+  .favstar .fs-ic{font-size:16px}
+  .favstar .fs-n{font-size:11.4px}
+}
+
+/* ══ 🔥 오늘특가 탭 — 다른 8개 탭과 확실히 구분되는 따뜻한 오렌지/레드 ══ */
+.tab.tab-hot{background:#fff4ea;border-color:#f4b98c;color:#a63d0d;font-weight:750}
+.tab.tab-hot .ic{opacity:.85}
+.tab.tab-hot .num{background:#fbe1cf;color:#a63d0d}
+@media(hover:hover){.tab.tab-hot:hover{background:#ffeadb;border-color:#eaa06a;color:#8f3208}}
+.tab.tab-hot[aria-selected="true"]{background:linear-gradient(135deg,#e2490f 0%,#c02a0b 100%);border-color:#c02a0b;color:#fff;
+  box-shadow:0 6px 16px rgba(190,55,12,.3)}
+.tab.tab-hot[aria-selected="true"] .num{background:rgba(255,255,255,.24);color:#fff}
+@media(max-width:560px){
+  .tab.tab-hot .num{background:transparent;color:#b8480f}
+  .tab.tab-hot[aria-selected="true"] .num{background:transparent;color:rgba(255,255,255,.86)}
+}
+
+/* ══ 🔥 오늘특가 내용 — 리틀리 실상품 카드 ══ */
+.hd-lead{margin:2px 0 13px;padding:14px 15px;border:1px solid #f6d2b6;border-radius:16px;
+  background:linear-gradient(135deg,#fff6ef 0%,#fff1e3 100%)}
+.hd-lead h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.03em;color:#a5380c}
+.hd-lead p{margin:6px 0 0;font-size:12.6px;line-height:1.5;color:#7a5a45;word-break:keep-all}
+.hd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(min-width:700px){.hd-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}}
+.hd-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:11px 11px 12px;
+  border:1px solid #f3d3bb;border-radius:14px;background:linear-gradient(180deg,#fffaf6 0%,#fff5ec 100%);
+  text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(150,60,10,.06);
+  transition:transform .16s,box-shadow .16s,border-color .16s}
+@media(hover:hover){.hd-card:hover{transform:translateY(-2px);border-color:#eab68d;box-shadow:0 8px 20px rgba(160,60,10,.13)}}
+.hd-card:active{transform:translateY(0)}
+.hd-card:focus-visible{outline:2px solid #e2490f;outline-offset:2px}
+.hd-top{display:flex;align-items:center;gap:6px;min-width:0}
+.hd-emoji{flex:0 0 auto;font-size:17px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif}
+.hd-off{flex:0 0 auto;font-size:11.6px;font-weight:800;line-height:1;color:#fff;letter-spacing:-.01em;
+  padding:4px 6px;border-radius:7px;background:linear-gradient(135deg,#ef5a17 0%,#c8240b 100%)}
+.hd-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:13.1px;font-weight:750;line-height:1.34;letter-spacing:-.025em;color:#3b251a;word-break:keep-all}
+.hd-price{margin-top:auto;font-size:15.2px;font-weight:800;line-height:1.2;color:#c0260c;letter-spacing:-.02em}
+.hd-note{font-size:11.3px;line-height:1.42;color:#7d6152;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hd-all{display:flex;align-items:center;justify-content:center;gap:6px;margin:13px 0 0;padding:14px 12px;
+  border-radius:14px;background:linear-gradient(96deg,#b02a19 0%,#d8451f 45%,#ef7c15 100%);color:#fff;
+  font-size:14.2px;font-weight:800;letter-spacing:-.03em;text-decoration:none;
+  box-shadow:0 6px 18px rgba(160,45,10,.26)}
+.hd-all:active{transform:translateY(1px)}
+.hd-all:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+.hd-fine{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--muted);text-align:center;word-break:keep-all}
+@media(max-width:400px){
+  .hd-card{padding:10px 10px 11px;gap:5px}
+  .hd-name{font-size:12.5px}
+  .hd-price{font-size:14.4px}
+  .hd-note{font-size:10.9px}
+  .hd-lead{padding:12px 13px}
+  .hd-lead h2{font-size:15.6px}
+}
 </style>
 <meta name="google-site-verification" content="LnQcZxpckdjcC6m1n7itm77sTdT8FqLbrXxszqJqA2k" />
 <meta name="naver-site-verification" content="01f150ed731255cdedc901c8637d83a8ed151143" />
 </head>
 <body>
 
-<a class="dealdock" data-littly-topbar="1" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener noreferrer" aria-label="유아세제 71%·전기요 67%·시리얼 7,020원! 오늘 쿠팡 역대급 특가 (새 탭)">
+<a class="dealdock" data-littly-topbar="1" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener noreferrer" aria-label="유아세제 71%·전기요 67%·가습기 60%! 오늘 쿠팡 역대급 특가 (새 탭)">
   <span class="dl-in">
-    <b><span aria-hidden="true">🔥</span> 유아세제 71%·전기요 67%<br class="db-br"> 시리얼 7,020원! 쿠팡 역대급 특가 <span class="db-cta">확인하기 <span aria-hidden="true">→</span></span></b>
+    <b><span aria-hidden="true">🔥</span> 유아세제 71%·전기요 67%<br class="db-br"> 가습기 60%! 쿠팡 역대급 특가 <span class="db-cta">확인하기 <span aria-hidden="true">→</span></span></b>
   </span>
 </a>
 
@@ -1361,10 +1433,13 @@ body.lock{overflow:hidden}
 
 <div class="toolbar">
   <div class="wrap">
-    <div class="searchbox" id="searchbox">
-      <span class="sic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.7 15.7 4.6 4.6"/></svg></span>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="이름·진료과·지역 검색" aria-label="검색">
-      <button class="clear" id="clear" type="button" aria-label="검색어 지우기">×</button>
+    <div class="searchrow" id="searchrow">
+      <div class="searchbox" id="searchbox">
+        <span class="sic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.7 15.7 4.6 4.6"/></svg></span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="이름·진료과·지역 검색" aria-label="검색">
+        <button class="clear" id="clear" type="button" aria-label="검색어 지우기">×</button>
+      </div>
+      <button class="favstar" id="favstar" type="button" aria-pressed="false" aria-label="즐겨찾기 보기"><span class="fs-ic" aria-hidden="true">☆</span><span class="fs-n" id="favstarn">0</span></button>
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="큰 분류"></div>
     <div class="townrow" id="townrow" role="group" aria-label="동네 선택">
@@ -1510,6 +1585,7 @@ const ICONS = {
   park:'<path d="M12 3.4a5.4 5.4 0 0 1 5.4 5.4c0 2.6-1.8 4.7-4.2 5.3v5.9"/><path d="M8.6 20.2h6.8"/><path d="M12 14.1a5.4 5.4 0 0 1-5.4-5.3"/><path d="M7.4 12.4 5.6 14.2"/><path d="M16.6 12.4l1.8 1.8"/>',
   ev:'<rect x="3.4" y="5" width="17.2" height="15.6" rx="3.2"/><path d="M7.8 3.2v3.4"/><path d="M16.2 3.2v3.4"/><path d="M3.4 9.4h17.2"/><path d="M8.6 13.4h2"/><path d="M13.4 13.4h2"/><path d="M8.6 17h2"/><path d="M13.4 17h2"/>',
   star:'<path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8Z"/>',
+  fire:'<path d="M12 2.6c3.2 3.4 5.6 5.6 5.6 9.2A5.6 5.6 0 0 1 12 17.4a5.6 5.6 0 0 1-5.6-5.6c0-2 .8-3.4 2.2-4.7.2 1.4.8 2.3 1.7 2.7-.5-2.4.1-4.6 1.7-7.2Z"/><path d="M12 21.4c-2.1 0-3.8-1.5-3.8-3.5 0-1.3.6-2.3 1.6-3.3.2.9.5 1.5 1.1 1.9.2-1.5.7-2.5 1.1-3 1.6 1.7 3.8 2.6 3.8 4.4 0 2-1.7 3.5-3.8 3.5Z"/>',
   burger:'<path d="M4.4 8.8c0-2.5 3.4-4.4 7.6-4.4s7.6 1.9 7.6 4.4"/><path d="M4.4 11.5h15.2"/><path d="M4.4 14.2h15.2"/><path d="M5.8 16.8c1.3 1.3 3.6 2 6.2 2s4.9-.7 6.2-2"/>',
   mart:'<path d="M4 9.4h16l-1.4 9.2a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 9.4Z"/><path d="m8.4 9.4 2-5.6"/><path d="m15.6 9.4-2-5.6"/><path d="M9.8 13.2v3.4"/><path d="M14.2 13.2v3.4"/>',
   pill:'<rect x="2.9" y="9.1" width="18.2" height="5.8" rx="2.9"/><path d="M12 9.1v5.8"/>',
@@ -1558,7 +1634,7 @@ const TIERS = [
           ['cafe','카페·빵·간식'],['chicken','버거·치킨·피자'],['mart','마트']] },
   { id:'bus',     label:'🚌 버스노선표',   sm:'🚌 버스노선표',   icon:'bus',
     subs:[['city','시내버스'],['inter','시외·고속·기차']] },
-  { id:'fav',     label:'⭐ 즐겨찾기',    sm:'⭐ 즐겨찾기',    icon:'star', subs:[] }
+  { id:'hotdeal', label:'오늘특가',   sm:'🔥 오늘특가', icon:'fire', hot:true, subs:[] }
 ];
 const TIER_MAP = {};
 TIERS.forEach(t => TIER_MAP[t.id] = t);
@@ -1739,6 +1815,8 @@ const el = {
   q: document.getElementById('q'),
   clear: document.getElementById('clear'),
   searchbox: document.getElementById('searchbox'),
+  searchrow: document.getElementById('searchrow'),
+  favstar: document.getElementById('favstar'),
   tabs: document.getElementById('tabs'),
   subs: document.getElementById('subs'),
   count: document.getElementById('count'),
@@ -1789,6 +1867,7 @@ function inSub(o, tier, sub){
 function tierCount(tier){
   if (tier === 'bus') return null;
   if (tier === 'fav') return favTotal();
+  if (tier === 'hotdeal') return HOTDEALS.length;
   if (tier === 'events') return EVENTS.length;
   if (tier === 'deal') return DEALS.length;
   return ALL.filter(o => inTier(o, tier)).length;
@@ -1828,10 +1907,11 @@ function evEndKey(e){
 function renderTabs(){
   el.tabs.innerHTML = TIERS.map(t => {
     const on = state.tier === t.id;
-    return `<button class="tab" type="button" role="tab" data-tier="${t.id}" aria-selected="${on}" tabindex="${on ? 0 : -1}">`
+    return `<button class="tab${t.hot ? ' tab-hot' : ''}" type="button" role="tab" data-tier="${t.id}" aria-selected="${on}" tabindex="${on ? 0 : -1}">`
       + `${svg(t.icon,'ic')}<span class="lg">${t.label}</span><span class="sm">${t.sm}</span>`
       + (tierCount(t.id) === null ? '' : `<span class="num">${tierCount(t.id)}</span>`) + `</button>`;
   }).join('');
+  syncFavStar();
 }
 
 function chipRow(label, items, act, mod){
@@ -1841,9 +1921,24 @@ function chipRow(label, items, act, mod){
   ).join('') + `</div>`;
 }
 
+/* 검색창 옆 작은 별 — 즐겨찾기 개수 뱃지를 지금 값으로 맞춘다 */
+function syncFavStar(){
+  const b = document.getElementById('favstar');
+  if (!b) return;
+  const n = favTotal();
+  const num = b.querySelector('.fs-n');
+  if (num) num.textContent = String(n);
+  const on = state.tier === 'fav';
+  const ic = b.querySelector('.fs-ic');
+  if (ic) ic.textContent = on ? '★' : '☆';
+  b.setAttribute('aria-pressed', String(on));
+  b.setAttribute('aria-label', '즐겨찾기 ' + n + '개 ' + (on ? '닫기' : '보기'));
+}
+
+
 function renderSubs(){
   const t = TIER_MAP[state.tier];
-  if (state.tier === 'fav'){ el.subs.classList.remove('on'); el.subs.innerHTML = ''; return; }
+  if (state.tier === 'fav' || state.tier === 'hotdeal'){ el.subs.classList.remove('on'); el.subs.innerHTML = ''; return; }
   if (state.tier === 'deal'){
     el.subs.classList.add('on');
     const chips = (t.subs || []).filter(([id]) => id === 'all' || id === 'live' || dealSubCount(id) > 0);
@@ -2480,6 +2575,7 @@ if (geobtn) geobtn.addEventListener('click', () => {
 
 function render(){
   if (state.tier === 'fav') renderFav();
+  else if (state.tier === 'hotdeal') renderHotdeal();
   else if (state.tier === 'bus') renderBus();
   else if (state.tier === 'events') renderEvents();
   else if (state.tier === 'deal') renderDeals();
@@ -2520,10 +2616,11 @@ function selectTier(id){
     : id === 'kids' ? '나들이·지역·연령 검색'
     : '이름·진료과·지역 검색';
   const gr = document.querySelector('.georow');
-  if (gr) gr.style.display = (id === 'bus' || id === 'events' || id === 'fav') ? 'none' : '';
+  if (gr) gr.style.display = (id === 'bus' || id === 'events' || id === 'fav' || id === 'hotdeal') ? 'none' : '';
   if (geoState.on && (id === 'bus' || id === 'events' || id === 'fav')) geoMsg('', false);
   if (id === 'bus' || id === 'fav'){ state.q = ''; el.q.value = ''; el.searchbox.classList.remove('has-q'); }
-  el.searchbox.style.display = id === 'bus' ? 'none' : '';
+  el.searchbox.style.display = (id === 'bus' || id === 'hotdeal') ? 'none' : '';
+  if (el.searchrow) el.searchrow.classList.toggle('solo', id === 'bus' || id === 'hotdeal');
   renderAll();
   scrollListTop();
 }
@@ -2543,6 +2640,16 @@ el.tabs.addEventListener('keydown', e => {
   const i = list.findIndex(t => t.getAttribute('aria-selected') === 'true');
   const next = list[(i + (e.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length];
   if (next){ e.preventDefault(); next.focus(); next.click(); }
+});
+/* 검색창 옆 작은 별 → 즐겨찾기 화면(⭐ 목록 그대로). 다시 누르면 보던 탭으로 돌아간다. */
+let favBack = 'clinic';
+if (el.favstar) el.favstar.addEventListener('click', () => {
+  if (state.tier === 'fav'){
+    selectTier(TIER_MAP[favBack] ? favBack : 'clinic');
+  } else {
+    favBack = TIER_MAP[state.tier] ? state.tier : 'clinic';
+    selectTier('fav');
+  }
 });
 el.list.addEventListener('click', e => {
   const tm = e.target.closest('.tmore');
@@ -2910,6 +3017,39 @@ function renderFav(){
     return;
   }
   el.list.innerHTML = parts.join('');
+}
+
+/* ── 🔥 오늘특가 (서산 파일럿) — 리틀리(litt.ly/coupanghalin) 실상품 카드 ──
+   2026-12-09 12:2x 리틀리 페이지에 올라온 상품 그대로. 상품명·할인율·특가만 적고
+   페이지에 없는 값은 쓰지 않는다. 가격이 바뀌면 이 배열만 고치면 된다. */
+const HOTDEAL_URL = 'https://litt.ly/coupanghalin';
+const HOTDEALS = [
+  { emo:'🧺', name:'네이쳐러브메레 유아세제 1.3L 8개', off:71, price:'21,900원', note:'1.3L 8개 대용량 — 1개당 약 2,738원' },
+  { emo:'🔥', name:'한일의료기 탄소열선 전기요', off:67, price:'24,900원', note:'겨울철 침구 특가 — 탄소열선 전기요' },
+  { emo:'💧', name:'신일 초음파 가습기 2.4L', off:60, price:'31,900원', note:'건조한 겨울 실내용 2.4L 초음파 가습기' },
+  { emo:'🔥', name:'퍼실 디스크 캡슐세제 26개입', off:62, price:'12,480원', note:'26개입 캡슐형 — 한 번에 한 알' },
+  { emo:'🧴', name:'세타필 모이스춰라이징 로션 591ml', off:50, price:'12,360원', note:'591ml 대용량 보습 로션' },
+  { emo:'🌬️', name:'창문 지퍼식 EVA 방풍비닐', off:68, price:'12,660원', note:'창문 단열·방풍용 지퍼식' }
+];
+function hdEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[m]));
+}
+function hotdealCard(d){
+  const label = hdEsc(d.name) + ' ' + d.off + '% ' + hdEsc(d.price) + ' — 리틀리 특가 페이지 (새 탭)';
+  return `<a class="hd-card" href="${HOTDEAL_URL}" target="_blank" rel="noopener noreferrer" aria-label="${label}">`
+    + `<span class="hd-top"><span class="hd-emoji" aria-hidden="true">${d.emo}</span><span class="hd-off">${d.off}%</span></span>`
+    + `<span class="hd-name">${hdEsc(d.name)}</span>`
+    + `<span class="hd-price">${hdEsc(d.price)}</span>`
+    + `<span class="hd-note">${hdEsc(d.note)}</span>`
+    + `</a>`;
+}
+function renderHotdeal(){
+  el.count.innerHTML = `<span class="where">🔥 오늘특가</span> <b>${HOTDEALS.length}</b>개 상품`;
+  el.list.innerHTML = `<div class="hd-lead"><h2>🔥 오늘의 쿠팡 특가</h2>
+      <p>쿠팡에서 지금 뜨는 생필품·겨울템을 모았어요. 카드를 누르면 오늘 특가 페이지(리틀리)로 이동합니다.</p></div>
+    <div class="hd-grid">${HOTDEALS.map(hotdealCard).join('')}</div>
+    <a class="hd-all" href="${HOTDEAL_URL}" target="_blank" rel="noopener noreferrer" aria-label="오늘 특가 전체 보기 — 리틀리 특가 페이지 (새 탭)">오늘 특가 전체 보기 →</a>
+    <p class="hd-fine">가격·할인율은 2026. 12. 9. 리틀리 페이지 기준이며, 상품 구성과 가격은 바뀔 수 있습니다.<br>상단 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>`;
 }
 
 /* ── 세부 필터에 🟢 지금 문 연 곳 칩 추가 (즐겨찾기는 9번째 탭으로 일원화) ── */
@@ -4229,8 +4369,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
   window.__infeedDealCard = true;
   /* 2026-12-08 litt.ly/coupanghalin 실제 특가 기준 — 가격·상품이 바뀌면 이 블록만 고치면 된다. */
   var DEF = {
-    deal: { icon:'🎁', title:'유아세제 71%·전기요 67% 오늘의 초특가', badge:'오늘만 역대급',
-            desc:'네이쳐러브메레 유아세제 8개 21,900원 · 후루트링 1.2kg 7,020원 · 방풍비닐 68% 외',
+    deal: { icon:'🎁', title:'유아세제 71%·전기요 67%·가습기 60% 오늘의 초특가', badge:'오늘만 역대급',
+            desc:'네이쳐러브메레 유아세제 8개 21,900원 · 한일 전기요 24,900원 · 신일 가습기 31,900원 · 방풍비닐 68% 외',
             go:'오늘 특가 바로 확인' },
     kids: { icon:'🎒', title:'아기물티슈 10팩 10,890원·나들이 간식 특가', badge:'육아·겨울 필수',
             desc:'코멧 물티슈 10팩 40% · 한일 전기요 67% · 아동 방수 털부츠 46% 등 최저가 확인',
