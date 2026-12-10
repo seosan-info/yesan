@@ -4599,6 +4599,33 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
   }catch(e){}
   infeedMount();
 })();
+/* [subscroll] 서브 칩을 다시 그려도 가로 스크롤이 왼쪽으로 돌아가지 않게 (2026-12-10) */
+(function(){
+  try{
+    if (typeof renderSubs !== 'function' || !el || !el.subs) return;
+    var _renderSubsScroll = renderSubs;
+    renderSubs = function(){
+      var box = el.subs, tier = state.tier, i;
+      var prev = [], rows = box.children;
+      for (i = 0; i < rows.length; i++) prev.push({ cls: rows[i].className, x: rows[i].scrollLeft });
+      var sameTier = box.__subTier === tier;
+      _renderSubsScroll.apply(this, arguments);
+      if (sameTier){
+        rows = box.children;
+        for (i = 0; i < rows.length; i++){
+          var r = rows[i], p = prev[i];
+          if (!p || p.cls !== r.className || !p.x) continue;
+          var snap = r.style.scrollSnapType;
+          r.style.scrollSnapType = 'none';
+          r.scrollLeft = p.x;
+          void r.offsetWidth;
+          (function(row, s){ requestAnimationFrame(function(){ row.style.scrollSnapType = s; }); })(r, snap);
+        }
+      }
+      box.__subTier = tier;
+    };
+  }catch(e){}
+})();
 </script>
 <button class="totop-fab" id="totopFab" type="button" aria-label="맨 위로" title="맨 위로">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/></svg>
