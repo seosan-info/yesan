@@ -2822,17 +2822,44 @@ function isOpenNow(p){
 function openCount(){ const t = TIER_MAP[state.tier]; if (!t) return 0;
   return ALL.filter(o => inTier(o, state.tier) && isOpenNow(o) === true).length; }
 
-/* ── 홈 화면에 추가 (PWA) ── */
+/* ── 홈 화면에 추가 (PWA) ──
+   설치 조건(HTTPS + 서비스워커)은 페이지를 읽자마자 갖춰야 한다. 예전에는 </body> 앞 맨 끝
+   스크립트에서 등록해, 설치 버튼을 먼저 누르면 beforeinstallprompt 가 아직 오지 않아
+   브라우저가 설치 팝업을 띄울 수 없고 안내 모달만 떴다. → 스크립트 맨 앞에서 바로 등록. */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 let deferredPrompt = null;
+let deferredWaits = [];
 const IM_STEPS = {
-  android: ['크롬 오른쪽 위 ⋮ 메뉴를 엽니다.', '<b>홈 화면에 추가</b>(또는 앱 설치)를 누르고 <b>추가</b>를 선택합니다.'],
+  android: ['크롬은 오른쪽 위 <b>⋮</b> 메뉴를 엽니다.', '<b>홈 화면에 추가</b>(또는 앱 설치)를 누르고 <b>추가</b>를 선택합니다.',
+    '삼성 인터넷은 주소창 오른쪽 <b>↓</b> 아이콘을 누르거나, 크롬·삼성 인터넷 메뉴(<b>⋮ / ☰</b>)에서 <b>홈 화면에 추가</b>(또는 앱 설치)를 선택합니다.'],
+  samsung: ['주소창 오른쪽의 <b>↓</b>(또는 <b>+</b>) 설치 아이콘을 누릅니다. 아이콘이 없으면 오른쪽 아래 <b>☰</b> 메뉴 → <b>현재 페이지 추가</b> → <b>홈 화면</b>을 고릅니다.',
+    '<b>추가</b>를 누르면 홈 화면에 아이콘이 생기고, 앱처럼 전체 화면으로 열립니다.'],
   ios: ['사파리 하단의 <b>공유</b> 버튼을 누릅니다.', '목록에서 <b>홈 화면에 추가</b>를 선택하고 <b>추가</b>를 누릅니다.']
 };
+function isSamsungBrowser(){ return /SamsungBrowser/i.test(navigator.userAgent || ''); }
+function imSteps(os){
+  if (os === 'android' && isSamsungBrowser()) return IM_STEPS.samsung;
+  return IM_STEPS[os] || IM_STEPS.android;
+}
 function imRender(os){
   const body = document.getElementById('imosbody');
   if (!body) return;
-  body.innerHTML = IM_STEPS[os].map((t, i) => '<div class="im-step"><b>' + (i + 1) + '</b><span>' + t + '</span></div>').join('');
+  body.innerHTML = imSteps(os).map((t, i) => '<div class="im-step"><b>' + (i + 1) + '</b><span>' + t + '</span></div>').join('');
   document.querySelectorAll('#imtabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.os === os)));
+}
+/* 설치 버튼을 눌렀을 때 beforeinstallprompt 가 아직 안 왔으면 잠깐 기다린다. */
+function awaitDeferred(ms){
+  if (deferredPrompt) return Promise.resolve();
+  return new Promise(resolve => {
+    let done = false;
+    const fin = () => { if (done) return; done = true; clearTimeout(timer); resolve(); };
+    const timer = setTimeout(fin, ms);
+    deferredWaits.push(fin);
+  });
+}
+function flushDeferredWaits(){
+  const list = deferredWaits; deferredWaits = [];
+  list.forEach(f => { try { f(); } catch(e){} });
 }
 /* 안드로이드 인앱 브라우저(카카오톡·당근·네이버·인스타그램·페이스북 등)에서는
    beforeinstallprompt 가 오지 않아 설치 팝업을 띄울 수 없다. → intent:// 로 크롬에 넘긴다. */
@@ -2920,7 +2947,8 @@ function imOpen(){
   const c = document.getElementById('imclose'); if (c) c.focus();
 }
 function imClose(){ const m = document.getElementById('imodal'); if (m) m.hidden = true; }
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; flushDeferredWaits(); });
+window.addEventListener('appinstalled', () => { deferredPrompt = null; flushDeferredWaits(); });
 
 /* ── 화면에 별·영업중 배지 붙이기 ── */
 const FAV_TIERS = ['clinic','mart','fitness','park','kids'];
@@ -3126,6 +3154,7 @@ render = function(){ _render0(); decorateCards(); };
   if (b) b.addEventListener('click', async function(){
     /* 안드로이드 인앱 브라우저에서는 prompt() 가 동작하지 않으므로 크롬 안내 모달로 보낸다. */
     if (isInAppAndroid()){ imOpen(); return; }
+    if (!deferredPrompt) await awaitDeferred(1200);
     if (deferredPrompt){
       deferredPrompt.prompt();
       try { await deferredPrompt.userChoice; } catch(err){}
@@ -4517,9 +4546,5 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
     <button class="im-close" type="button" id="imclose">닫기</button>
   </div>
 </div>
-<script>
-/* 홈 화면에 추가(PWA) 설치 조건 — 서비스워커 등록. 캐시는 쓰지 않는다(sw.js 참고). */
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
-</script>
 </body>
 </html>
