@@ -40,6 +40,106 @@ def slug_id(i: int) -> str:
     return f"g{i}"
 
 
+# ────────────────────────────────────────────────────────── 동·읍·면 추출
+# 주소(도로명)·지번에서 동·읍·면을 뽑아 /guide/dong/{slug}/ 페이지를 만든다.
+_RO_CHO = ["g", "kk", "n", "d", "tt", "r", "m", "b", "pp", "s", "ss", "", "j", "jj",
+           "ch", "k", "t", "p", "h"]
+_RO_JUNG = ["a", "ae", "ya", "yae", "eo", "e", "yeo", "ye", "o", "wa", "wae", "oe", "yo",
+            "u", "wo", "we", "wi", "yu", "eu", "ui", "i"]
+_RO_JONG = ["", "k", "k", "ks", "n", "nj", "nh", "t", "l", "lk", "lm", "lb", "ls", "lt",
+            "lp", "lh", "m", "p", "ps", "t", "t", "ng", "t", "t", "k", "t", "p", "t"]
+
+
+def romaja(s: str) -> str:
+    """한글을 로마자 슬러그로 바꾼다(국어의 로마자 표기법 음절 단위)."""
+    out = []
+    for ch in s:
+        o = ord(ch)
+        if 0xAC00 <= o <= 0xD7A3:
+            c = o - 0xAC00
+            out.append(_RO_CHO[c // 588] + _RO_JUNG[(c % 588) // 28] + _RO_JONG[c % 28])
+        elif ch.isalnum():
+            out.append(ch.lower())
+        else:
+            out.append("-")
+    return re.sub(r"-+", "-", "".join(out)).strip("-")
+
+
+DONG_BAD_WORDS = ("상가", "빌딩", "아파트", "오피스텔", "시설", "타워", "프라자", "주상복합",
+                  "몰", "호텔", "병원", "의원", "약국", "마트", "학교", "공원")
+DONG_MIN_ITEMS = 3          # 이 수 이상 수록된 동·읍·면만 페이지를 만든다
+
+_RE_CITY = re.compile(r"^[가-힣]{2,8}(시|군|구)$")
+_RE_GA = re.compile(r"^([가-힣]{1,12}동)(\d+)가$")
+_RE_DONG_N = re.compile(r"^([가-힣]{1,12})(\d+)동$")
+_RE_DONG = re.compile(r"^([가-힣]{1,12})동$")
+_RE_UP = re.compile(r"^([가-힣]{1,12})(읍|면)$")
+_RE_RI = re.compile(r"^([가-힣]{1,12})리$")
+
+
+def _split_tokens(text) -> list:
+    return [t.strip(".,·") for t in re.split(r"[\s,()\[\]/]+", str(text or "")) if t.strip(".,·")]
+
+
+def _dong_cands(text):
+    """문자열에서 (읍·면, 동, 리) 후보를 뽑는다. 도로명(…로·…길)은 걸러진다."""
+    up, dong, ri = [], [], []
+    for t in _split_tokens(text):
+        if any(w in t for w in DONG_BAD_WORDS):
+            continue
+        m = _RE_GA.match(t)
+        if m:
+            dong.append(m.group(1))
+            continue
+        m = _RE_UP.match(t)
+        if m:
+            up.append(m.group(1) + m.group(2))
+            continue
+        m = _RE_DONG_N.match(t)
+        if m:
+            dong.append(m.group(1) + "동")
+            continue
+        m = _RE_DONG.match(t)
+        if m:
+            dong.append(m.group(1) + "동")
+            continue
+        m = _RE_RI.match(t)
+        if m:
+            ri.append(m.group(1) + "리")
+    return up, dong, ri
+
+
+def pick_dong(addr, jibun, city_tokens=(), ri_parent=None):
+    """한 항목의 동·읍·면 이름. 지번(jibun)을 먼저 보고, 없으면 주소에서 뽑는다."""
+    ri_parent = ri_parent or {}
+    pairs = [_dong_cands(jibun), _dong_cands(addr)]
+
+    def ok(name) -> bool:
+        if not name or any(w in name for w in DONG_BAD_WORDS):
+            return False
+        for c in city_tokens:
+            if c != name and c.startswith(name) and len(name) < len(c):
+                return False
+        return True
+
+    for up, dong, ri in pairs:
+        for name in up + dong:
+            if ok(name):
+                return name
+    for up, dong, ri in pairs:
+        for name in ri:
+            if ok(name):
+                return ri_parent.get(name, name)
+    return None
+
+
+def dong_slug(name: str) -> str:
+    m = re.match(r"^(.+?)(동|읍|면|리)$", name)
+    if m:
+        return romaja(m.group(1)) + "-" + romaja(m.group(2))
+    return romaja(name)
+
+
 # ────────────────────────────────────────────────────────── DATA 파싱
 def _extract_object(src: str, marker: str = "const DATA"):
     i = src.index(marker)
@@ -277,6 +377,8 @@ class Site:
         self.parks = [p for p in (self.data.get("parks") or []) if isinstance(p, dict)]
         self.park_all = self.park + [p for p in self.parks
                                      if (p.get("n"), p.get("addr")) not in {(q.get("n"), q.get("addr")) for q in self.park}]
+        self.park_extra = [p for p in self.parks
+                           if (p.get("n"), p.get("addr")) not in {(q.get("n"), q.get("addr")) for q in self.park}]
         self.kids = [k for k in (self.data.get("kids") or []) if isinstance(k, dict)]
         self.events = [e for e in (self.data.get("events") or []) if isinstance(e, dict)]
         deals = self.data.get("deals") or {}
@@ -285,6 +387,102 @@ class Site:
         self.bus = self.data.get("bus")
         self.routes_json = load_routes_json(repo)
         self.tabs = self._tab_counts()
+        self.dong_of = {}
+        self.dongs = OrderedDict()
+        self._build_dongs()
+
+    # ── 동·읍·면별 색인
+    def _build_dongs(self):
+        texts = [(p.get("addr") or "") + " " + (p.get("jibun") or "") for p in self.places]
+        texts += [(p.get("addr") or "") + " " + (p.get("jibun") or "") for p in self.park_extra]
+        city_tokens = set()
+        for t in texts:
+            for tok in _split_tokens(t):
+                if _RE_CITY.match(tok):
+                    city_tokens.add(tok)
+        ri_parent = {}
+        for t in texts:
+            up, _dong, ri = _dong_cands(t)
+            if up and ri:
+                for r in ri:
+                    ri_parent.setdefault(r, up[0])
+        raw = OrderedDict()
+
+        def slot(name):
+            return raw.setdefault(name, {"places": [], "parks": [], "trips": [], "stores": [],
+                                         "events": [], "city": ""})
+
+        for p in self.places:
+            nm = pick_dong(p.get("addr"), p.get("jibun"), city_tokens, ri_parent)
+            if nm:
+                self.dong_of[id(p)] = nm
+                slot(nm)["places"].append(p)
+        for p in self.park_extra:
+            nm = pick_dong(p.get("addr"), p.get("jibun"), city_tokens, ri_parent)
+            if nm:
+                self.dong_of[id(p)] = nm
+                slot(nm)["parks"].append(p)
+        for k in self.kids:
+            nm = pick_dong(k.get("region"), "", city_tokens, ri_parent)
+            if nm and nm in raw:   # 사이트 자체 자료에 있는 동네만(나들이 지역이 멀리 있어도 걸러진다)
+                self.dong_of[id(k)] = nm
+                raw[nm]["trips"].append(k)
+        # 동·읍·면이 속한 시·군 이름(페이지 제목에 쓸 짧은 지역명)
+        for nm, d in raw.items():
+            cnt = Counter()
+            for it in d["places"] + d["parks"]:
+                for tok in _split_tokens((it.get("addr") or "")):
+                    if _RE_CITY.match(tok):
+                        cnt[tok] += 1
+            city = ""
+            if cnt:
+                city = cnt.most_common(1)[0][0]
+            d["city"] = re.sub(r"(특별자치시|특별자치도|광역시|시|군|구)$", "", city) or ""
+        # 수록이 너무 적은 곳은 페이지를 만들지 않는다
+        dongs = OrderedDict(
+            (n, d) for n, d in raw.items()
+            if len(d["places"]) + len(d["parks"]) + len(d["trips"]) >= DONG_MIN_ITEMS
+        )
+        # 할인 매장 배정 — 지점 이름·주소에 동·읍·면 이름이 분면하게 나오는 경우만
+        stems = {}
+        for nm in dongs:
+            stem = re.sub(r"(동|읍|면|리)$", "", nm)
+            if len(stem) >= 2 and not any(c.startswith(stem) for c in city_tokens):
+                stems.setdefault(stem, []).append(nm)
+        for b in self.brands:
+            for st in (b.get("stores") or []):
+                if not isinstance(st, dict):
+                    continue
+                txt = (st.get("n") or "") + " " + (st.get("addr") or "")
+                hits = {nm for stem, names in stems.items() if stem in txt for nm in names}
+                if len(hits) != 1:
+                    hits = {nm for nm in dongs if nm in (st.get("addr") or "")}
+                if len(hits) == 1:
+                    nm = next(iter(hits))
+                    self.dong_of[id(st)] = nm
+                    dongs[nm]["stores"].append((b, st))
+        # 축제·공연 배정 — 장소·주소·지역에 동·읍·면 이름이 그대로 나오는 경우만
+        for e in self.events:
+            txt = " ".join(str(e.get(k) or "") for k in ("venue", "address", "region"))
+            hits = [nm for nm in dongs if nm in txt]
+            if len(hits) == 1:
+                dongs[hits[0]]["events"].append(e)
+        # 정렬·슬러그
+        ordered = OrderedDict()
+        used = set()
+        for nm, d in sorted(dongs.items(), key=lambda kv: (-(len(kv[1]["places"]) + len(kv[1]["parks"])
+                                                                + len(kv[1]["trips"])), kv[0])):
+            sl = dong_slug(nm)
+            base_sl = sl
+            i = 2
+            while sl in used:
+                sl = f"{base_sl}-{i}"
+                i += 1
+            used.add(sl)
+            d["slug"] = sl
+            ordered[nm] = d
+        self.dongs = ordered
+        self.dong_city = {nm: d["city"] for nm, d in ordered.items()}
 
     def _tab_counts(self):
         t = {
@@ -433,14 +631,19 @@ def render_page(site: Site, path: str, title: str, desc: str, h1: str, lead: str
 
 
 # ────────────────────────────────────────────────────────── 항목 렌더
-def place_li(p: dict, extra_price=None) -> str:
+def place_li(p: dict, extra_price=None, dong_href=None, dong_name=None) -> str:
     name = esc(p.get("n", ""))
     sub = p.get("sub") or ""
-    jibun = p.get("jibun") or ""
-    meta_bits = [x for x in (sub, jibun) if x]
+    jibun = p.get("jibun") or dong_name or ""
     out = [f'<li>\n<p class="nm">{name}</p>']
-    if meta_bits:
-        out.append(f'<p class="meta">{esc(" · ".join(meta_bits))}</p>')
+    bits = [esc(sub)] if sub else []
+    if jibun:
+        if dong_href and dong_name:
+            bits.append(f'<a href="{esc(dong_href)}">{esc(jibun)}</a>')
+        else:
+            bits.append(esc(jibun))
+    if bits:
+        out.append(f'<p class="meta">{" · ".join(bits)}</p>')
     if p.get("addr"):
         out.append(f'<p class="addr">{esc(p["addr"])}</p>')
     if p.get("tel"):
@@ -467,6 +670,14 @@ def place_li(p: dict, extra_price=None) -> str:
         out.append('<p class="links">' + "".join(links) + "</p>")
     out.append("</li>")
     return "\n".join(out)
+
+
+def place_li_dong(site, p, prefix="../dong/") -> str:
+    """목록 항목 — 지번(동·읍·면)을 그 동네 페이지로 연결해 준다."""
+    nm = site.dong_of.get(id(p))
+    if nm and nm in site.dongs:
+        return place_li(p, dong_href=prefix + site.dongs[nm]["slug"] + "/", dong_name=nm)
+    return place_li(p)
 
 
 def group_places(items, keyfn):
@@ -632,6 +843,12 @@ def build_guide_home(site: Site, tabs: list):
             f'<a class="card" href="{k}/"><b>{esc(site.tab_title(k))}</b>'
             f'<span><em>{cnt_txt}</em> — {esc(TAB_INTRO[k].format(label=site.label))}</span></a>'
         )
+    if site.dongs:
+        n_d = len(site.dongs)
+        body.append(
+            f'<a class="card" href="dong/"><b>🏘️ 동·읍·면별 생활정보</b>'
+            f'<span><em>{fmt(n_d)}개 동네</em> — 가까운 동네의 병의원·약국·마트·놀이터·나들이만 모아 보기</span></a>'
+        )
     # 대표 항목 — 모두 실제 수록 자료에서 그대로 가져온다
     night = [p for p in site.clinic if p.get("night") or p.get("holiday")]
     if night:
@@ -696,16 +913,16 @@ def build_guide_home(site: Site, tabs: list):
         body.append(f'<p class="note">{esc(seoul.get("to") or "서울 방면")} 기준 첫차 {esc(seoul.get("first"))} · 막차 {esc(seoul.get("last"))}'
                     f'{esc(" · " + str(seoul.get("fare"))) if seoul.get("fare") else ""}입니다. 노선별 시간표는 버스노선표에 있습니다.</p>')
         body.append(f'<p class="note"><a href="bus/">버스노선표 전체 보기 →</a></p>')
-    # 동네 분포 (실제 jibun 값 기준)
-    jb = Counter(p.get("jibun") for p in site.places if p.get("jibun"))
-    if jb:
-        top = jb.most_common(12)
+    # 동·읍·면 분포 (실제 주소·지번에서 뽑은 동네)
+    if site.dongs:
         body.append("<h2>동네별 수록 수</h2>")
-        body.append('<p class="note">병의원·약국·마트·운동·놀이터 자료를 동(읍·면) 단위로 센 것입니다.</p>')
-        body.append('<div class="scrollwrap"><table><thead><tr><th>동·읍·면</th><th>수록</th></tr></thead><tbody>')
-        for name, n in top:
-            body.append(f'<tr><td class="cell">{esc(name)}</td><td>{fmt(n)}곳</td></tr>')
-        body.append("</tbody></table></div>")
+        body.append('<p class="note">병의원·약국·마트·운동·놀이터 자료를 동·읍·면 단위로 센 것입니다. 동네 이름을 누르면 그 동네만 모아 볼 수 있습니다.</p>')
+        body.append('<nav class="toc"><b>동·읍·면별로 보기</b><ul>')
+        for nm, dd in list(site.dongs.items())[:18]:
+            n_it = len(dd["places"]) + len(dd["parks"]) + len(dd["trips"])
+            body.append(f'<li><a href="dong/{esc(dd["slug"])}/">{esc(nm)} {fmt(n_it)}</a></li>')
+        body.append(f'<li><a href="dong/">동·읍·면 전체 {fmt(len(site.dongs))}곳</a></li>')
+        body.append("</ul></nav>")
     ld = [
         breadcrumb_ld(site, [(f"{site.label} 생활정보", site.base), ("생활정보 가이드", site.base + path)]),
         {
@@ -770,6 +987,7 @@ def build_places_page(site: Site, tabs: list, key: str):
     body = []
     if not items:
         body.append('<p class="note">이 사이트에는 해당 자료가 아직 없습니다.</p>')
+    body.append(dong_chips(site, items, "../dong/"))
     facts = []
     for sid, sec_name, cnt, groups in sections:
         body.append(f'<h2>{esc(sec_name)} <span class="n">{fmt(cnt)}곳</span></h2>')
@@ -780,7 +998,7 @@ def build_places_page(site: Site, tabs: list, key: str):
                 body.append(f'<h3>{esc(gname)} <span class="n">{fmt(len(arr))}곳</span></h3>')
             body.append('<ul class="list">')
             for p in arr:
-                body.append(place_li(p))
+                body.append(place_li_dong(site, p))
             body.append("</ul>")
     ld = itemlist_ld(h1, site.base + path, items, itemfn)
     main = "\n".join(body)
@@ -797,11 +1015,12 @@ def build_kids_page(site: Site, tabs: list):
     h1 = f"{site.label} 놀이터·키즈카페 전체 목록 ({fmt(len(items))}곳)"
     lead = f"{site.label}에서 아이와 갈 근린공원·놀이터 {fmt(n_play)}곳과 키즈카페·실내놀이터 {fmt(n_kids)}곳입니다."
     body = []
+    body.append(dong_chips(site, items, "../dong/"))
     for gname, arr in by_g(items).items():
         body.append(f'<h2>{esc(gname)} <span class="n">{fmt(len(arr))}곳</span></h2>')
         body.append('<ul class="list">')
         for p in arr:
-            body.append(place_li(p))
+            body.append(place_li_dong(site, p))
         body.append("</ul>")
     if not items:
         body.append('<p class="note">이 사이트에는 해당 자료가 아직 없습니다.</p>')
@@ -1002,6 +1221,8 @@ def build_deal_page(site: Site, tabs: list):
     for b in brands:
         groups.setdefault(b.get("catLabel") or "기타", []).append(b)
     body = []
+    all_stores = [s for b in brands for s in (b.get("stores") or []) if isinstance(s, dict)]
+    body.append(dong_chips(site, all_stores, "../dong/", label="동네별 할인 매장"))
     for gname, arr in groups.items():
         body.append(f'<h2>{esc(gname)} <span class="n">{fmt(len(arr))}개 브랜드</span></h2>')
         for b in arr:
@@ -1031,6 +1252,9 @@ def build_deal_page(site: Site, tabs: list):
                 body.append('<ul class="list">')
                 for s in stores:
                     rows = [f'<li>\n<p class="nm">{esc(s.get("n",""))}</p>']
+                    dnm = site.dong_of.get(id(s))
+                    if dnm and dnm in site.dongs:
+                        rows.append(f'<p class="meta"><a href="../dong/{esc(site.dongs[dnm]["slug"])}/">{esc(dnm)}</a></p>')
                     if s.get("addr"):
                         rows.append(f'<p class="addr">{esc(s["addr"])}</p>')
                     if s.get("hours"):
@@ -1057,6 +1281,281 @@ def build_deal_page(site: Site, tabs: list):
             o["description"] = b["desc"]
         return o
     ld = itemlist_ld(h1, site.base + path, brands, dld)
+    return path, title, desc, h1, lead, "\n".join(body), ld
+
+
+# ── 동·읍·면 페이지
+def dong_chips(site: Site, items, prefix: str, label="동네별로 보기", limit=24) -> str:
+    """항목들을 동·읍·면별로 묶어 그 페이지로 가는 칩 목록을 만든다."""
+    cnt = Counter()
+    for it in items:
+        nm = site.dong_of.get(id(it))
+        if nm and nm in site.dongs:
+            cnt[nm] += 1
+    if not cnt:
+        return ""
+    li = []
+    for nm, n in cnt.most_common(limit):
+        li.append(f'<li><a href="{esc(prefix + site.dongs[nm]["slug"] + "/")}">{esc(nm)} {fmt(n)}</a></li>')
+    if len(cnt) > limit:
+        li.append(f'<li><a href="{esc(prefix)}">동·읍·면 전체 {fmt(len(cnt))}곳</a></li>')
+    return f'<nav class="toc"><b>{esc(label)}</b><ul>{"".join(li)}</ul></nav>'
+
+
+def dong_href_of(site: Site, it, prefix="../dong/") -> str:
+    nm = site.dong_of.get(id(it))
+    if nm and nm in site.dongs:
+        return prefix + site.dongs[nm]["slug"] + "/"
+    return ""
+
+
+def dong_buckets(d) -> dict:
+    places = d["places"]
+    buk = {
+        "clinic": [p for p in places if p.get("g") == "clinic"],
+        "pharm": [p for p in places if p.get("g") == "pharm"],
+        "mart": [p for p in places if str(p.get("g", "")).startswith("mart_")],
+        "sports": [p for p in places if str(p.get("g", "")).startswith("fit_")],
+        "park": [p for p in places if str(p.get("g", "")).startswith("park_")] + d["parks"],
+    }
+    known = set()
+    for arr in buk.values():
+        known.update(id(p) for p in arr)
+    buk["etc"] = [p for p in places if id(p) not in known]
+    return buk
+
+
+def build_dong_index(site: Site):
+    path = "guide/dong/"
+    n = len(site.dongs)
+    tot = sum(len(d["places"]) + len(d["parks"]) + len(d["trips"]) for d in site.dongs.values())
+    title = f"{site.label} 동·읍·면별 생활정보 {fmt(n)}곳 — 병의원·약국·마트·놀이터 모음 | {site.label} 생활정보"
+    desc = (f"{site.label} {n}개 동·읍·면의 병의원·약국·마트·편의점·운동시설·놀이터·키즈카페·아이 나들이를 "
+            f"동네별로 나눠 정리했습니다. 사는 동네 이름을 누르면 이름·주소·전화·영업시간을 한 번에 볼 수 있습니다.")
+    h1 = f"{site.label} 동·읍·면별 생활정보 ({fmt(n)}개 동네)"
+    lead = (f"{site.label}을 동·읍·면 단위로 나눠, 그 동네에 있는 병의원·약국·마트·편의점·운동시설·놀이터·키즈카페와 "
+            f"아이 나들이를 모았습니다. 수록 장소 {fmt(tot)}곳.")
+    body = ['<h2>동·읍·면 목록</h2>',
+            '<p class="note">수록이 많은 동네부터 적었습니다. 동네 이름을 누르면 그 동네 전체 목록으로 갑니다.</p>']
+    rows = []
+    for nm, d in site.dongs.items():
+        b = dong_buckets(d)
+        bits = []
+        if b["clinic"] or b["pharm"]:
+            bits.append(f"병의원·약국 {fmt(len(b['clinic']) + len(b['pharm']))}")
+        if b["mart"]:
+            bits.append(f"마트 {fmt(len(b['mart']))}")
+        if b["sports"]:
+            bits.append(f"운동 {fmt(len(b['sports']))}")
+        if b["park"]:
+            bits.append(f"놀이터·키즈 {fmt(len(b['park']))}")
+        if d["trips"]:
+            bits.append(f"나들이 {fmt(len(d['trips']))}")
+        if d["stores"]:
+            bits.append(f"할인매장 {fmt(len(d['stores']))}")
+        rows.append(f'<a class="card" href="{esc(d["slug"] + "/")}"><b>{esc(nm)}</b>'
+                    f'<span>{esc(" · ".join(bits))}</span></a>')
+    body.append("\n".join(rows))
+    ld = [
+        breadcrumb_ld(site, [(f"{site.label} 생활정보", site.base), ("생활정보 가이드", site.base + "guide/"),
+                             ("동·읍·면별 보기", site.base + path)]),
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": h1,
+            "url": site.base + path,
+            "isPartOf": {"@type": "WebSite", "name": f"{site.label} 생활정보", "url": site.base},
+            "hasPart": [{"@type": "WebPage", "name": nm, "url": site.base + f"guide/dong/{d['slug']}/"}
+                        for nm, d in site.dongs.items()],
+        },
+    ]
+    return path, title, desc, h1, lead, "\n".join(body), ld
+
+
+DONG_KW = [("clinic", "병의원"), ("pharm", "약국"), ("mart", "마트"), ("park", "놀이터"),
+           ("trips", "나들이"), ("sports", "운동시설"), ("stores", "할인매장")]
+
+
+def build_dong_page(site: Site, nm: str):
+    d = site.dongs[nm]
+    slug = d["slug"]
+    path = f"guide/dong/{slug}/"
+    area = d.get("city") or re.sub(r"\s*시내권$", "", site.label)
+    disp = nm if (not area or nm.startswith(area)) else f"{area} {nm}"
+    b = dong_buckets(d)
+    cnt = {"clinic": len(b["clinic"]), "pharm": len(b["pharm"]), "mart": len(b["mart"]),
+           "park": len(b["park"]), "trips": len(d["trips"]), "sports": len(b["sports"]),
+           "stores": len(d["stores"])}
+    total = len(d["places"]) + len(d["parks"]) + len(d["trips"])
+    kws = [kr for k, kr in DONG_KW if cnt.get(k)]
+    kw_txt = "·".join(kws[:4]) if kws else "생활정보"
+    title = f"{disp} {kw_txt} 총정리 | {site.label} 생활정보"
+    # 요약 문구 — 실제 수록 수만 쓴다
+    bits = []
+    if cnt["clinic"]:
+        bits.append(f"병원·의원 {fmt(cnt['clinic'])}곳")
+    if cnt["pharm"]:
+        bits.append(f"약국 {fmt(cnt['pharm'])}곳")
+    if cnt["mart"]:
+        bits.append(f"마트·편의점 {fmt(cnt['mart'])}곳")
+    if cnt["park"]:
+        bits.append(f"놀이터·키즈카페 {fmt(cnt['park'])}곳")
+    if cnt["sports"]:
+        bits.append(f"운동시설 {fmt(cnt['sports'])}곳")
+    if cnt["trips"]:
+        bits.append(f"아이 나들이 {fmt(cnt['trips'])}곳")
+    desc = (f"{disp}의 " + ", ".join(bits) +
+            ". 이름·주소·전화·영업시간을 한 페이지에 정리했습니다." if bits else
+            f"{disp}의 생활정보입니다.")
+    if cnt["stores"]:
+        desc += f" 이 동네에서 쓸 수 있는 할인·이벤트 매장 {fmt(cnt['stores'])}곳도 함께 적었습니다."
+    h1 = f"{disp} {kw_txt} 총정리 ({fmt(total)}곳)"
+    lead = (f"{disp}에 있는 " + ", ".join(bits) + "입니다. " if bits else f"{disp} 생활정보입니다. ")
+    lead += f"자료 기준 {site.updated}." if site.updated else ""
+
+    body = ['<ul class="sum">']
+    row1 = []
+    if cnt["clinic"] or cnt["pharm"]:
+        row1.append(f'병의원·약국 <b>{fmt(cnt["clinic"] + cnt["pharm"])}곳</b>')
+    if cnt["mart"]:
+        row1.append(f'마트·편의 <b>{fmt(cnt["mart"])}곳</b>')
+    if cnt["sports"]:
+        row1.append(f'운동·체육 <b>{fmt(cnt["sports"])}곳</b>')
+    if row1:
+        body.append("<li>" + " · ".join(row1) + "</li>")
+    row2 = []
+    if cnt["park"]:
+        row2.append(f'놀이터·키즈 <b>{fmt(cnt["park"])}곳</b>')
+    if cnt["trips"]:
+        row2.append(f'아이 나들이 <b>{fmt(cnt["trips"])}곳</b>')
+    if cnt["stores"]:
+        row2.append(f'할인 매장 <b>{fmt(cnt["stores"])}곳</b>')
+    if row2:
+        body.append("<li>" + " · ".join(row2) + "</li>")
+    body.append("</ul>")
+
+    # 이 동네 가이드 링크
+    cat_links = [(site.tab_title(k), f"../../{k}/") for k in site.present()]
+    if cat_links:
+        body.append('<h2>이 동네 주제별 목록</h2>')
+        body.append('<p class="links">' + "".join(
+            f'<a href="{esc(h)}">{esc(l)} 전체</a>' for l, h in cat_links) + "</p>")
+        body.append(f'<p class="note">위 링크는 {site.label} 전체 목록입니다. {nm} 항목은 아래에 모아 두었습니다.</p>')
+
+    def section(title_txt, arr, kind="place"):
+        if not arr:
+            return
+        body.append(f'<h2>{esc(title_txt)} <span class="n">{fmt(len(arr))}곳</span></h2>')
+        body.append('<ul class="list">')
+        for p in arr:
+            body.append(place_li(p))
+        body.append("</ul>")
+
+    if b["clinic"] or b["pharm"]:
+        body.append(f'<h2>병의원·약국 <span class="n">{fmt(len(b["clinic"]) + len(b["pharm"]))}곳</span></h2>')
+        for gname, arr in by_sub(b["clinic"] + b["pharm"]).items():
+            body.append(f'<h3>{esc(gname)} <span class="n">{fmt(len(arr))}곳</span></h3>')
+            body.append('<ul class="list">')
+            for p in arr:
+                body.append(place_li(p))
+            body.append("</ul>")
+    if b["mart"]:
+        body.append(f'<h2>마트·편의점 <span class="n">{fmt(len(b["mart"]))}곳</span></h2>')
+        for gname, arr in by_g(b["mart"]).items():
+            body.append(f'<h3>{esc(gname)} <span class="n">{fmt(len(arr))}곳</span></h3>')
+            body.append('<ul class="list">')
+            for p in arr:
+                body.append(place_li(p))
+            body.append("</ul>")
+    if b["sports"]:
+        body.append(f'<h2>운동·체육 시설 <span class="n">{fmt(len(b["sports"]))}곳</span></h2>')
+        for gname, arr in by_g(b["sports"]).items():
+            body.append(f'<h3>{esc(gname)} <span class="n">{fmt(len(arr))}곳</span></h3>')
+            body.append('<ul class="list">')
+            for p in arr:
+                body.append(place_li(p))
+            body.append("</ul>")
+    if b["park"]:
+        body.append(f'<h2>놀이터·키즈카페 <span class="n">{fmt(len(b["park"]))}곳</span></h2>')
+        for gname, arr in by_g(b["park"]).items():
+            body.append(f'<h3>{esc(gname)} <span class="n">{fmt(len(arr))}곳</span></h3>')
+            body.append('<ul class="list">')
+            for p in arr:
+                body.append(place_li(p))
+            body.append("</ul>")
+    if b["etc"]:
+        section("그 밖의 시설", b["etc"])
+    if d["trips"]:
+        body.append(f'<h2>{esc(nm)}에서 가까운 아이 나들이 <span class="n">{fmt(len(d["trips"]))}곳</span></h2>')
+        body.append('<p class="note">지역 표기에 이 동네가 들어간 나들이 장소입니다. 요금·운영시간은 아이 나들이 목록에 있습니다.</p>')
+        arr = sorted(d["trips"], key=lambda k: (k.get("min") if isinstance(k.get("min"), (int, float)) else 999, k.get("n") or ""))
+        body.append('<ul class="list">')
+        for k in arr:
+            out = [f'<li>\n<p class="nm">{esc(k.get("n", ""))}</p>']
+            kb = [x for x in (k.get("region"), k.get("age")) if x]
+            if kb:
+                out.append(f'<p class="meta">{esc(" · ".join(kb))}</p>')
+            if isinstance(k.get("min"), (int, float)):
+                out.append(f'<p class="hours">🚗 차로 약 {int(k["min"])}분</p>')
+            if k.get("fee"):
+                out.append(f'<p class="fee">💳 {esc(k["fee"])}</p>')
+            if k.get("desc"):
+                out.append(f'<p class="desc">{esc(k["desc"])}</p>')
+            out.append("</li>")
+            body.append("\n".join(out))
+        body.append("</ul>")
+    if d["stores"]:
+        body.append(f'<h2>이 동네 할인·이벤트 매장 <span class="n">{fmt(len(d["stores"]))}곳</span></h2>')
+        body.append('<p class="note">지점 이름·주소에 이 동네가 들어간 매장입니다. 조건은 할인·이벤트 목록의 브랜드 안내를 보세요.</p>')
+        body.append('<ul class="list">')
+        for br, st in d["stores"]:
+            out = [f'<li>\n<p class="nm">{esc(st.get("n") or "")}</p>']
+            out.append(f'<p class="meta">{esc(br.get("name") or "")}</p>')
+            if st.get("addr"):
+                out.append(f'<p class="addr">{esc(st["addr"])}</p>')
+            if st.get("hours"):
+                out.append(f'<p class="hours">🕒 {esc(st["hours"])}</p>')
+            if st.get("tel"):
+                tel = re.sub(r"[^0-9]", "", str(st["tel"]))
+                out.append(f'<p class="tel">☎ <a href="tel:{tel}">{esc(st["tel"])}</a></p>')
+            evs = [x for x in (br.get("events") or []) if isinstance(x, dict)]
+            for ev in evs[:1]:
+                if ev.get("t"):
+                    out.append(f'<p class="desc">🎁 {esc(ev["t"])}{" · " + esc(ev["w"]) if ev.get("w") else ""}</p>')
+            out.append("</li>")
+            body.append("\n".join(out))
+        body.append("</ul>")
+        body.append(f'<p class="note"><a href="../../deal/">할인·이벤트 {fmt(site.tabs["deal"])}개 브랜드 전체 보기 →</a></p>')
+    if d["events"]:
+        body.append(f'<h2>이 동네 축제·공연 <span class="n">{fmt(len(d["events"]))}건</span></h2>')
+        body.append('<ul class="list">')
+        for e in d["events"][:10]:
+            body.append(event_li(e))
+        body.append("</ul>")
+        body.append(f'<p class="note"><a href="../../event/">축제·공연·전시 {fmt(site.tabs["event"])}건 전체 보기 →</a></p>')
+
+    # 다른 동네
+    others = [(n2, dd) for n2, dd in site.dongs.items() if n2 != nm][:12]
+    if others:
+        body.append("<h2>이 지역 다른 동네</h2>")
+        body.append('<nav class="toc"><b>동·읍·면별 보기</b><ul>' +
+                    "".join(f'<li><a href="../{esc(dd["slug"])}/">{esc(n2)}</a></li>' for n2, dd in others) +
+                    f'<li><a href="../">동·읍·면 전체 {fmt(len(site.dongs))}곳</a></li></ul></nav>')
+
+    ld = [
+        breadcrumb_ld(site, [(f"{site.label} 생활정보", site.base), ("생활정보 가이드", site.base + "guide/"),
+                             ("동·읍·면별 보기", site.base + "guide/dong/"), (nm, site.base + path)]),
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": h1,
+            "url": site.base + path,
+            "about": {"@type": "Place", "name": disp, "address": {"@type": "PostalAddress", "addressCountry": "KR"}},
+            "isPartOf": {"@type": "WebSite", "name": f"{site.label} 생활정보", "url": site.base},
+            "hasPart": [{"@type": "WebPage", "name": f"{nm} {site.tab_kr(k)}",
+                          "url": site.base + f"guide/{k}/"} for k in site.present()],
+        },
+    ]
     return path, title, desc, h1, lead, "\n".join(body), ld
 
 
@@ -1361,6 +1860,9 @@ def verify(repo: Path, paths) -> list:
             "text_len": len(text),
             "h1": len(re.findall(r"<h1[ >]", t)),
             "ld": f"{ld_ok}/{len(lds)}",
+            "ld_all": bool(lds) and ld_ok == len(lds),
+            "links": len(re.findall(r'<a [^>]*href="[^"]+"', t)),
+            "parents": len(re.findall(r'href="(?:\.\./)+["#]', t)),
             "tags_ok": not unbalanced,
             "tag_errors": unbalanced[:5],
             "title": (re.search(r"<title>(.*?)</title>", t, re.S) or [None, ""])[1].strip()[:80],
@@ -1529,24 +2031,53 @@ def main():
         built.append(build_deal_page(site, tabs))
     if site.tabs["bus"]:
         built.append(build_bus_page(site, tabs))
+    if site.dongs:
+        built.append(build_dong_index(site))
+        for nm in site.dongs:
+            built.append(build_dong_page(site, nm))
 
     foot_items = [(f"🏠 {site.label} 생활정보", site.base), ("가이드 전체", site.base + "guide/")] + \
                  [(site.tab_title(k), site.base + f"guide/{k}/") for k in tabs]
+    if site.dongs:
+        foot_items.append((f"🏘️ 동·읍·면별 {len(site.dongs)}곳", site.base + "guide/dong/"))
     paths = []
     for path, title, desc, h1, lead, main, ld in built:
-        back = "../" if path == "guide/" else "../../"
-        nav_items = [(f"📋 가이드 전체", ("" if path == "guide/" else "../"))] if path != "guide/" else []
-        nav_items += [(site.tab_title(k), (f"{k}/" if path == "guide/" else f"../{k}/")) for k in tabs]
+        depth = len([x for x in path.split("/") if x])
+        back = "../" * depth
+        up = "../" * (depth - 1)
+        nav_items = []
+        if path != "guide/":
+            nav_items.append(("📋 가이드 전체", up))
+            nav_items += [(site.tab_title(k), f"{up}{k}/") for k in tabs]
+            if site.dongs:
+                nav_items.append(("🏘️ 동·읍·면별", f"{up}dong/"))
         html_text = render_page(site, path, title, desc, h1, lead, main, ld,
                                 nav_items=nav_items, foot_items=foot_items, back=back)
         write_page(repo, path, html_text, dry=args.dry_run)
         paths.append(path)
-        print(f"[write] {path:<16} {title}")
+        show = path if not path.startswith("guide/dong/") or path == "guide/dong/" else None
+        print(f"[write] {path:<16} {title}" if show else f"[write] {path:<16} (동·읍·면)")
     update_sitemap(repo, site.base, paths, site.updated, dry=args.dry_run)
-    print(f"[sitemap] {repo/'sitemap.xml'} ← {len(paths)}개 guide URL")
+    # 더 이상 만들지 않는 동·읍·면 페이지 정리(수록이 줄어 기준에 못 미치게 된 경우)
+    dong_dir = repo / "guide" / "dong"
+    if dong_dir.is_dir() and not args.dry_run:
+        keep = {d["slug"] for d in site.dongs.values()}
+        for sub in dong_dir.iterdir():
+            if sub.is_dir() and sub.name not in keep:
+                for f in sub.iterdir():
+                    f.unlink()
+                sub.rmdir()
+    print(f"[sitemap] {repo/'sitemap.xml'} ← {len(paths)}개 guide URL (동·읍·면 {len(site.dongs)}곳 포함)")
     if args.check:
-        for r in verify(repo, paths):
+        res = verify(repo, paths)
+        for r in res:
             print(r)
+        bad = [r for r in res if (not r["tags_ok"]) or r["h1"] != 1 or (not r["ld_all"]) or r["text_len"] < 300]
+        bad += [r for r in res if r["path"].count("/") >= 4 and r["parents"] < 2 and r not in bad]
+        if bad:
+            print(f"[check] 실패 {len(bad)}건: " + ", ".join(r["path"] for r in bad[:10]))
+            sys.exit(1)
+        print(f"[check] 통과 — 페이지 {len(res)}개(동·읍·면 {len(site.dongs)}곳 포함)")
 
 
 if __name__ == "__main__":
