@@ -1331,22 +1331,36 @@ body.lock{overflow:hidden}
 .card.infeed .infeed-go:active{transform:translateY(1px)}
 
 
-/* ══ 검색줄 + 작은 즐겨찾기 별 (2026-12-09 파일럿: 3×3 9번째 칸에서 이동) ══ */
+/* ══ 검색줄 (즐겨찾기 별은 히어로 통합허브 줄 오른쪽으로 이동, 2026-12-10) ══ */
 .searchrow{display:flex;align-items:center;gap:8px}
 .searchrow .searchbox{flex:1 1 auto;min-width:0}
 .searchrow.solo{justify-content:flex-end}
-.favstar{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:46px;min-width:54px;padding:0 11px;
-  border:1px solid var(--line);border-radius:14px;background:#fff;color:#9a7a12;font:inherit;cursor:pointer;
-  box-shadow:var(--sh1);transition:background .16s,border-color .16s,color .16s,box-shadow .16s,transform .16s}
-.favstar .fs-ic{font-size:17px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif}
-.favstar .fs-n{font-size:12px;font-weight:750;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1}
-.favstar[aria-pressed="true"]{background:#fff6d9;border-color:#e8c65f;color:#8a6410;box-shadow:0 0 0 3px rgba(232,198,95,.18)}
+
+/* ══ 히어로 한 줄: 통합허브 버튼(왼쪽) ── 즐겨찾기 알약(오른쪽) ══ */
+.hero-hubrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.hero-hubrow .hero-hub{margin-top:0}
+.favstar{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 13px 8px 11px;
+  border:1px solid rgba(255,255,255,.46);border-radius:999px;background:rgba(255,255,255,.16);color:#fff;
+  font:inherit;font-size:13px;font-weight:750;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background .16s,border-color .16s,color .16s,box-shadow .16s,transform .16s}
+.favstar .fs-ic{font-size:14px;line-height:1;color:#ffd76a;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif}
+.favstar .fs-n{font-size:12.4px;font-weight:750;color:rgba(255,255,255,.9);font-variant-numeric:tabular-nums;line-height:1}
+.favstar[aria-pressed="true"]{background:#fff6d9;border-color:#e8c65f;color:#8a6410;box-shadow:0 0 0 3px rgba(232,198,95,.22),0 6px 18px rgba(0,0,0,.16)}
+.favstar[aria-pressed="true"] .fs-ic{color:#a8811a}
 .favstar[aria-pressed="true"] .fs-n{color:#8a6410}
-@media(hover:hover){.favstar:hover{background:#fdfaf1;border-color:#e0d6b6;transform:translateY(-1px)}}
-.favstar:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(hover:hover){.favstar:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.64);transform:translateY(-1px)}}
+.favstar:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:560px){
-  .favstar{height:44px;min-width:50px;padding:0 9px;border-radius:13px}
-  .favstar .fs-ic{font-size:16px}
+  .hero-hubrow{margin-top:11px;gap:7px}
+  .favstar{padding:7px 11px 7px 9px;font-size:12.4px}
+  .favstar .fs-ic{font-size:13.5px}
+  .favstar .fs-n{font-size:11.8px}
+}
+@media(max-width:400px){
+  .hero-hubrow{margin-top:10px;gap:6px}
+  .favstar{padding:6px 10px 6px 8px;font-size:11.8px;gap:3px}
+  .favstar .fs-ic{font-size:13px}
   .favstar .fs-n{font-size:11.4px}
 }
 
@@ -1424,9 +1438,12 @@ body.lock{overflow:hidden}
         <h1><span class="mark">예산 생활정보</span></h1>
         <button class="install hero-install" id="installBtn" type="button" aria-label="홈 화면에 추가"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx">홈 화면 추가</span><span class="hi-st" aria-hidden="true">설치</span></button>
       </div>
-      <a class="hero-hub" href="https://seosan-info.github.io/" aria-label="충남 통합생활정보로 이동">
-        <span class="hb-ic" aria-hidden="true">🏠</span><span class="hb-tx">충남 통합생활정보</span><span class="hb-ar" aria-hidden="true">→</span>
-      </a>
+      <div class="hero-hubrow">
+        <a class="hero-hub" href="https://seosan-info.github.io/" aria-label="충남 통합생활정보로 이동">
+          <span class="hb-ic" aria-hidden="true">🏠</span><span class="hb-tx">충남 통합생활정보</span><span class="hb-ar" aria-hidden="true">→</span>
+        </a>
+        <button class="favstar" id="favstar" type="button" aria-pressed="false" aria-label="즐겨찾기 보기"><span class="fs-ic" aria-hidden="true">☆</span><span class="fs-n" id="favstarn">0</span></button>
+      </div>
     </div>
   </div>
 </header>
@@ -1439,7 +1456,6 @@ body.lock{overflow:hidden}
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="이름·진료과·지역 검색" aria-label="검색">
         <button class="clear" id="clear" type="button" aria-label="검색어 지우기">×</button>
       </div>
-      <button class="favstar" id="favstar" type="button" aria-pressed="false" aria-label="즐겨찾기 보기"><span class="fs-ic" aria-hidden="true">☆</span><span class="fs-n" id="favstarn">0</span></button>
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="큰 분류"></div>
     <div class="townrow" id="townrow" role="group" aria-label="동네 선택">
