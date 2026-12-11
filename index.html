@@ -1429,9 +1429,9 @@ body.lock{overflow:hidden}
 </head>
 <body>
 
-<a class="dealdock" data-littly-topbar="1" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener noreferrer" aria-label="디딤대 60%·네스프레소 64%·식기세제 63%! 오늘 쿠팡 역대급 특가 (새 탭)">
+<a class="dealdock" data-littly-topbar="1" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener noreferrer" aria-label="프로쉬 63%·디딤대 60%·핑크퐁 47%! 오늘 쿠팡 역대급 특가 (새 탭)">
   <span class="dl-in">
-    <b><span aria-hidden="true">🔥</span> 디딤대 60%·네스프레소 64%<br class="db-br"> 식기세제 63%! 쿠팡 역대급 특가 <span class="db-cta">확인하기 <span aria-hidden="true">→</span></span></b>
+    <b><span aria-hidden="true">🔥</span> 프로쉬 63%·디딤대 60%<br class="db-br"> 핑크퐁 47%! 쿠팡 역대급 특가 <span class="db-cta">확인하기 <span aria-hidden="true">→</span></span></b>
   </span>
 </a>
 
@@ -3077,12 +3077,12 @@ function renderFav(){
    페이지에 없는 값은 쓰지 않는다. 가격이 바뀌면 이 배열만 고치면 된다. */
 const HOTDEAL_URL = 'https://litt.ly/coupanghalin';
 const HOTDEALS = [
-  { emo:'🦷', name:'조르단 스텝 1단계 영유아칫솔 6개', off:50, price:'11,800원', note:'6개 묶음 — 1개당 약 1,967원' },
-  { emo:'👶', name:'티지엠 실리콘 조가비 이유식 턱받이', off:48, price:'12,000원', note:'실리콘 이유식 턱받이' },
+  { emo:'🦷', name:'조르단 스텝 1단계 영유아칫솔 6개', off:36, price:'14,950원', note:'6개 묶음 — 1개당 약 2,492원' },
+  { emo:'👶', name:'티지엠 실리콘 조가비 이유식 턱받이', off:33, price:'15,500원', note:'실리콘 이유식 턱받이' },
   { emo:'🧒', name:'버드시아 논슬립 2단 디딤대, 연그레이', off:60, price:'9,900원', note:'아이 손 닿는 높이 2단 디딤대' },
   { emo:'🔥', name:'프로쉬 올인원 베이킹소다 식기세척기 세제 30p 3개', off:63, price:'25,650원', note:'30정 3개 묶음 식세기 세제' },
   { emo:'👶', name:'핑크퐁 한글버스', off:47, price:'31,520원', note:'한글 학습 완구 — 겨울 실내 놀이용' },
-  { emo:'☕', name:'네스프레소 버츄오 팝 커피머신', off:64, price:'77,780원', note:'캡슐 커피머신 — 집에서 한 잔' }
+  { emo:'☕', name:'네스프레소 버츄오 팝 커피머신', off:63, price:'81,000원', note:'캡슐 커피머신 — 집에서 한 잔' }
 ];
 function hdEsc(s){
   return String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[m]));
@@ -4638,11 +4638,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
   window.__infeedDealCard = true;
   /* 2026-12-08 litt.ly/coupanghalin 실제 특가 기준 — 가격·상품이 바뀌면 이 블록만 고치면 된다. */
   var DEF = {
-    deal: { icon:'🎁', title:'디딤대 60%·네스프레소 64%·식기세제 63% 오늘의 초특가', badge:'오늘만 역대급',
-            desc:'버드시아 2단 디딤대 9,900원 · 네스프레소 버츄오 팝 77,780원 · 프로쉬 식기세척기 세제 3개 25,650원 외',
+    deal: { icon:'🎁', title:'프로쉬 63%·디딤대 60%·핑크퐁 47% 오늘의 초특가', badge:'오늘만 역대급',
+            desc:'프로쉬 식기세척기 세제 3개 25,650원 · 버드시아 2단 디딤대 9,900원 · 핑크퐁 한글버스 31,520원 외',
             go:'오늘 특가 바로 확인' },
-    kids: { icon:'🎒', title:'영유아 칫솔 6개 11,800원·이유식 턱받이 48% 특가', badge:'육아·겨울 필수',
-            desc:'조르단 스텝1 칫솔 6개 50% · 티지엠 실리콘 턱받이 12,000원 · 핑크퐁 한글버스 47% 등',
+    kids: { icon:'🎒', title:'영유아 칫솔 6개 14,950원·이유식 턱받이 33% 특가', badge:'육아·겨울 필수',
+            desc:'조르단 스텝1 칫솔 6개 36% · 티지엠 실리콘 턱받이 15,500원 · 핑크퐁 한글버스 47% 등',
             go:'특가 상품 보러가기' }
   };
   function infeedCardHTML(kind){
