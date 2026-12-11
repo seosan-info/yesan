@@ -1428,6 +1428,11 @@ body.lock{overflow:hidden}
 .favstar[aria-pressed="true"] .fs-n{color:#8a6410}
 @media(hover:hover){.favstar:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.64);transform:translateY(-1px)}}
 .favstar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* ── 히어로 즐겨찾기(☆) 아래 업데이트 일자 — 2026-12-11 ── */
+.favwrap{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
+.hupd{font-size:10.1px;line-height:1.2;font-weight:700;letter-spacing:-.02em;
+  color:rgba(255,255,255,.9);white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.34)}
+@media(max-width:380px){.hupd{font-size:9.6px}}
 @media(max-width:560px){
   .hero-hubrow{margin-top:11px;gap:7px}
   .favstar{padding:7px 11px 7px 9px;font-size:12.4px}
@@ -1552,7 +1557,10 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
         <a class="hero-hub" href="https://seosan-info.github.io/" aria-label="충남 통합생활정보로 이동">
           <span class="hb-ic" aria-hidden="true">🏠</span><span class="hb-tx">충남 통합생활정보</span><span class="hb-ar" aria-hidden="true">→</span>
         </a>
-        <button class="favstar" id="favstar" type="button" aria-pressed="false" aria-label="즐겨찾기 보기"><span class="fs-ic" aria-hidden="true">☆</span><span class="fs-n" id="favstarn">0</span></button>
+        <div class="favwrap">
+          <button class="favstar" id="favstar" type="button" aria-pressed="false" aria-label="즐겨찾기 보기"><span class="fs-ic" aria-hidden="true">☆</span><span class="fs-n" id="favstarn">0</span></button>
+          <span class="hupd">최종 업데이트 2026.12.11</span>
+        </div>
       </div>
     </div>
   </div>
