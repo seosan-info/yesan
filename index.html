@@ -3422,6 +3422,8 @@ function nsPickStop(st){
     const g = st.hub ? nsHubGroup(all, st.hub) : nsStopGroup(all, st);
     if (!g.nodes.length) throw new Error('no node');
     NSTOP.groups = [g];
+    /* 거점 프리페치 캐시(45초)가 있으면 노선별 BIS 확인(live 점)을 기다리지 않고 곧바로 그린다 */
+    if (g.nodes.length && nsTopCache(g.nodes[0].id, 45e3)){ nstopLoad(false); nstopStart(); }
     return nsEach(g.nodes.slice(0, 2), 2, n =>
       nsItems('ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList', { cityCode:NS_CITY, nodeId:n.id, numOfRows:20 })
         .then(list => { n.live = list.length; }).catch(() => {}));
