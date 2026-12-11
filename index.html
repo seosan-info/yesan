@@ -5086,6 +5086,19 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
 #searchrow .searchbox{flex:1 1 100%;max-width:none}
 #list .card .chiprow .distbtn{border:0;font-family:inherit;cursor:pointer;background:#eef4ef;color:#2f6b4f;font-weight:700}
 #list .card .chiprow .distbtn:active{background:#e2eee6}
+/* 맨 위 특가 띠배너를 살짝 더 슬림하게 (--dock-h 는 실측이라 그대로 동작) */
+.dealdock .dl-in{padding:6px 12px;gap:6px}
+.dealdock b{font-size:12.3px}
+.dealdock .db-cta{padding:3px 9px;font-size:11px}
+@media(max-width:560px){
+  .dealdock .dl-in{padding:5px 10px;gap:5px}
+  .dealdock b{font-size:11.9px}
+  .dealdock .db-cta{padding:2px 8px;font-size:10.6px}
+  .dealdock .db-badge{font-size:10px;padding:2px 6px}
+}
+/* 탭과 카드 사이에 끼는 중간 제목줄·요약 안내줄은 모두 감춘다 (카드만 바로) */
+.countbar,.grp,.mhead,.nearhead,.ntbar,.notice,.hints,.thint{display:none !important}
+#list > .grid:first-child,#list > .nearhead + .grid{margin-top:0}
 /* 히어로 배너·툴바·탭·서브칩·머리글 여백 압축 (첫 화면에 카드 더 많이) */
 .hero-inner{min-height:0;padding-top:11px;padding-bottom:11px}
 .hero h1{font-size:clamp(20px,5.5vw,26px)}
