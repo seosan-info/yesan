@@ -5086,6 +5086,31 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
 #searchrow .searchbox{flex:1 1 100%;max-width:none}
 #list .card .chiprow .distbtn{border:0;font-family:inherit;cursor:pointer;background:#eef4ef;color:#2f6b4f;font-weight:700}
 #list .card .chiprow .distbtn:active{background:#e2eee6}
+/* 히어로 배너·툴바·탭·서브칩·머리글 여백 압축 (첫 화면에 카드 더 많이) */
+.hero-inner{min-height:0;padding-top:11px;padding-bottom:11px}
+.hero h1{font-size:clamp(20px,5.5vw,26px)}
+.hero .hero-titlerow{gap:8px}
+.hero .hero-hubrow{margin-top:7px}
+.hero .hero-install{padding:4px 8px;font-size:10.8px}
+.hero .favstar{padding:5px 10px 5px 9px;font-size:11.4px}
+.hero .kicker{margin:0 0 8px;padding:4px 10px 4px 8px;font-size:11.6px}
+@media(min-width:861px){.hero-inner{min-height:0;padding-top:18px;padding-bottom:18px}}
+.toolbar .wrap{padding-top:8px;padding-bottom:7px}
+#searchrow .searchbox{height:38px;border-radius:12px}
+#searchrow .searchbox input{font-size:14px}
+.tabs{margin-top:7px;gap:4px}
+.tab{padding:6px 5px;font-size:12.2px}
+main{padding-top:9px;padding-bottom:30px}
+.subs{margin-top:8px}
+.subrow{gap:4px}
+.subrow + .subrow{margin-top:6px}
+.subrow button{min-height:31px;padding:4px 6px;font-size:11.9px}
+.subrow button .n{font-size:10px}
+.subrow .slab{font-size:11px}
+.countbar{margin:0 0 5px}
+.mhead{margin:12px 0 7px;padding-bottom:7px}
+.grp{margin:13px 0 7px}
+.nearhead{margin:0 0 7px}
 /* 카드 안팎 여백·하단 버튼 높이 압축 (한 화면에 더 많은 카드) */
 #list .grid{gap:9px}
 #list .card{padding:13px 13px 11px;border-radius:15px}
@@ -5278,6 +5303,21 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
       }
       var medb = card.querySelector('.medb');
       if (medb && !medb.children.length && medb.parentNode) medb.parentNode.removeChild(medb);
+
+      /* 할인 카드의 지점 주소 줄: 전화번호·긴 주소 중복은 줄인다 */
+      var br = card.querySelector('.braddr');
+      if (br && card.querySelector('a[href^="tel:"]')){
+        var seg = (br.textContent || '').split('·');
+        var keepS = [];
+        for (i = 0; i < seg.length; i++){
+          var sv = seg[i].trim();
+          if (!sv) continue;
+          if (/^0\d{1,2}-\d{3,4}-\d{4}$/.test(sv)) continue;              /* 전화번호 중복 */
+          if (i > 0){ var sl = shortLoc(sv); if (sl) sv = sl; }            /* 주소는 동 이름만 */
+          keepS.push(sv);
+        }
+        if (keepS.length) br.textContent = keepS.join(' · ');
+      }
 
       /* '● 지금 영업중' 배지를 이름 오른쪽으로 */
       var ob = card.querySelector('.badge.opennow');
