@@ -3855,12 +3855,26 @@ function nsFastNode(nodeId, extra){
   const city = (extra && extra.city) || NSF.city;
   const key = nodeId + '|' + city + '|' + ((extra && extra.skipEnd) || '') + '|' + ((extra && extra.onlyEnd) || '') + '|' + ((extra && extra.offset) || 0);
   if (NSF.wait[key]) return NSF.wait[key];             /* 진행 중인 요청을 그대로 구독 */
+  /* Worker 가 500(스크립트 오류)을 내는 정류장은 30분 동안 fastest 를 건너뛴다 */
+  if (!(extra && extra.offset)){
+    try {
+      const bad = JSON.parse(localStorage.getItem('fastest_bad_' + nodeId) || 'null');
+      if (bad && Date.now() - bad < 30 * 60e3) return Promise.reject(new Error('fastest skip'));
+    } catch(e){}
+  }
   const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   const tm = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch(e){} }, 45000) : null;
   const opt = { cache:'no-store' };
   if (ctrl) opt.signal = ctrl.signal;
   const p = fetch(nsfUrl(nodeId, city, extra), opt)
-    .then(r => { if (tm) clearTimeout(tm); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(r => {
+      if (tm) clearTimeout(tm);
+      if (!r.ok){
+        try { localStorage.setItem('fastest_bad_' + nodeId, String(Date.now())); } catch(e){}
+        throw new Error('HTTP ' + r.status);
+      }
+      return r.json();
+    })
     .then(j => {
       if (!j || j.ok !== true) throw new Error('fastest');
       const part = (j.parts && j.parts[0]) || { nodeId:nodeId, arvl:(j.arvl || []), buses:(j.buses || []), totalRoutes:0 };
