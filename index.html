@@ -2426,9 +2426,7 @@ function dealCard(b){
   const rows = b.stores.map((s, i) => {
     const kk = /kakao\.com/.test(s.kakao || '') ? s.kakao
       : 'https://map.kakao.com/?q=' + encodeURIComponent(s.n + ' 예산');
-    const links = many
-      ? `<span class="blm"><a class="nv" href="${s.naver || ('https://map.naver.com/p/search/' + encodeURIComponent(s.n + ' 예산'))}" target="_blank" rel="noopener" aria-label="${s.n} 네이버지도">네이버</a><a class="kk" href="${kk}" target="_blank" rel="noopener" aria-label="${s.n} 카카오맵">카카오</a></span>`
-      : '';
+    const links = `<span class="blm"><a class="nv" href="${s.naver || ('https://map.naver.com/p/search/' + encodeURIComponent(s.n + ' 예산'))}" target="_blank" rel="noopener" aria-label="${s.n} 네이버지도">네이버</a><a class="kk" href="${kk}" target="_blank" rel="noopener" aria-label="${s.n} 카카오맵">카카오</a>${s.tel ? `<a class="ph" href="tel:${String(s.tel).replace(/[^0-9+]/g,'')}" aria-label="${s.n} 전화">전화</a>` : ''}</span>`;
     return `<li data-more="${i >= 3 ? '1' : '0'}"${i >= 3 ? ' hidden' : ''}><span class="bn">${s.n}</span><span class="bh">${s.hours}</span>${links}</li>`;
   }).join('');
   const evs = b.events.length
@@ -5289,6 +5287,14 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
 #searchrow .searchbox{flex:1 1 100%;max-width:none}
 #list .card .chiprow .distbtn{border:0;font-family:inherit;cursor:pointer;background:#eef4ef;color:#2f6b4f;font-weight:700}
 #list .card .chiprow .distbtn:active{background:#e2eee6}
+/* 할인 카드 지점별 작은 링크(네이버·카카오·전화) 공통 모양 */
+#list .dcard .brlist li{flex-wrap:wrap;gap:3px 8px}
+#list .dcard .brlist .blm{display:inline-flex;align-items:baseline;gap:4px;margin-left:auto;flex:0 0 auto}
+#list .dcard .brlist .blm a{font-size:10.3px;font-weight:750;line-height:1.5;padding:0 5px;border-radius:5px;
+  border:1px solid var(--line);background:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+#list .dcard .brlist .blm a.nv{color:#0a8a45;border-color:#cfe9d9}
+#list .dcard .brlist .blm a.kk{color:#8a6a00;border-color:#efe2b8}
+#list .dcard .brlist .blm a.ph{color:#2f6b8f;border-color:#d5e3ed}
 /* 맨 위 특가 띠배너를 살짝 더 슬림하게 (--dock-h 는 실측이라 그대로 동작) */
 .dealdock .dl-in{padding:6px 12px;gap:6px}
 .dealdock b{font-size:12.3px}
@@ -5540,6 +5546,14 @@ main{padding-top:9px;padding-bottom:30px}
           keepS.push(sv);
         }
         if (keepS.length) br.textContent = keepS.join(' · ');
+      }
+
+      /* 할인 카드: 가까운 지점 요약줄과 하단 버튼줄(지점 목록에 이미 링크가 있음)은 들어낸다 */
+      if (card.classList.contains('dcard')){
+        var br0 = card.querySelector('.braddr');
+        if (br0 && br0.parentNode) br0.parentNode.removeChild(br0);
+        var acts0 = card.querySelector('.acts');
+        if (acts0 && acts0.parentNode) acts0.parentNode.removeChild(acts0);
       }
 
       /* '● 지금 영업중' 배지를 이름 오른쪽으로 */
