@@ -5101,11 +5101,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
     var HOUR = { '진료': 1, '영업': 1, '운영': 1, '이용': 1 };   /* 시간 안내 줄 → 더보기 */
     var HIDE = { '시간': 1, '관람': 1, '차량': 1 };              /* 축제·공연 부가 줄 → 더보기 */
 
-    /* 주소에서 동/읍/면(없으면 리·구·시/군)만 뽑는다 */
-    function shortLoc(txt){
-      if (!txt) return '';
-      var s = String(txt).replace(/\([^)]*\)/g, ' ');
-      var toks = s.split(/[\s,]+/), dong = '', li = '', gu = '', si = '', i, t;
+    /* 주소에서 동/읍/면(없으면 리·구·시/군)만 뽑는다.
+       괄호 안(법정동)을 먼저 보고, 없으면 도로명 주소 안에서 찾는다. */
+    function pickLoc(s){
+      var toks = String(s || '').split(/[\s,]+/), dong = '', li = '', gu = '', si = '', i, t;
       for (i = 0; i < toks.length; i++){
         t = toks[i].replace(/[^가-힣0-9]/g, '');
         if (!t || t.length > 7) continue;
@@ -5114,7 +5113,19 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
         else if (!gu && /구$/.test(t)) gu = t;
         else if (!si && /(시|군)$/.test(t)) si = t;
       }
-      return dong || li || gu || si;
+      return { dong: dong, li: li, gu: gu, si: si };
+    }
+    function shortLoc(txt){
+      if (!txt) return '';
+      var s = String(txt);
+      var par = s.match(/\(([^)]*)\)/);
+      if (par){
+        var p1 = pickLoc(par[1]);
+        var inPar = p1.dong || p1.li || p1.gu;
+        if (inPar) return inPar;
+      }
+      var p2 = pickLoc(s.replace(/\([^)]*\)/g, ' '));
+      return p2.dong || p2.li || p2.gu || p2.si;
     }
     function txtOf(el){ return el ? (el.textContent || '').trim() : ''; }
     function hasTime(txt){
