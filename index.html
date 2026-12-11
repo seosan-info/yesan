@@ -1459,43 +1459,52 @@ body.lock{overflow:hidden}
   .tab.tab-hot[aria-selected="true"] .num{background:transparent;color:rgba(255,255,255,.86)}
 }
 
-/* ══ 🔥 오늘특가 내용 — 리틀리 실상품 카드 ══ */
-.hd-lead{margin:2px 0 13px;padding:14px 15px;border:1px solid #f6d2b6;border-radius:16px;
-  background:linear-gradient(135deg,#fff6ef 0%,#fff1e3 100%)}
-.hd-lead h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.03em;color:#a5380c}
-.hd-lead p{margin:6px 0 0;font-size:12.6px;line-height:1.5;color:#7a5a45;word-break:keep-all}
+/* ══ 🔥 실시간핫딜 — hotdeal/deals.json 실시간 카드 (2026-12-11 교체) ══ */
 .hd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 @media(min-width:700px){.hd-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}}
-.hd-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:11px 11px 12px;
-  border:1px solid #f3d3bb;border-radius:14px;background:linear-gradient(180deg,#fffaf6 0%,#fff5ec 100%);
-  text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(150,60,10,.06);
+.hd-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;text-decoration:none;color:inherit;
+  border:1px solid #f2d7c4;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(150,60,10,.06);
   transition:transform .16s,box-shadow .16s,border-color .16s}
-@media(hover:hover){.hd-card:hover{transform:translateY(-2px);border-color:#eab68d;box-shadow:0 8px 20px rgba(160,60,10,.13)}}
+@media(hover:hover){.hd-card:hover{transform:translateY(-2px);border-color:#e9b18a;box-shadow:0 8px 20px rgba(160,60,10,.14)}}
 .hd-card:active{transform:translateY(0)}
 .hd-card:focus-visible{outline:2px solid #e2490f;outline-offset:2px}
-.hd-top{display:flex;align-items:center;gap:6px;min-width:0}
-.hd-emoji{flex:0 0 auto;font-size:17px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif}
-.hd-off{flex:0 0 auto;font-size:11.6px;font-weight:800;line-height:1;color:#fff;letter-spacing:-.01em;
-  padding:4px 6px;border-radius:7px;background:linear-gradient(135deg,#ef5a17 0%,#c8240b 100%)}
+.hd-ph{position:relative;display:block;aspect-ratio:1/1;background:#fbf6f1;overflow:hidden}
+.hd-ph img{width:100%;height:100%;object-fit:contain;display:block;padding:3px}
+.hd-off{position:absolute;top:7px;left:7px;display:inline-flex;align-items:center;gap:2px;
+  padding:5px 7px;border-radius:8px;font-size:11.6px;font-weight:800;line-height:1;letter-spacing:-.01em;color:#fff;
+  background:linear-gradient(135deg,#ef5a17 0%,#c8240b 100%);box-shadow:0 2px 6px rgba(150,40,10,.24)}
+.hd-off-live{font-size:10.6px;background:linear-gradient(135deg,#fb8a3c 0%,#e2490f 100%)}
+.hd-off-rk{font-size:10.6px;background:linear-gradient(135deg,#3d7cb5 0%,#1f4d7a 100%)}
+.hd-body{display:flex;flex-direction:column;gap:5px;padding:8px 9px 10px;min-width:0;border-top:1px solid #f8efe8}
 .hd-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  font-size:13.1px;font-weight:750;line-height:1.34;letter-spacing:-.025em;color:#3b251a;word-break:keep-all}
-.hd-price{margin-top:auto;font-size:15.2px;font-weight:800;line-height:1.2;color:#c0260c;letter-spacing:-.02em}
-.hd-note{font-size:11.3px;line-height:1.42;color:#7d6152;word-break:keep-all;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  font-size:12.8px;font-weight:750;line-height:1.34;letter-spacing:-.025em;color:#3b251a;word-break:keep-all}
+.hd-prow{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:auto}
+.hd-price{font-size:15px;font-weight:800;line-height:1.2;color:#c0260c;letter-spacing:-.02em}
+.hd-orig{font-size:10.8px;font-weight:600;color:#a8a09a;text-decoration:line-through}
 .hd-all{display:flex;align-items:center;justify-content:center;gap:6px;margin:13px 0 0;padding:14px 12px;
   border-radius:14px;background:linear-gradient(96deg,#b02a19 0%,#d8451f 45%,#ef7c15 100%);color:#fff;
   font-size:14.2px;font-weight:800;letter-spacing:-.03em;text-decoration:none;
   box-shadow:0 6px 18px rgba(160,45,10,.26)}
 .hd-all:active{transform:translateY(1px)}
 .hd-all:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
-.hd-fine{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--muted);text-align:center;word-break:keep-all}
+.hd-dis{margin:12px 0 0;padding:9px 11px;border:1px solid #f1e2d6;border-radius:12px;background:#fdf8f4;
+  font-size:10.6px;line-height:1.55;color:#8b7365;text-align:center;word-break:keep-all}
+.hd-load{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:40px 16px;border:1px solid #f3ddcd;border-radius:16px;background:#fffaf6;
+  font-size:12.6px;font-weight:650;color:#95684e}
+.hd-spin{width:22px;height:22px;border-radius:50%;border:2.5px solid #f7dac6;border-top-color:#e2490f;
+  animation:hdspin .8s linear infinite}
+@keyframes hdspin{to{transform:rotate(360deg)}}
+.hd-err{display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 16px;
+  border:1px solid #f3ddcd;border-radius:16px;background:#fffaf6;text-align:center}
+.hd-err p{margin:0;font-size:12.4px;line-height:1.6;color:#8a6a55;word-break:keep-all}
+.hd-err button{appearance:none;border:1px solid #f0c3a6;border-radius:999px;background:#fff;color:#b8400f;
+  font:inherit;font-size:12.6px;font-weight:750;padding:8px 16px;cursor:pointer}
+.hd-err a{font-size:12.4px;font-weight:750;color:#c0260c;text-decoration:none}
 @media(max-width:400px){
-  .hd-card{padding:10px 10px 11px;gap:5px}
-  .hd-name{font-size:12.5px}
-  .hd-price{font-size:14.4px}
-  .hd-note{font-size:10.9px}
-  .hd-lead{padding:12px 13px}
-  .hd-lead h2{font-size:15.6px}
+  .hd-name{font-size:12.2px}
+  .hd-price{font-size:14.2px}
+  .hd-body{padding:7px 8px 9px}
 }
 /* 상단 컴팩트 조정 — 2026-12-11 */
 .searchbox{height:40px;padding:0 11px;border-radius:12px}
@@ -1861,7 +1870,7 @@ const TIERS = [
           ['cafe','카페·빵·간식'],['chicken','버거·치킨·피자'],['mart','마트']] },
   { id:'bus',     label:'🚌 버스노선표',   sm:'🚌 버스노선표',   icon:'bus',
     subs:[['city','시내버스'],['inter','시외·고속·기차']] },
-  { id:'hotdeal', label:'오늘특가',   sm:'🔥 오늘특가', icon:'fire', hot:true, subs:[] }
+  { id:'hotdeal', label:'실시간핫딜', sm:'실시간핫딜', icon:'fire', hot:true, subs:[] }
 ];
 const TIER_MAP = {};
 TIERS.forEach(t => TIER_MAP[t.id] = t);
@@ -2094,7 +2103,7 @@ function inSub(o, tier, sub){
 function tierCount(tier){
   if (tier === 'bus') return null;
   if (tier === 'fav') return favTotal();
-  if (tier === 'hotdeal') return HOTDEALS.length;
+  if (tier === 'hotdeal') return null;   /* 실시간 데이터 — 개수는 탭 안에서 센다 */
   if (tier === 'events') return EVENTS.length;
   if (tier === 'deal') return DEALS.length;
   return ALL.filter(o => inTier(o, tier)).length;
@@ -3272,37 +3281,82 @@ function renderFav(){
   el.list.innerHTML = parts.join('');
 }
 
-/* ── 🔥 오늘특가 (서산 파일럿) — 리틀리(litt.ly/coupanghalin) 실상품 카드 ──
-   2026-12-09 12:2x 리틀리 페이지에 올라온 상품 그대로. 상품명·할인율·특가만 적고
-   페이지에 없는 값은 쓰지 않는다. 가격이 바뀌면 이 배열만 고치면 된다. */
-const HOTDEAL_URL = 'https://litt.ly/coupanghalin';
-const HOTDEALS = [
-  { emo:'🦷', name:'조르단 스텝 1단계 영유아칫솔 6개', off:36, price:'14,950원', note:'6개 묶음 — 1개당 약 2,492원' },
-  { emo:'👶', name:'티지엠 실리콘 조가비 이유식 턱받이', off:33, price:'15,500원', note:'실리콘 이유식 턱받이' },
-  { emo:'🧒', name:'버드시아 논슬립 2단 디딤대, 연그레이', off:60, price:'9,900원', note:'아이 손 닿는 높이 2단 디딤대' },
-  { emo:'🔥', name:'프로쉬 올인원 베이킹소다 식기세척기 세제 30p 3개', off:63, price:'25,650원', note:'30정 3개 묶음 식세기 세제' },
-  { emo:'👶', name:'핑크퐁 한글버스', off:47, price:'31,520원', note:'한글 학습 완구 — 겨울 실내 놀이용' },
-  { emo:'☕', name:'네스프레소 버츄오 팝 커피머신', off:63, price:'81,000원', note:'캡슐 커피머신 — 집에서 한 잔' }
-];
+/* ── 🔥 실시간핫딜 — hotdeal/deals.json 실시간 카드 (2026-12-11 교체)
+   방문자가 탭을 열 때 deals.json 하나만 브라우저에서 직접 fetch한다.
+   쿠팡 파트너스 API 호출은 0회라 방문자 수와 무관하게 한도 걱정이 없고,
+   값은 매시 갱신되는 최신 핫딜 그대로다. 실패해도 기존 화면은 그대로 둔다. */
+const HOTDEAL_JSON = 'https://seosan-info.github.io/hotdeal/deals.json';
+const HOTDEAL_URL  = 'https://seosan-info.github.io/hotdeal/';
+const HD_TTL = 5 * 60 * 1000;   /* 5분 캐시 — 탭을 오갈 때마다 받지 않는다 */
+const HD_SHOW = 12;             /* 탭에는 앞 12개만, 나머지는 전체 페이지에서 */
+let HD_ITEMS = null, HD_AT = 0, HD_BUSY = false, HD_FAIL = false;
+
 function hdEsc(s){
   return String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[m]));
 }
-function hotdealCard(d){
-  const label = hdEsc(d.name) + ' ' + d.off + '% ' + hdEsc(d.price) + ' — 리틀리 특가 페이지 (새 탭)';
-  return `<a class="hd-card" href="${HOTDEAL_URL}" target="_blank" rel="noopener noreferrer" aria-label="${label}">`
-    + `<span class="hd-top"><span class="hd-emoji" aria-hidden="true">${d.emo}</span><span class="hd-off">${d.off}%</span></span>`
-    + `<span class="hd-name">${hdEsc(d.name)}</span>`
-    + `<span class="hd-price">${hdEsc(d.price)}</span>`
-    + `<span class="hd-note">${hdEsc(d.note)}</span>`
-    + `</a>`;
+function hdHttp(u){ return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
+function hdWon(n){
+  const v = Math.round(Number(n) || 0);
+  return v > 0 ? v.toLocaleString('ko-KR') + '원' : '';
+}
+function hdCard(d){
+  const name = hdEsc(d.name || d.title || '핫딜 상품');
+  const price = hdWon(d.price);
+  const orig = Number(d.originalPrice || d.original || 0);
+  const off = Math.round(Number(d.discount || d.discountRate || 0));
+  const img = hdHttp(d.image || d.imageUrl || d.thumbnail);
+  const url = hdHttp(d.url || d.link) || HOTDEAL_URL;
+  const badge = off > 0 ? `<span class="hd-off">${off}%</span>`
+    : (d.rocket ? `<span class="hd-off hd-off-rk">🚀 로켓</span>`
+                : `<span class="hd-off hd-off-live">실시간 특가</span>`);
+  const origHtml = (orig > Number(d.price || 0)) ? `<span class="hd-orig">${hdWon(orig)}</span>` : '';
+  return `<a class="hd-card" href="${hdEsc(url)}" target="_blank" rel="noopener noreferrer sponsored"`
+    + ` aria-label="${name} ${price} — 쿠팡에서 보기 (새 탭)">`
+    + `<span class="hd-ph">${img ? `<img src="${hdEsc(img)}" alt="" loading="lazy" decoding="async">` : ''}${badge}</span>`
+    + `<span class="hd-body"><span class="hd-name">${name}</span>`
+    + `<span class="hd-prow">${origHtml}<span class="hd-price">${price}</span></span></span></a>`;
+}
+function hdTail(){
+  return `<a class="hd-all" href="${HOTDEAL_URL}" target="_blank" rel="noopener noreferrer">전체 핫딜 더보기 →</a>`
+    + `<p class="hd-dis">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>`
+    + `가격·할인율은 실시간 쿠팡 기준이며, 재고와 행사에 따라 바뀔 수 있습니다.</p>`;
+}
+function hdPaint(){
+  if (!el || !el.list || state.tier !== 'hotdeal') return;
+  const n = HD_ITEMS ? HD_ITEMS.length : 0;
+  el.count.innerHTML = `<span class="where">🔥 실시간핫딜</span> <b>${HD_ITEMS ? Math.min(n, HD_SHOW) : '·'}</b>개 상품`;
+  if (n){
+    el.list.innerHTML = `<div class="hd-grid">${HD_ITEMS.slice(0, HD_SHOW).map(hdCard).join('')}</div>` + hdTail();
+    return;
+  }
+  if (HD_FAIL){
+    el.list.innerHTML = `<div class="hd-err"><p>지금은 실시간 핫딜을 불러오지 못했어요.<br>잠시 뒤 다시 눌러 주세요.</p>`
+      + `<button type="button" id="hd-retry">다시 시도</button>`
+      + `<a href="${HOTDEAL_URL}" target="_blank" rel="noopener noreferrer">핫딜 페이지 바로 열기 →</a></div>` + hdTail();
+    const rb = document.getElementById('hd-retry');
+    if (rb) rb.addEventListener('click', () => { HD_FAIL = false; hdPaint(); hdFetch(); });
+    return;
+  }
+  el.list.innerHTML = `<div class="hd-load"><span class="hd-spin" aria-hidden="true"></span><span>실시간 핫딜을 불러오는 중…</span></div>`;
+}
+function hdFetch(){
+  if (HD_BUSY) return;
+  HD_BUSY = true;
+  fetch(HOTDEAL_JSON, { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => {
+      const arr = Array.isArray(j) ? j : ((j && (j.items || j.deals)) || []);
+      HD_ITEMS = arr.filter(d => d && (d.name || d.title) && Number(d.price) > 0).slice(0, 40);
+      HD_AT = Date.now();
+      HD_FAIL = !HD_ITEMS.length;
+    })
+    .catch(() => { if (!HD_ITEMS) HD_FAIL = true; })
+    .finally(() => { HD_BUSY = false; hdPaint(); });
 }
 function renderHotdeal(){
-  el.count.innerHTML = `<span class="where">🔥 오늘특가</span> <b>${HOTDEALS.length}</b>개 상품`;
-  el.list.innerHTML = `<div class="hd-grid">${HOTDEALS.map(hotdealCard).join('')}</div>
-    <a class="hd-all" href="${HOTDEAL_URL}" target="_blank" rel="noopener noreferrer" aria-label="오늘 특가 전체 보기 — 리틀리 특가 페이지 (새 탭)">오늘 특가 전체 보기 →</a>
-    <p class="hd-fine">가격·할인율은 2026. 12. 11. 리틀리 페이지 기준이며, 상품 구성과 가격은 바뀔 수 있습니다.<br>상단 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>`;
+  hdPaint();
+  if (!HD_ITEMS || Date.now() - HD_AT > HD_TTL) hdFetch();
 }
-
 /* ── 세부 필터에 🟢 지금 문 연 곳 칩 추가 (즐겨찾기는 9번째 탭으로 일원화) ── */
 function addFavChips(){
   const box = document.getElementById('subs');
