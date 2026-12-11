@@ -3971,6 +3971,15 @@ function nstopStart(){
   }, 15000);
 }
 function nstopStop(){ if (NSTOP.timer){ clearInterval(NSTOP.timer); NSTOP.timer = null; } }
+/* 아직 정류장 목록이 없어도 카드 틀을 곧바로 그린다 — '확인 중' 상태로 두고 실시간이 오면 교체 */
+function nsProvisional(label){
+  const box = document.getElementById('nstopBody');
+  if (!box || box.querySelector('.ndir')) return;
+  const nm = label || ((NS_HUBS[0] || {}).t) || '정류장';
+  box.innerHTML = '<div class="nstop-grid">' + [0, 1].map(() => nsCard({ node:{ nm:nm, no:'', lat:null, lng:null } },
+    { items:[], routes:[], dirLabel:'', count:0, loading:true })).join('') + '</div>';
+  nsBar('실시간 확인 중…', true);
+}
 function nstopBind(){
   const rf = document.getElementById('nstopRf');
   if (rf && !rf.dataset.nsBound){ rf.dataset.nsBound = '1'; rf.addEventListener('click', nstopLocate); }
@@ -4043,6 +4052,7 @@ function nstopBind(){
   }
   if (NSTOP.groups.length){ nstopPaint(); nstopLoad(true); }
   else {
+    nsProvisional(NSTOP.sel ? NSTOP.sel.label : (NS_HUBS[0] || {}).t);
     const p = nsSavedPick();
     if (p){
       const hb = p.hub ? NS_HUBS.filter(h => h.t === p.hub)[0] : null;
