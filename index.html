@@ -849,6 +849,7 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
 .nbadge.live{background:#dff5e8;color:#0f5c3d;box-shadow:inset 0 0 0 1px #bfe8d2}
 .nbadge.gps{background:#eef3ec;color:#41604f;box-shadow:inset 0 0 0 1px #dde5dc}
 .nbadge.none{background:#eef1ec;color:#8a948d}
+.nbadge.wait{background:#fbf3e2;color:#8a5a10;box-shadow:inset 0 0 0 1px #f0e2c2}
 .nlist{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
 .nrow{display:flex;align-items:baseline;gap:7px;padding:5px 7px;border-radius:8px;background:#fafcf9;border:1px solid #f0f3ee}
 .nrow.bis{border-color:#dcefe4;background:linear-gradient(90deg,#f4fbf7,#fafcf9)}
@@ -3276,8 +3277,14 @@ function nsDistance(a, b, c, d){
 function nsItems(path, params){
   const q = new URLSearchParams();
   for (const k in params) if (params[k] != null) q.set(k, params[k]);
-  return fetch(NSTOP.api + path + '&' + q.toString() + '&_=' + Date.now(), { cache:'no-store' })
-    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  /* 응답 없는 1개 노선이 전체를 붙잡지 않게 4.5초에 끊는다 */
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const tm = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch(e){} }, 4500) : null;
+  const opt = { cache:'no-store' };
+  if (ctrl) opt.signal = ctrl.signal;
+  return fetch(NSTOP.api + path + '&' + q.toString() + '&_=' + Date.now(), opt)
+    .then(r => { if (tm) clearTimeout(tm); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); },
+      e => { if (tm) clearTimeout(tm); throw e; })
     .then(j => {
       const it = j && j.response && j.response.body && j.response.body.items;
       let v = (it && it.item !== undefined) ? it.item : it;
@@ -3404,7 +3411,7 @@ function nsPickStop(st){
   NSTOP.denied = false;
   nsSavePick(NSTOP.sel);
   nsBar('‘' + (st.label || st.nm) + '’ 도착정보를 확인하는 중…', true);
-  if (box) box.innerHTML = '<p class="nstop-wait">정류장 정보를 불러오는 중…</p>';
+  if (box && !nsStopsSync()) box.innerHTML = '<p class="nstop-wait">정류장 정보를 불러오는 중…</p>';
   nsHubState();
   nsStops().then(all => {
     NSTOP.all = all;
@@ -3615,7 +3622,8 @@ function nsCard(d, g){
   const hasBis = items.some(x => x.src === 'bis');
   const badge = items.length
     ? (hasBis ? '<span class="nbadge live"><i class="live-dot" aria-hidden="true"></i>실시간</span>' : '<span class="nbadge gps">실시간 GPS</span>')
-    : '<span class="nbadge none">도착정보 없음</span>';
+    : (res && res.loading ? '<span class="nbadge wait"><i class="live-dot" aria-hidden="true"></i>확인 중</span>'
+      : '<span class="nbadge none">도착정보 없음</span>');
   const dir = (res && res.dirLabel) || '';
   const names = [];
   routes.forEach(r => { if (r.no && names.indexOf(r.no) < 0) names.push(r.no); });
@@ -3624,8 +3632,9 @@ function nsCard(d, g){
     : '';
   const body = items.length
     ? '<ol class="nlist">' + items.map(nsRow).join('') + '</ol>'
-    : '<p class="nempty">' + (nsNight() ? '현재 도착 예정 버스 없음 · 운행 종료 시간대일 수 있습니다'
-      : '지금 이 방면으로 다가오는 버스가 없습니다') + '</p>';
+    : (res && res.loading ? '<p class="nempty">실시간 도착정보 확인 중…</p>'
+      : '<p class="nempty">' + (nsNight() ? '현재 도착 예정 버스 없음 · 운행 종료 시간대일 수 있습니다'
+      : '지금 이 방면으로 다가오는 버스가 없습니다') + '</p>');
   return '<article class="ndir' + (items.length ? ' is-live' : '') + '">'
     + '<header><button type="button" class="ndir-nm" data-stop-map data-nm="' + nsEsc((d.node && d.node.nm) || g.name)
     + '" data-no="' + nsEsc((d.node && d.node.no) || '') + '" data-lat="' + (d.node && d.node.lat != null ? d.node.lat : '')
@@ -3665,8 +3674,10 @@ function nstopPaint(){
   if (at) at.textContent = NSTOP.at || '—';
   const any = NSTOP.dirs.some(d => d.res && d.res.items && d.res.items.length);
   const gpsOnly = any && !NSTOP.dirs.some(d => d.res && d.res.items.some(x => x.src === 'bis'));
-  if (!NSTOP.dirs.length) nsBar('도착 정보를 확인하는 중…', true);
+  const loading = NSTOP.dirs.some(d => !!(d.res && d.res.loading));
+  if (!NSTOP.dirs.length) nsBar('실시간 확인 중…', true);
   else if (any) nsBar(gpsOnly ? '실시간 GPS로 계산한 도착 순서' : '도착정보 연동 중', false);
+  else if (loading) nsBar('실시간 확인 중…', true);
   else nsBar('도착정보 없음 · 노선만 표시', true);
 }
 /* 내 위치 → 가까운 정류장 묶음(같은 이름 = 상행·하행) */
@@ -3713,21 +3724,90 @@ function nstopNearby(lat, lng, silent, note){
       + '<button type="button" class="nstop-link" data-ns-retry>다시 찾기</button></p>';
   });
 }
-/* 정류장 한 곳의 도착 TOP 3 (BIS 우선 + 실시간 GPS 보완) */
+/* ── 0초 선표시용 캐시 ──────────────────────────────────────────
+   · nsTopCache: 정류장 한 곳의 마지막 도착 TOP 3 (탭을 다시 열면 곧바로 그린다)
+   · nsNodeRoutes(…Sync): 정류장 경유 노선 목록 12시간 캐시 (탭 진입 즉시 카드 뼈대)
+   · nsPrefetchMeta: 노선 정류장 순서 6시간 캐시를 백그라운드로 미리 채운다 */
+function nsTopKey(id){ return NSTOP.key + '_top_' + id; }
+function nsTopCache(id, ttl){
+  try {
+    const o = JSON.parse(localStorage.getItem(nsTopKey(id)) || 'null');
+    if (o && o.v && (ttl == null || Date.now() - o.t < ttl)) return o.v;
+  } catch(e){}
+  return null;
+}
+function nsTopSave(id, res){
+  try { localStorage.setItem(nsTopKey(id), JSON.stringify({ t:Date.now(), v:res })); } catch(e){}
+}
+function nsStopsSync(){
+  try {
+    const o = JSON.parse(localStorage.getItem(NSTOP.key.replace(/_nearstop$/, '_stops_v1')) || 'null');
+    if (o && o.v && o.v.length) return o.v;
+  } catch(e){}
+  return null;
+}
+function nsNodeRoutesSync(id){
+  try {
+    const o = JSON.parse(localStorage.getItem(NSTOP.key + '_routes_' + id) || 'null');
+    if (o && o.v && o.v.length && Date.now() - o.t < 12 * 3600e3) return o.v;
+  } catch(e){}
+  return [];
+}
+function nsNodeRoutes(id){
+  const key = NSTOP.key + '_routes_' + id;
+  try {
+    const o = JSON.parse(localStorage.getItem(key) || 'null');
+    if (o && o.v && o.v.length && Date.now() - o.t < 12 * 3600e3) return Promise.resolve(o.v);
+  } catch(e){}
+  return nsItems('BusSttnInfoInqireService/getSttnThrghRouteList', { cityCode:NS_CITY, nodeid:id, numOfRows:60 })
+    .then(list => {
+      if (list && list.length){ try { localStorage.setItem(key, JSON.stringify({ t:Date.now(), v:list })); } catch(e){} }
+      return list || [];
+    });
+}
+/* 캐시된 노선 목록만으로 카드를 곧바로 그린다 (실시간은 곧 상태 띠만 바뀐다) */
+function nsTopMeta(n){
+  const rts = nsNodeRoutesSync(n.id);
+  const seen = {}, routes = [];
+  rts.forEach(r => { const id = String(r.routeid || ''); if (!id || seen[id]) return; seen[id] = 1; routes.push(r); });
+  return { items:[], routes: routes.slice(0, 24).map(r => ({ no:String(r.routeno), id:String(r.routeid) })),
+    count: routes.length, dirLabel:'', loading:true };
+}
+/* 노선 정류장 순서(6시간 캐시)를 백그라운드로 미리 받아 둔다 — 다음 갱신부터 1라운드 */
+function nsPrefetchMeta(g){
+  if (!g) return;
+  const mark = NSTOP.key + '_meta_' + g.name;
+  if (NSTOP.meta === g.name) return;
+  NSTOP.meta = g.name;
+  setTimeout(() => {
+    try {
+      nsEach(g.nodes.slice(0, 2), 2, n => nsNodeRoutes(n.id).then(rts =>
+        nsEach((rts || []).slice(0, 16), 8, r => nsRouteStops(r.routeid).catch(() => []))
+      )).catch(() => {});
+    } catch(e){}
+  }, 1200);
+}
+/* 정류장 한 곳의 도착 TOP 3 (BIS 우선 + 실시간 GPS 보완)
+   · BIS 도착정보와 경유 노선 목록을 동시에 출발
+   · 노선 정류장 순서와 실시간 차량 위치도 노선마다 한 라운드에 함께 받는다 (동시 10개) */
 function nsStopTop3(nodeId){
   return Promise.all([
     nsItems('ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList', { cityCode:NS_CITY, nodeId:nodeId, numOfRows:40 }).catch(() => []),
-    nsItems('BusSttnInfoInqireService/getSttnThrghRouteList', { cityCode:NS_CITY, nodeid:nodeId, numOfRows:60 }).catch(() => [])
+    nsNodeRoutes(nodeId).catch(() => [])
   ]).then(both => {
     const bis = both[0], rts = both[1];
     const seen = {}, routes = [];
     rts.forEach(r => { const id = String(r.routeid || ''); if (!id || seen[id]) return; seen[id] = 1; routes.push(r); });
     const use = routes.slice(0, 16);
-    return nsEach(use, 4, r => nsRouteStops(r.routeid).then(st => {
+    return nsEach(use, 10, r => Promise.all([
+      nsRouteStops(r.routeid).catch(() => []),
+      nsItems('BusLcInfoInqireService/getRouteAcctoBusLcList', { routeId:x.r.routeid, numOfRows:40 }).catch(() => [])
+    ]).then(pair => {
+      const st = pair[0] || [];
       let i = -1;
       for (let k = 0; k < st.length; k++){ if (st[k].nodeid === nodeId){ i = k; break; } }
-      if (i < 0) return { r:r, ord:0, len:st.length, next:'', prev:'' };
-      return { r:r, ord:st[i].nodeord || (i + 1), len:st.length, next:(st[i + 1] || {}).nodenm || '', prev:(st[i - 1] || {}).nodenm || '' };
+      if (i < 0) return { r:r, ord:0, len:st.length, next:'', prev:'', locs:pair[1] || [] };
+      return { r:r, ord:st[i].nodeord || (i + 1), len:st.length, next:(st[i + 1] || {}).nodenm || '', prev:(st[i - 1] || {}).nodenm || '', locs:pair[1] || [] };
     })).then(infos0 => {
       const infos = infos0.filter(x => !!x);
       const nextCount = {}, endCount = {};
@@ -3749,54 +3829,57 @@ function nsStopTop3(nodeId){
       });
       const bisRid = {}, bisNo = {};
       out.forEach(x => { if (x.routeId) bisRid[x.routeId] = 1; bisNo[x.no] = 1; });
-      return nsEach(infos.filter(x => x.ord > 0), 4, x =>
-        nsItems('BusLcInfoInqireService/getRouteAcctoBusLcList', { routeId:x.r.routeid, numOfRows:40 }).then(locs => {
-          const list = [];
-          locs.forEach(b => {
-            const o = Number(b.nodeord);
-            if (!o) return;
-            let away = x.ord - o;
-            if (away <= 0){
-              const loop = String(x.r.startnodenm || '') === String(x.r.endnodenm || '');
-              if (loop && x.len > o) away = (x.len - o) + x.ord; else return;
-            }
-            if (away > 45) return;
-            list.push({ no:String(b.routenm == null ? x.r.routeno : b.routenm).trim(),
-              min:Math.max(1, Math.round(away * 1.5)), stops:away, src:'gps', routeId:String(x.r.routeid),
-              at:String(b.nodenm || ''), dest:'' });
-          });
-          return list;
-        })).then(gpsLists => {
-          let gpsN = 0;
-          gpsLists.forEach(list => (list || []).forEach(x => {
-            if (bisRid[x.routeId] || bisNo[x.no]) return;
-            gpsN++; out.push(x);
-          }));
-          out.sort((a, b) => a.min - b.min);
-          return {
-            items: out.slice(0, 3),
-            dirLabel: nexts[0] ? (nexts[0] + ' 방면') : (ends[0] ? (ends[0] + ' 방면') : ''),
-            routes: routes.slice(0, 24).map(r => ({ no:String(r.routeno), id:String(r.routeid) })),
-            count: routes.length
-          };
+      /* 위 라운드에서 함께 받아 둔 실시간 차량 위치로 남은 정거장을 역산한다 (추가 요청 없음) */
+      infos.filter(x => x.ord > 0).forEach(x => {
+        (x.locs || []).forEach(b => {
+          const o = Number(b.nodeord);
+          if (!o) return;
+          let away = x.ord - o;
+          if (away <= 0){
+            const loop = String(x.r.startnodenm || '') === String(x.r.endnodenm || '');
+            if (loop && x.len > o) away = (x.len - o) + x.ord; else return;
+          }
+          if (away > 45) return;
+          const no = String(b.routenm == null ? x.r.routeno : b.routenm).trim();
+          if (bisRid[String(x.r.routeid)] || bisNo[no]) return;
+          out.push({ no:no, min:Math.max(1, Math.round(away * 1.5)), stops:away, src:'gps',
+            routeId:String(x.r.routeid), at:String(b.nodenm || ''), dest:'' });
         });
+      });
+      out.sort((a, b) => a.min - b.min);
+      return {
+        items: out.slice(0, 3),
+        dirLabel: nexts[0] ? (nexts[0] + ' 방면') : (ends[0] ? (ends[0] + ' 방면') : ''),
+        routes: routes.slice(0, 24).map(r => ({ no:String(r.routeno), id:String(r.routeid) })),
+        count: routes.length
+      };
     });
   }).catch(() => null);
 }
+
+/* 정류장 카드 — ① 캐시/노선 목록으로 0ms 선표시 → ② 실시간 도착이 오면 카드만 교체 */
 function nstopLoad(silent){
   const g = NSTOP.groups[NSTOP.gi];
   if (!g || NSTOP.busy) return;
   NSTOP.busy = true;
-  if (!silent){ NSTOP.dirs = []; NSTOP.at = null; nstopPaint(); }
-  nsBar(silent ? '도착정보 갱신 중…' : '도착정보를 확인하는 중…', true);
   const nodes = g.nodes.slice(0, 2);
-  Promise.all(nodes.map(n => nsStopTop3(n.id))).then(list => {
-    NSTOP.dirs = nodes.map((n, i) => ({ node:n, res:list[i] }));
+  if (!silent || !NSTOP.dirs.length){
+    const fresh = nodes.map(n => nsTopCache(n.id, 45e3));
+    NSTOP.dirs = nodes.map((n, i) => ({ node:n, res: fresh[i] || nsTopMeta(n) }));
+    if (!NSTOP.at) NSTOP.at = nsClock();
+    nstopPaint();
+  }
+  nsBar('실시간 확인 중…', true);
+  Promise.all(nodes.map(n => { try { return nsStopTop3(n.id); } catch(e) { return Promise.resolve(null); } })).then(list => {
+    NSTOP.dirs = nodes.map((n, i) => ({ node:n, res:list[i] || { items:[], routes:[], dirLabel:'', count:0 } }));
+    nodes.forEach((n, i) => { if (list[i]) nsTopSave(n.id, list[i]); });
     NSTOP.at = nsClock();
     NSTOP.busy = false;
     nstopPaint();
+    nsPrefetchMeta(g);
   }).catch(() => { NSTOP.busy = false; NSTOP.at = nsClock(); nstopPaint(); });
 }
+
 function nstopPick(i){
   if (!NSTOP.groups[i] || i === NSTOP.gi) return;
   NSTOP.gi = i;
@@ -3956,7 +4039,7 @@ function nstopBind(){
       nsSearchClose();
     });
   }
-  if (NSTOP.groups.length) nstopPaint();
+  if (NSTOP.groups.length){ nstopPaint(); nstopLoad(true); }
   else {
     const p = nsSavedPick();
     if (p){
