@@ -1478,9 +1478,11 @@ body.lock{overflow:hidden}
 .hd-body{display:flex;flex-direction:column;gap:5px;padding:8px 9px 10px;min-width:0;border-top:1px solid #f8efe8}
 .hd-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
   font-size:12.8px;font-weight:750;line-height:1.34;letter-spacing:-.025em;color:#3b251a;word-break:keep-all}
-.hd-prow{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:auto}
-.hd-price{font-size:15px;font-weight:800;line-height:1.2;color:#c0260c;letter-spacing:-.02em}
-.hd-orig{font-size:10.8px;font-weight:600;color:#a8a09a;text-decoration:line-through}
+.hd-cta{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:auto;
+  padding:7px 8px;border-radius:9px;background:linear-gradient(135deg,#f26416 0%,#cc2509 100%);
+  color:#fff;font-size:11.9px;font-weight:800;line-height:1.2;letter-spacing:-.02em;
+  white-space:nowrap;box-shadow:0 2px 7px rgba(160,40,10,.22)}
+.hd-card:hover .hd-cta,.hd-card:focus-visible .hd-cta{background:linear-gradient(135deg,#ff7526 0%,#df320d 100%)}
 .hd-all{display:flex;align-items:center;justify-content:center;gap:6px;margin:13px 0 0;padding:14px 12px;
   border-radius:14px;background:linear-gradient(96deg,#b02a19 0%,#d8451f 45%,#ef7c15 100%);color:#fff;
   font-size:14.2px;font-weight:800;letter-spacing:-.03em;text-decoration:none;
@@ -1504,7 +1506,7 @@ body.lock{overflow:hidden}
 .hd-err a{font-size:12.4px;font-weight:750;color:#c0260c;text-decoration:none}
 @media(max-width:400px){
   .hd-name{font-size:12.2px}
-  .hd-price{font-size:14.2px}
+  .hd-cta{font-size:11.2px;padding:6px 6px}
   .hd-body{padding:7px 8px 9px}
 }
 /* 상단 컴팩트 조정 — 2026-12-11 */
@@ -3302,20 +3304,17 @@ function hdWon(n){
 }
 function hdCard(d){
   const name = hdEsc(d.name || d.title || '핫딜 상품');
-  const price = hdWon(d.price);
-  const orig = Number(d.originalPrice || d.original || 0);
   const off = Math.round(Number(d.discount || d.discountRate || 0));
   const img = hdHttp(d.image || d.imageUrl || d.thumbnail);
   const url = hdHttp(d.url || d.link) || HOTDEAL_URL;
   const badge = off > 0 ? `<span class="hd-off">${off}%</span>`
     : (d.rocket ? `<span class="hd-off hd-off-rk">🚀 로켓</span>`
                 : `<span class="hd-off hd-off-live">실시간 특가</span>`);
-  const origHtml = (orig > Number(d.price || 0)) ? `<span class="hd-orig">${hdWon(orig)}</span>` : '';
   return `<a class="hd-card" href="${hdEsc(url)}" target="_blank" rel="noopener noreferrer sponsored"`
-    + ` aria-label="${name} ${price} — 쿠팡에서 보기 (새 탭)">`
+    + ` aria-label="${name} — 쿠팡에서 실시간 특가 확인 (새 탭)">`
     + `<span class="hd-ph">${img ? `<img src="${hdEsc(img)}" alt="" loading="lazy" decoding="async">` : ''}${badge}</span>`
     + `<span class="hd-body"><span class="hd-name">${name}</span>`
-    + `<span class="hd-prow">${origHtml}<span class="hd-price">${price}</span></span></span></a>`;
+    + `<span class="hd-cta">실시간 특가 확인 <span aria-hidden="true">→</span></span></span></a>`;
 }
 function hdNote(){
   return `<p class="hd-topnote">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·할인율은 실시간 쿠팡 기준이며, 재고와 행사에 따라 바뀔 수 있습니다.</p>`;
