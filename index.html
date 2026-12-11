@@ -5077,10 +5077,41 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
 #list .card .cid-row h3{flex:0 1 auto;min-width:0}
 #list .card .cid-row .badge{flex:0 0 auto;margin:0;padding:2px 6px;font-size:10.4px;letter-spacing:-.01em;white-space:nowrap}
 #list .card .cid-row .badge.opennow em{font-size:8.4px;margin-right:2px;vertical-align:0}
+/* 분류 칩 · 동 이름 칩 · 거리 칩을 한 줄에 같은 크기로 */
+#list .card .chiprow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:3px;min-width:0}
+#list .card .chiprow .chip{margin-top:0;max-width:100%}
+#list .card .chiprow .distb{margin:0;padding:1px 7px;font-size:11px;flex:0 0 auto;cursor:pointer}
+/* 검색줄은 한 줄로 — '가까운순' 버튼은 감추고 거리 칩이 그 일을 한다 */
+.georow{display:none !important}
+#searchrow .searchbox{flex:1 1 100%;max-width:none}
+#list .card .chiprow .distbtn{border:0;font-family:inherit;cursor:pointer;background:#eef4ef;color:#2f6b4f;font-weight:700}
+#list .card .chiprow .distbtn:active{background:#e2eee6}
+/* 카드 안팎 여백·하단 버튼 높이 압축 (한 화면에 더 많은 카드) */
+#list .grid{gap:9px}
+#list .card{padding:13px 13px 11px;border-radius:15px}
+#list .card-top{gap:9px}
+#list .card .ico{width:31px;height:31px;border-radius:9px}
+#list .card .ico svg{width:17px;height:17px}
+#list .card h3{font-size:15.2px;line-height:1.3}
+#list .card .chip{margin-top:3px;padding:1px 6px;font-size:11px}
+#list .card .addr{margin:8px 0 0;font-size:12.4px}
+#list .card .medb{margin-top:7px}
+#list .card .badges{margin-top:7px;gap:4px}
+#list .card .badge{padding:2px 6px;font-size:11px}
+#list .card .facts{margin:8px 0 0;padding:8px 0 0;gap:3px}
+#list .card .desc{margin:8px 0 0;font-size:12.9px;line-height:1.56}
+#list .card .specs{margin:8px 0 0;font-size:12px}
+#list .card .acts{margin-top:auto;padding-top:10px;gap:5px}
+#list .card .acts .btn{min-height:31px;padding:5px 7px;font-size:12.2px;gap:4px;border-radius:9px}
+#list .card .acts .btn svg{width:12.5px;height:12.5px}
+@media(max-width:400px){
+  #list .card .acts .btn{min-width:64px;font-size:11.8px;padding:5px 6px}
+}
 #list .card .extra{display:none}
 #list .card.dc-open .extra{display:block}
-#list .card .extra .facts{margin:9px 0 0;padding:9px 0 0;border-top:1px dashed var(--line2)}
-#list .card .extra p.specs{margin:9px 0 0}
+#list .card .extra .facts{margin:7px 0 0;padding:7px 0 0;border-top:1px dashed var(--line2)}
+#list .card .extra p.specs{margin:7px 0 0}
+#list .card .dc-more{align-self:flex-start;display:inline-block;text-align:left;margin-top:4px;font-size:12.2px}
 </style>
 <script>
 /* 카드 슬림화 + 설명 2줄 접기 · 더보기 토글 — 2026-12-11
@@ -5158,13 +5189,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
         for (i = 0; i < descs.length; i++) dtext += ' ' + txtOf(descs[i]);
       }
 
-      /* 주소: 동/읍/면만 */
+      /* 주소 줄은 지우고 동/읍/면 이름만 칩으로 옮긴다 (원본 데이터·검색은 그대로) */
       var ad = card.querySelector('.addr');
       var adSpan = ad ? ad.querySelector('span') : null;
-      if (adSpan){
-        var loc = shortLoc(adSpan.textContent || '');
-        if (loc) adSpan.textContent = loc;
-      }
+      var loc = adSpan ? shortLoc(adSpan.textContent || '') : '';
+      if (ad && ad.parentNode) ad.parentNode.removeChild(ad);
 
       var extra = document.createElement('div');
       extra.className = 'extra';
@@ -5184,10 +5213,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
       }
 
       /* facts 줄 정리 */
+      var keepRows = [];
       var dls = card.querySelectorAll('dl.facts');
       for (i = 0; i < dls.length; i++){
         var rows = rowsOf(dls[i]);
-        for (j = rows.length - 1; j >= 0; j--){
+        for (j = 0; j < rows.length; j++){
           row = rows[j];
           if (!row.parentNode) continue;
           dt = row.querySelector('dt');
@@ -5200,12 +5230,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
           if (HOUR[lab]){
             row.parentNode.removeChild(row);
             var na = dd && dd.className && /\bna\b/.test(dd.className);
-            if (!na && !hasTime(dtext)) pushRow(row);   /* '전화 문의' 같은 빈 줄·설명 중복 시간은 넣지 않는다 */
+            if (!na && !hasTime(dtext)) keepRows.push(row);   /* '전화 문의' 같은 빈 줄·설명 중복 시간은 넣지 않는다 */
             continue;
           }
           if (HIDE[lab]){
             row.parentNode.removeChild(row);
-            pushRow(row);
+            keepRows.push(row);
             continue;
           }
           if (lab === '장소' && dd){
@@ -5222,6 +5252,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
           }
         }
       }
+      for (i = 0; i < keepRows.length; i++) pushRow(keepRows[i]);
       /* 빈 facts 상자 정리 */
       var dls2 = card.querySelectorAll('dl.facts');
       for (i = 0; i < dls2.length; i++){
@@ -5262,6 +5293,58 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
       var bwrap = card.querySelector('.badges');
       if (bwrap && !bwrap.children.length && bwrap.parentNode) bwrap.parentNode.removeChild(bwrap);
 
+      /* 분류 칩 옆에 동 이름 칩, 그 옆에 거리 칩을 같은 크기로 나란히 */
+      if (idBox){
+        var dchip = idBox.querySelector('.chip');
+        var dlist = idBox.querySelectorAll('.distb');
+        if (dchip || dlist.length || loc){
+          var crow2 = document.createElement('div');
+          crow2.className = 'chiprow';
+          if (dchip) idBox.insertBefore(crow2, dchip); else if (dlist.length) idBox.insertBefore(crow2, dlist[0]); else idBox.appendChild(crow2);
+          if (dchip) crow2.appendChild(dchip);
+          if (loc){
+            var lchip = document.createElement('span');
+            lchip.className = 'chip';
+            lchip.innerHTML = '\u{1F4CD} ';
+            lchip.appendChild(document.createTextNode(loc));
+            crow2.appendChild(lchip);
+          }
+          for (var di = 0; di < dlist.length; di++) crow2.appendChild(dlist[di]);
+
+          /* 거리 칩: 누르면 위치 권한 요청 → 가까운 순 정렬 (다시 누르면 해제) */
+          var h3n = card.querySelector('h3');
+          var nm = h3n ? h3n.textContent.trim() : '';
+          var hasC = false;
+          try{ hasC = (typeof COORD !== 'undefined') && !!COORD[nm] && !!COORD[nm].length; }catch(e2){}
+          if (!dlist.length && hasC){
+            var db = document.createElement('button');
+            db.type = 'button';
+            db.className = 'chip distbtn';
+            db.setAttribute('aria-label', '내 위치로 가까운 순 정렬');
+            db.textContent = '\u{1F4CD} 거리';
+            db.addEventListener('click', function(e3){
+              e3.preventDefault(); e3.stopPropagation();
+              var g = document.getElementById('geobtn');
+              if (g) g.click();
+            });
+            crow2.appendChild(db);
+          } else {
+            for (var dj = 0; dj < dlist.length; dj++){
+              (function(sp){
+                sp.setAttribute('role', 'button');
+                sp.setAttribute('tabindex', '0');
+                sp.setAttribute('aria-label', '가까운 순 정렬 해제');
+                sp.addEventListener('click', function(e4){
+                  e4.preventDefault(); e4.stopPropagation();
+                  var g2 = document.getElementById('geobtn');
+                  if (g2) g2.click();
+                });
+              })(dlist[dj]);
+            }
+          }
+        }
+      }
+
       /* 더보기 영역 붙이기 */
       var hasExtra = !!exdl;
       if (hasExtra){
@@ -5274,6 +5357,26 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
 
     /* ── 2단계: 두 줄 넘침을 한 번에 재고 버튼을 붙인다 ── */
     function decorate(){
+      /* 검색줄 아래 '가까운순' 줄(.georow)은 완전히 들어낸다.
+         버튼(#geobtn)은 화면 밖 숨김 상자로 옮겨 클릭 리스너·위치 로직은 그대로 살려 둔다. */
+      try{
+        var gr = document.querySelector('.georow');
+        if (gr){
+          var gb = document.getElementById('geobtn');
+          if (gb){
+            var holder = document.getElementById('geoholder');
+            if (!holder){
+              holder = document.createElement('div');
+              holder.id = 'geoholder';
+              holder.style.cssText = 'position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden';
+              holder.setAttribute('aria-hidden', 'true');
+              document.body.appendChild(holder);
+            }
+            holder.appendChild(gb);
+          }
+          if (gr.parentNode) gr.parentNode.removeChild(gr);
+        }
+      }catch(e){}
       var list = document.getElementById('list');
       if (!list) return;
       var cards = list.querySelectorAll('article.card'), pending = [], i, p;
