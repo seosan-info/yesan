@@ -3856,7 +3856,7 @@ function nsFastNode(nodeId, extra){
   const key = nodeId + '|' + city + '|' + ((extra && extra.skipEnd) || '') + '|' + ((extra && extra.onlyEnd) || '') + '|' + ((extra && extra.offset) || 0);
   if (NSF.wait[key]) return NSF.wait[key];             /* 진행 중인 요청을 그대로 구독 */
   const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  const tm = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch(e){} }, 18000) : null;
+  const tm = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch(e){} }, 30000) : null;
   const opt = { cache:'no-store' };
   if (ctrl) opt.signal = ctrl.signal;
   const p = fetch(nsfUrl(nodeId, city, extra), opt)
