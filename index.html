@@ -5075,7 +5075,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
    이름 오른쪽 영업중 배지 · 진료과목 줄 제거 · 동 이름만 · 시간은 더보기 안으로 */
 #list .card .cid-row{display:flex;align-items:center;gap:6px;min-width:0}
 #list .card .cid-row h3{flex:0 1 auto;min-width:0}
-#list .card .cid-row .badge{flex:0 0 auto;margin:0;padding:2px 6px;font-size:10.4px;letter-spacing:-.01em;white-space:nowrap}
+#list .card .cid-row .badge{flex:0 0 auto;margin:0;padding:2px 6px;font-size:10.4px;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
 #list .card .cid-row .badge.opennow em{font-size:8.4px;margin-right:2px;vertical-align:0}
 /* 분류 칩 · 동 이름 칩 · 거리 칩을 한 줄에 같은 크기로 */
 #list .card .chiprow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:3px;min-width:0}
@@ -5138,7 +5138,9 @@ main{padding-top:9px;padding-bottom:30px}
 #list .card h3{font-size:15.2px;line-height:1.3}
 #list .card .chip{margin-top:3px;padding:1px 6px;font-size:11px}
 #list .card .addr{margin:8px 0 0;font-size:12.4px}
-#list .card .medb{margin-top:7px}
+#list .card .medb{gap:4px;margin-top:7px}
+#list .card .medb .mb{padding:2px 6px;border-radius:7px;font-size:10.4px;line-height:1.3;letter-spacing:-.01em;box-shadow:none}
+#list .card .medb .mb i{font-size:9.6px;font-weight:600;margin-left:2px}
 #list .card .badges{margin-top:7px;gap:4px}
 #list .card .badge{padding:2px 6px;font-size:11px}
 #list .card .facts{margin:8px 0 0;padding:8px 0 0;gap:3px}
