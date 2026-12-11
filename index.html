@@ -1424,6 +1424,39 @@ body.lock{overflow:hidden}
   .hd-lead{padding:12px 13px}
   .hd-lead h2{font-size:15.6px}
 }
+/* 상단 컴팩트 조정 — 2026-12-11 */
+.searchbox{height:40px;padding:0 11px;border-radius:12px}
+.searchbox input{font-size:14.5px}
+.dealdock .dl-in{padding:5px 12px;min-height:42px}
+.dealdock b{font-size:12.2px}
+.dealdock .db-cta{padding:2px 8px;font-size:10.8px}
+@media(max-width:400px){
+  .dealdock .dl-in{padding:5px 10px;gap:6px;min-height:43px}
+  .dealdock b{font-size:11.8px}
+  .dealdock .db-cta{padding:2px 7px;font-size:10.1px}
+}
+@media(min-width:861px){
+  .dealdock .dl-in{padding:5px 16px;min-height:38px}
+  .dealdock b{font-size:13.4px}
+  .dealdock .db-cta{padding:3px 10px;font-size:11.8px}
+}
+:root{--dock-h:42px}
+/* ── 검색줄 위치버튼·카드 설명 접기 — 2026-12-11 ── */
+.searchrow{flex-wrap:wrap;gap:8px}
+.searchrow .georow{margin-top:0;flex:0 0 auto;gap:0}
+.searchrow .geobtn{height:40px;padding:0 12px;font-size:12.3px;white-space:nowrap}
+.searchrow .geomsg{flex:0 0 100%;margin:2px 0 0}
+.searchrow .geomsg:empty{display:none}
+#list .card p.desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#list .card.dc-open p.desc{display:block;-webkit-line-clamp:unset;overflow:visible}
+#list .card .dc-more{margin:3px 0 0;padding:2px 0;border:0;background:none;color:var(--green-d);
+  font:inherit;font-size:12.1px;font-weight:750;letter-spacing:-.02em;cursor:pointer;line-height:1.4}
+#list .card .dc-more::after{content:" ▾"}
+#list .card.dc-open .dc-more::after{content:" ▴"}
+@media(hover:hover){#list .card .dc-more:hover{color:var(--green)}}
+/* ── 상단 업데이트 문구 숨김·푸터 표기 — 2026-12-11 ── */
+.countbar{display:none!important}
+footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2);letter-spacing:-.01em}
 </style>
 <meta name="google-site-verification" content="LnQcZxpckdjcC6m1n7itm77sTdT8FqLbrXxszqJqA2k" />
 <meta name="naver-site-verification" content="01f150ed731255cdedc901c8637d83a8ed151143" />
@@ -1465,19 +1498,19 @@ body.lock{overflow:hidden}
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="이름·진료과·지역 검색" aria-label="검색">
         <button class="clear" id="clear" type="button" aria-label="검색어 지우기">×</button>
       </div>
+      <div class="georow">
+        <button class="geobtn" id="geobtn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2s6.9-6 6.9-10.9a6.9 6.9 0 1 0-13.8 0C5.1 15.2 12 21.2 12 21.2Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          <span class="gtx">가까운순</span>
+        </button>
+        <span class="geomsg" id="geomsg" role="status" aria-live="polite"></span>
+      </div>
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="큰 분류"></div>
     <div class="townrow" id="townrow" role="group" aria-label="동네 선택">
       <button type="button" data-town="all" aria-pressed="true">전체</button>
       <button type="button" data-town="삽교(내포)" aria-pressed="false">삽교(내포)</button>
       <button type="button" data-town="예산읍" aria-pressed="false">예산읍</button>
-    </div>
-    <div class="georow">
-      <button class="geobtn" id="geobtn" type="button" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2s6.9-6 6.9-10.9a6.9 6.9 0 1 0-13.8 0C5.1 15.2 12 21.2 12 21.2Z"/><circle cx="12" cy="10" r="2.4"/></svg>
-        <span class="gtx">내 위치 가까운 순</span>
-      </button>
-      <span class="geomsg" id="geomsg" role="status" aria-live="polite"></span>
     </div>
   </div>
 </div>
@@ -1493,7 +1526,8 @@ body.lock{overflow:hidden}
 
 <footer>
   <div class="wrap">
-    <span class="fl"><span class="fdot"></span>예산 생활정보 · 최종 업데이트 2026. 12. 11. · 네이버지도·카카오맵 교차확인</span>
+    <p class="fupd">최종 업데이트 2026. 12. 11.</p>
+    <span class="fl"><span class="fdot"></span>예산 생활정보 · 네이버지도·카카오맵 교차확인</span>
     <span class="fright"><a class="frep-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSefxkluYM6Zz8fv6xk2s-F1BMDFyric_NjiFbKfHNaK-ny4jw/viewform?usp=pp_url&entry.1841348271=%EC%98%88%EC%82%B0%20%EC%82%BD%EA%B5%90%C2%B7%EC%98%88%EC%82%B0%EC%9D%8D" target="_blank" rel="noopener" aria-label="정보 수정 제보 (새 탭, 구글 폼)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.4h16"/><path d="M14.2 4.4a2.4 2.4 0 0 1 3.4 3.4L8.4 17H5v-3.4Z"/></svg>정보 수정 제보</a><span class="ftxt">지도 링크는 카카오맵·네이버지도로 연결됩니다 · <a href="#top" id="totop">맨 위로</a></span></span>
     <p class="fguide"><a href="./guide/">전체 목록 보기 →</a></p>
     <p class="fnote">상단 할인정보 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
@@ -1641,10 +1675,9 @@ const ICONS = {
 /* 1단 탭 */
 const TIERS = [
   { id:'clinic',  label:'🏥 병의원·약국',  sm:'🏥 병의원·약국',   icon:'medical', cat:'clinic', cats:['clinic','pharm'],
-    subs:[['소아청소년과','소아청소년과'],['내과·가정의학과','내과·가정의학과'],['이비인후과','이비인후과'],
+    subs:[['night','🌙 야간진료'],['holiday','🗓 일·공휴일 진료'],['소아청소년과','소아청소년과'],['내과·가정의학과','내과·가정의학과'],['이비인후과','이비인후과'],
           ['정형외과·외과','정형외과·외과'],['산부인과','산부인과'],['피부과·비뇨기과·신경과','피부과·비뇨기과·신경과'],
-          ['일반의원','일반의원'],['치과','치과'],['한의원·한방','한의원·한방'],['안과·기타 전문과','안과·기타'],['종합병원·응급','종합병원·응급'],['약국','약국'],
-          ['night','🌙 야간진료'],['holiday','🗓 일·공휴일 진료']] },
+          ['일반의원','일반의원'],['치과','치과'],['한의원·한방','한의원·한방'],['안과·기타 전문과','안과·기타'],['종합병원·응급','종합병원·응급'],['약국','약국']] },
   { id:'mart',    label:'🛒 마트·편의',    sm:'🛒 마트·편의',   icon:'mart', cat:'mart',
     subs:[['대형마트·슈퍼','대형마트·슈퍼'],['동네마트·식자재','동네마트·식자재'],['전통시장','전통시장'],['편의점','편의점'],['생활·편의','생활·편의']] },
   { id:'fitness', label:'💪 운동·체육',    sm:'💪 운동·체육',   icon:'fitness', cat:'fit',
@@ -2567,7 +2600,7 @@ function geoUI(){
   geobtn.setAttribute('aria-pressed', geoState.on ? 'true' : 'false');
   geobtn.disabled = geoState.busy;
   const tx = geobtn.querySelector('.gtx');
-  if (tx) tx.textContent = geoState.busy ? '위치 확인 중…' : (geoState.on ? '가까운 순 정렬 중' : '내 위치 가까운 순');
+  if (tx) tx.textContent = geoState.busy ? '위치 확인 중…' : (geoState.on ? '정렬 중' : '가까운순');
 }
 function geoMsg(t, warn){
   if (!geomsg) return;
@@ -4973,5 +5006,120 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
     <button class="im-close" type="button" id="imclose">닫기</button>
   </div>
 </div>
+<script>
+/* 🅿️ 나들이 '무료주차' 필터 — 2026-12-11 추가
+   입장료·이용시간·설명·태그에 '주차 … 무료'라고 적힌 곳만 골라 보여준다.
+   주차 정보가 한 건도 없는 사이트에서는 칩을 만들지 않고 그대로 둔다(안전 폴백). */
+(function(){
+  try{
+    if (typeof KIDS === 'undefined' || typeof blockItems !== 'function' || typeof renderSubs !== 'function') return;
+    var RE = /(?:주차[^.\n]{0,6}?(?:무료|공짜|없))|(?:무료\s*주차)/;
+    function kpFree(o){
+      var t = [o.fee, o.hours, o.desc, o.note, o.tags].join(' ');
+      return RE.test(t);
+    }
+    function ktCur(){
+      if (typeof state.kt !== 'undefined' && state.kt !== null) return state.kt;
+      if (typeof state.kidType !== 'undefined' && state.kidType !== null) return state.kidType;
+      return 'all';
+    }
+    function kpAll(){
+      var sub = state.sub || 'all';
+      return KIDS.filter(function(k){ return kpFree(k) && (sub === 'all' || inSub(k, 'kids', sub)); });
+    }
+    function kpCount(){
+      var ktv = ktCur();
+      return kpAll().filter(function(k){ return ktv === 'all' || (k.kt || 'etc') === ktv; }).length;
+    }
+    if (KIDS.filter(kpFree).length === 0) return;      /* 무료주차 정보가 없으면 아무것도 하지 않는다 */
+    if (!('kp' in state)) state.kp = false;
+
+    var _bi = blockItems;
+    blockItems = function(key, tier, q){
+      var arr = _bi(key, tier, q);
+      if (tier !== 'kids' || !state.kp) return arr;
+      return arr.filter(kpFree);
+    };
+
+    var _rs = renderSubs;
+    renderSubs = function(){
+      var r = _rs.apply(this, arguments);
+      if (state.tier !== 'kids'){ state.kp = false; return r; }
+      var box = document.getElementById('subs');
+      if (!box) return r;
+      var rows = box.querySelectorAll('.subrow');
+      var row = rows.length ? rows[rows.length - 1] : null;
+      if (!row || row.querySelector('[data-kp]')) return r;
+      row.insertAdjacentHTML('afterbegin',
+        '<button type="button" data-kp="1" aria-selected="' + (state.kp ? 'true' : 'false') +
+        '" aria-pressed="' + (state.kp ? 'true' : 'false') + '"><span class="lbl">🅿️ 무료주차</span><span class="n">' +
+        kpCount() + '</span></button>');
+      return r;
+    };
+
+    document.addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('button[data-kp]');
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      if (state.tier !== 'kids') return;
+      state.kp = !state.kp;
+      renderSubs(); render();
+    }, true);
+
+    renderSubs();   /* 첫 화면에도 칩이 바로 보이도록 */
+  }catch(e){}
+})();
+</script>
+<script>
+/* 카드 설명 2줄 접기 · 더보기 토글 — 2026-12-11
+   설명이 두 줄을 넘는 카드에만 '더보기'를 붙이고, 지도·전화 링크 클릭은 건드리지 않는다. */
+(function(){
+  try{
+    if (typeof render !== 'function') return;
+    function decorate(){
+      var list = document.getElementById('list');
+      if (!list) return;
+      var cards = list.querySelectorAll('.card'), todo = [], i, j;
+      for (i = 0; i < cards.length; i++){
+        var c = cards[i];
+        if (c.querySelector('[data-dc-more]')) continue;
+        var ps = c.querySelectorAll('p.desc');
+        if (!ps.length) continue;
+        var len = 0;
+        for (j = 0; j < ps.length; j++) len += (ps[j].textContent || '').length;
+        if (len < 50) continue;
+        var over = false;
+        for (j = 0; j < ps.length; j++){
+          if (ps[j].scrollHeight - ps[j].clientHeight > 1){ over = true; break; }
+        }
+        if (over) todo.push([c, ps[ps.length - 1]]);
+      }
+      for (i = 0; i < todo.length; i++){
+        (function(card, last){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dc-more';
+          b.setAttribute('data-dc-more', '1');
+          b.setAttribute('aria-expanded', 'false');
+          b.textContent = '더보기';
+          b.addEventListener('click', function(e){
+            e.preventDefault(); e.stopPropagation();
+            var open = card.classList.toggle('dc-open');
+            b.textContent = open ? '접기' : '더보기';
+            b.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+          if (last.nextSibling) last.parentNode.insertBefore(b, last.nextSibling);
+          else last.parentNode.appendChild(b);
+        })(todo[i][0], todo[i][1]);
+      }
+    }
+    var _r = render;
+    render = function(){ var out = _r.apply(this, arguments); try{ decorate(); }catch(e){} return out; };
+    if (document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', function(){ setTimeout(decorate, 80); });
+    } else setTimeout(decorate, 80);
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
