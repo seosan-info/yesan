@@ -5260,10 +5260,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
         if (!dls2[i].querySelector('div') && dls2[i].parentNode) dls2[i].parentNode.removeChild(dls2[i]);
       }
 
-      /* '약 12km' 거리 배지 제거 (차 N분만 남긴다) */
+      /* '약 12km'·'차 19분' 고정 배지 제거 (위치 기준 거리 칩만 남긴다) */
       var bs = card.querySelectorAll('.badge');
       for (i = bs.length - 1; i >= 0; i--){
-        if (/^약\s*[\d.]+\s*km$/.test(txtOf(bs[i])) && bs[i].parentNode) bs[i].parentNode.removeChild(bs[i]);
+        var btxt = txtOf(bs[i]);
+        if ((/^약\s*[\d.]+\s*km$/.test(btxt) || /^(?:군내\s*·\s*)?차\s*\d+\s*분$/.test(btxt)) && bs[i].parentNode){
+          bs[i].parentNode.removeChild(bs[i]);
+          continue;
+        }
+        if (bs[i].classList.contains('time') && /분/.test(btxt) && bs[i].parentNode) bs[i].parentNode.removeChild(bs[i]);
       }
 
       /* 똑닥 정보 없음 배지 제거 */
