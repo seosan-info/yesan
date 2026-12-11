@@ -551,28 +551,96 @@ main{padding:20px 0 46px}
 .count{margin:0;font-size:13px;color:var(--muted)}
 .count .where{color:var(--muted2)}
 .count b{color:var(--ink);font-weight:700;font-size:14.5px}
-/* ── 위치 차단 안내 알람 ────────────────────────────────────────
+/* ── 위치 허용 안내 팝업 — 기기별 스샷 가이드 ────────────────────
    브라우저가 이미 위치를 막아 시스템 허용 창이 뜨지 않을 때, 기본 alert 대신
-   사이트 톤에 맞춘 가운데 카드로 띄운다. 확인·바깥 클릭·Esc로 닫힌다. */
-.locmodal{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto}
+   삼성 인터넷 · 갤럭시 크롬 · 아이폰 사파리 화면 모형을 그려 순서를 보여준다.
+   확인·다시 시도·바깥 클릭·Esc로 닫힌다. */
+body.lock{overflow:hidden}
+.locmodal{position:fixed;inset:0;z-index:150;display:flex;justify-content:center;padding:12px;overflow:auto}
 .locmodal[hidden]{display:none}
-.locmodal-back{position:absolute;inset:0;background:rgba(12,20,16,.5)}
-.locmodal-card{position:relative;z-index:1;width:100%;max-width:328px;padding:22px 20px 18px;border-radius:18px;
-  background:#fff;box-shadow:0 18px 46px rgba(12,24,18,.28);text-align:center;animation:locpop .16s ease-out}
-@keyframes locpop{from{transform:translateY(8px) scale(.97);opacity:0}to{transform:none;opacity:1}}
-.locmodal-ico{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 12px;border-radius:50%;
-  background:#fdf3e2;font-size:21px;line-height:1}
-.locmodal-card h2{margin:0 0 8px;font-size:16.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
-.locmodal-t{margin:0 0 16px;font-size:12.8px;line-height:1.62;color:var(--ink2);letter-spacing:-.01em;word-break:keep-all}
-.locmodal-t b{font-weight:800;color:var(--ink);background:#f4f7f3;padding:0 3px;border-radius:4px}
-.locmodal-list{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:7px;font-size:12.2px;line-height:1.55;color:var(--ink2);letter-spacing:-.01em;word-break:keep-all}
-.locmodal-list li{background:#f6f8f5;border:1px solid #e9eee6;border-radius:10px;padding:8px 10px}
-.locmodal-list b{display:block;margin-bottom:2px;font-size:12.2px;font-weight:800;color:var(--ink)}
-.locmodal-list em{font-style:normal;font-weight:800;color:var(--green-d,#175d45)}
-.locmodal-ok{width:100%;height:44px;border:0;border-radius:12px;background:var(--green);color:#fff;
-  font:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;box-shadow:0 5px 14px rgba(31,107,82,.22)}
-@media(hover:hover){.locmodal-ok:hover{background:var(--green-d)}}
-.locmodal-ok:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.locmodal-back{position:fixed;inset:0;background:rgba(12,20,16,.55)}
+.locmodal-card{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;max-width:344px;
+  max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;border-radius:20px;background:#fff;
+  box-shadow:0 18px 46px rgba(12,24,18,.3);text-align:center;overflow:hidden;animation:locpop .18s ease-out}
+@keyframes locpop{from{transform:translateY(10px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.locmodal-x{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border:0;border-radius:50%;
+  background:#f2f5f0;color:#6b756e;font-size:13px;line-height:1;cursor:pointer}
+.loc-head{padding:16px 16px 0}
+.locmodal-ico{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 8px;border-radius:50%;
+  background:#fdf3e2;font-size:19px;line-height:1}
+.locmodal-card h2{margin:0 0 6px;font-size:16.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.locmodal-t{margin:0 0 10px;font-size:12.4px;line-height:1.6;color:var(--ink2);letter-spacing:-.01em;word-break:keep-all}
+.locmodal-t b{font-weight:800;color:var(--ink);background:#f2f6f1;padding:0 3px;border-radius:4px}
+.loc-tabs{display:flex;gap:3px;margin:0 0 10px;padding:3px;border-radius:12px;background:#eef2ea}
+.loc-tab{flex:1;border:0;background:none;border-radius:9px;padding:7px 1px;font:inherit;font-size:11.2px;font-weight:700;
+  color:#5e6a61;letter-spacing:-.03em;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.loc-tab span{font-size:10px;margin-right:1px}
+.loc-tab[aria-selected="true"]{background:#fff;color:#175d45;box-shadow:0 1px 4px rgba(16,32,24,.14)}
+.loc-tab:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.loc-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 6px;-webkit-overflow-scrolling:touch}
+.loc-pane{display:none}
+.loc-pane.on{display:block}
+/* 휴대폰 화면 모형 */
+.loc-shot{position:relative;margin:0 0 4px}
+.ls{overflow:hidden;border:1px solid #dee4db;border-radius:11px;background:#fff;box-shadow:0 2px 7px rgba(16,32,24,.07);text-align:left}
+.ls-status{display:flex;align-items:center;justify-content:space-between;padding:3px 8px;background:#f7f8f6;
+  border-bottom:1px solid #f0f2ee;font-size:7.6px;font-weight:700;color:#6a736c;letter-spacing:.01em}
+.ls-bar{display:flex;align-items:center;gap:6px;padding:7px 8px;background:#eceeeb}
+.ls-star,.ls-reload{font-size:11px;color:#76807a;line-height:1}
+.ls-lock{position:relative;display:inline-grid;place-items:center;width:15px;height:15px;font-size:9px;line-height:1}
+.ls-lock.on::after{content:'';position:absolute;inset:-4px;border:1.7px dashed #e5484d;border-radius:50%;animation:lsring 1.5s ease-in-out infinite}
+@keyframes lsring{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.12);opacity:.55}}
+.ls-url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 8px;border-radius:99px;
+  background:#fff;font-size:8.6px;font-weight:600;color:#3f4741;text-align:center}
+.ls-ios .ls-bar{background:#f4f4f8;gap:8px}
+.ls-ios .ls-url{background:#fff;border:1px solid #e5e5ee}
+.ls-ga{position:relative;display:grid;place-items:center;min-width:20px;height:15px;padding:0 3px;border-radius:4px;
+  background:#fff;border:1px solid #e0e2e8;font-size:7.4px;font-weight:800;color:#2b2f36;line-height:1}
+.ls-ga.on::after{content:'';position:absolute;inset:-4px;border:1.7px dashed #e5484d;border-radius:6px;animation:lsring 1.5s ease-in-out infinite}
+/* 안드로이드 시트 · 사파리 메뉴 */
+.ls-sheet{border-radius:12px 12px 4px 4px}
+.ls-sh{padding:9px 10px 8px}
+.ls-sh-t{margin:0 0 7px;font-size:10px;font-weight:800;color:#1b1f1d;letter-spacing:-.02em;text-align:left}
+.ls-sh-row{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:8.6px;color:#454c48;text-align:left}
+.ls-sh-row>span:first-child{flex:0 0 11px;font-size:9px;line-height:1;text-align:center}
+.ls-sh-row div{min-width:0}
+.ls-sh-row b{display:block;font-size:8.8px;font-weight:700;color:#22282a;letter-spacing:-.01em}
+.ls-sh-row i{display:block;font-style:normal;font-size:7.4px;font-weight:500;color:#0a7d33;line-height:1.3;word-break:break-all}
+.ls-sh-row.ls-hl{margin:2px -6px;padding:5px 6px;border-radius:7px;background:#edf4ff}
+.ls-sh-sec{margin-top:6px;padding-top:6px;border-top:1px dashed #e2e6e2;font-size:7.6px;font-weight:800;color:#8c948f;
+  letter-spacing:.06em;text-align:left}
+.ls-sw{position:relative;flex:0 0 auto;width:23px;height:13px;margin-left:auto;border-radius:99px;background:#2f6fed}
+.ls-sw i{position:absolute;top:1.5px;right:1.5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.ls-sw.on::after{content:'';position:absolute;inset:-4px;border:1.6px dashed #e5484d;border-radius:99px;animation:lsring 1.5s ease-in-out infinite}
+.ls-pill{position:relative;flex:0 0 auto;margin-left:auto;padding:1px 7px;border-radius:99px;background:#e6f4ec;
+  color:#0d6b46;font-size:7.8px;font-weight:800}
+.ls-pill.on{background:#1f6b52;color:#fff}
+.ls-pill.on::after{content:'';position:absolute;inset:-4px;border:1.6px dashed #e5484d;border-radius:99px;animation:lsring 1.5s ease-in-out infinite}
+.ls-sh-ok{margin-top:6px;padding-top:7px;border-top:1px solid #f0f2ee;font-size:9px;font-weight:800;color:#1b1f1d;
+  text-align:center;letter-spacing:-.01em}
+.ls-menu{padding:6px 7px 7px}
+.ls-mi{display:flex;align-items:center;gap:6px;padding:4.5px 5px;border-radius:6px;font-size:8.8px;font-weight:600;
+  color:#252b2e;text-align:left}
+.ls-mi i{flex:0 0 10px;font-style:normal;font-size:8.5px;text-align:center}
+.ls-mi b{margin-left:auto;font-size:9px;font-weight:600;color:#9aa29d}
+.ls-mi.on{position:relative;background:#edf4ff;font-weight:800;color:#16223a}
+.ls-mi.on::after{content:'';position:absolute;inset:-1px;border:1.6px dashed #e5484d;border-radius:7px}
+/* 단계 설명 */
+.loc-cap{margin:6px 0 10px;font-size:12px;line-height:1.5;color:#3c463f;letter-spacing:-.02em;text-align:left;word-break:keep-all}
+.loc-cap b,.loc-cap3 b{display:inline-grid;place-items:center;width:15px;height:15px;margin-right:3px;border-radius:50%;
+  background:#175d45;color:#fff;font-size:9.5px;font-weight:800;font-style:normal;vertical-align:1px}
+.loc-cap em,.loc-cap3 em{font-style:normal;font-weight:800;color:#134e3a;background:#eef6f1;padding:0 2px;border-radius:3px}
+.loc-cap3{margin:0 0 10px;padding:7px 9px;border-radius:9px;background:#f5f8f3;font-size:11.6px;line-height:1.5;
+  color:#3c463f;letter-spacing:-.02em;text-align:left;word-break:keep-all}
+.loc-tip{margin:8px 0 0;font-size:10.8px;line-height:1.45;color:#7b857e;letter-spacing:-.02em;text-align:left;word-break:keep-all}
+.loc-tip b{font-weight:800;color:#4d574f}
+.loc-foot{flex:0 0 auto;display:flex;gap:6px;padding:10px 16px 13px;border-top:1px solid #eef1ec;background:#fff}
+.locmodal-ok{flex:1;height:44px;border:0;border-radius:12px;background:var(--green);color:#fff;font:inherit;font-size:14.5px;
+  font-weight:800;letter-spacing:-.02em;cursor:pointer;box-shadow:0 5px 14px rgba(31,107,82,.22)}
+.locmodal-retry{flex:0 0 96px;height:44px;border:1px solid #d8e0d6;border-radius:12px;background:#fff;color:#3c5548;
+  font:inherit;font-size:12.6px;font-weight:800;letter-spacing:-.02em;cursor:pointer}
+@media(hover:hover){.locmodal-ok:hover{background:var(--green-d)}.locmodal-retry:hover{background:#f5f8f4}.locmodal-x:hover{background:#e8ece5}}
+.locmodal-ok:focus-visible,.locmodal-retry:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 
 .upd{font-size:11.5px;color:var(--muted2);white-space:nowrap}
 
@@ -1535,18 +1603,110 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
   </div>
 </footer>
 
+<!-- ── 위치 허용 안내 팝업 (기기별 스샷 가이드) ───────────────────── -->
 <div class="locmodal" id="locmodal" role="dialog" aria-modal="true" aria-labelledby="locmodalT" aria-describedby="locmodalD" hidden>
   <div class="locmodal-back" data-locclose="1"></div>
   <div class="locmodal-card">
-    <p class="locmodal-ico" aria-hidden="true">📍</p>
-    <h2 id="locmodalT">위치가 차단되어 있어요</h2>
-    <p class="locmodal-t" id="locmodalD">브라우저에서 위치가 차단되어 있어 허용 창이 다시 뜨지 않아요.<br>아래 방법으로 <b>위치</b>를 허용한 뒤 새로고침해 주세요.</p>
-    <ul class="locmodal-list">
-      <li><b>갤럭시 (크롬·삼성인터넷)</b>주소창 옆 <em>자물쇠(사이트 설정)</em> → 위치 → <em>허용</em></li>
-      <li><b>아이폰 (사파리)</b>주소창 왼쪽 <em>메뉴(aA)</em> → 웹사이트 설정 → 위치 → <em>허용</em></li>
-      <li><b>네이버앱·카카오톡</b>앱 <em>설정(또는 메뉴)</em> → 위치 권한 <em>허용</em> 후 새로고침</li>
-    </ul>
-    <button class="locmodal-ok" type="button" id="locmodalOk">확인</button>
+    <button class="locmodal-x" type="button" data-locclose="1" aria-label="닫기">✕</button>
+    <div class="loc-head">
+      <p class="locmodal-ico" aria-hidden="true">📍</p>
+      <h2 id="locmodalT">위치를 허용해 주세요</h2>
+      <p class="locmodal-t" id="locmodalD">브라우저가 위치를 <b>차단</b>해서 허용 창이 다시 뜨지 않아요.<br>아래 순서대로 바꾸고 <b>새로고침</b>하면 가까운 순으로 보여드려요.</p>
+      <div class="loc-tabs" role="tablist" aria-label="휴대폰·브라우저 선택">
+        <button class="loc-tab" type="button" role="tab" id="locTab0" aria-controls="locPane0" aria-selected="true" data-loctab="0"><span aria-hidden="true">📱</span>삼성 인터넷</button>
+        <button class="loc-tab" type="button" role="tab" id="locTab1" aria-controls="locPane1" aria-selected="false" tabindex="-1" data-loctab="1"><span aria-hidden="true">🌐</span>갤럭시 크롬</button>
+        <button class="loc-tab" type="button" role="tab" id="locTab2" aria-controls="locPane2" aria-selected="false" tabindex="-1" data-loctab="2"><span aria-hidden="true">🍎</span>아이폰 사파리</button>
+      </div>
+    </div>
+    <div class="loc-body">
+      <!-- ① 삼성 인터넷 -->
+      <div class="loc-pane on" id="locPane0" role="tabpanel" aria-labelledby="locTab0" data-locpane="0">
+        <div class="loc-shot">
+          <div class="ls">
+            <div class="ls-status"><span>2:18</span><span>LTE 🔋71</span></div>
+            <div class="ls-bar">
+              <span class="ls-star" aria-hidden="true">☆</span>
+              <span class="ls-lock on" aria-hidden="true">🔒</span>
+              <span class="ls-url">seosan-info.github.io/yesan</span>
+              <span class="ls-reload" aria-hidden="true">↻</span>
+            </div>
+          </div>
+        </div>
+        <p class="loc-cap"><b>1</b>주소창 왼쪽 <em>자물쇠</em>를 톡 누르세요.</p>
+        <div class="loc-shot">
+          <div class="ls ls-sheet">
+            <div class="ls-sh">
+              <p class="ls-sh-t">개인정보보호 내용</p>
+              <div class="ls-sh-row"><span aria-hidden="true">🔒</span><div><b>안전한 연결</b><i>https://seosan-info.github.io/yesan/</i></div></div>
+              <div class="ls-sh-row"><span aria-hidden="true">🛡️</span><div><b>추적 시도 3번 차단됨</b></div></div>
+              <div class="ls-sh-sec">권한</div>
+              <div class="ls-sh-row ls-hl"><span aria-hidden="true">📍</span><b>위치</b><span class="ls-sw on" aria-hidden="true"><i></i></span></div>
+              <div class="ls-sh-ok">확인</div>
+            </div>
+          </div>
+        </div>
+        <p class="loc-cap"><b>2</b><em>위치</em> 스위치를 <em>파란색</em>으로 켜고 <em>확인</em>을 누르세요.</p>
+        <p class="loc-cap3"><b>3</b>주소창 <em>↻</em>로 <em>새로고침</em>한 뒤 카드의 <em>📍 거리</em> 칩을 다시 누르면 끝!</p>
+      </div>
+      <!-- ② 갤럭시 크롬 -->
+      <div class="loc-pane" id="locPane1" role="tabpanel" aria-labelledby="locTab1" data-locpane="1">
+        <div class="loc-shot">
+          <div class="ls">
+            <div class="ls-status"><span>2:18</span><span>LTE 🔋71</span></div>
+            <div class="ls-bar">
+              <span class="ls-lock on" aria-hidden="true">🔒</span>
+              <span class="ls-url">seosan-info.github.io/yesan</span>
+              <span class="ls-reload" aria-hidden="true">↻</span>
+            </div>
+          </div>
+        </div>
+        <p class="loc-cap"><b>1</b>주소창 왼쪽 <em>자물쇠(사이트 정보)</em>를 톡 누르세요.</p>
+        <div class="loc-shot">
+          <div class="ls ls-sheet">
+            <div class="ls-sh">
+              <p class="ls-sh-t">사이트 정보</p>
+              <div class="ls-sh-row"><span aria-hidden="true">🔒</span><div><b>seosan-info.github.io</b><i>안전한 연결</i></div></div>
+              <div class="ls-sh-sec">권한 · 위치</div>
+              <div class="ls-sh-row ls-hl"><span aria-hidden="true">📍</span><b>위치</b><span class="ls-pill on">허용</span></div>
+              <div class="ls-sh-ok">완료</div>
+            </div>
+          </div>
+        </div>
+        <p class="loc-cap"><b>2</b><em>권한 → 위치</em>를 <em>허용</em>으로 바꾸고 <em>완료</em>를 누르세요.</p>
+        <p class="loc-cap3"><b>3</b><em>새로고침</em>한 뒤 카드의 <em>📍 거리</em> 칩을 다시 누르면 끝!</p>
+      </div>
+      <!-- ③ 아이폰 사파리 -->
+      <div class="loc-pane" id="locPane2" role="tabpanel" aria-labelledby="locTab2" data-locpane="2">
+        <div class="loc-shot">
+          <div class="ls ls-ios">
+            <div class="ls-status"><span>2:18</span><span>📶 🔋71</span></div>
+            <div class="ls-bar">
+              <span class="ls-ga on" aria-hidden="true">가나</span>
+              <span class="ls-url">seosan-info.github.io</span>
+              <span class="ls-reload" aria-hidden="true">↻</span>
+            </div>
+          </div>
+        </div>
+        <p class="loc-cap"><b>1</b>주소창 왼쪽 <em>가나(페이지 메뉴)</em> 아이콘을 톡 누르세요.</p>
+        <div class="loc-shot">
+          <div class="ls ls-sheet">
+            <div class="ls-menu">
+              <p class="ls-sh-t">페이지 메뉴</p>
+              <div class="ls-mi on"><i aria-hidden="true">⚙️</i>웹사이트 설정<b>›</b></div>
+              <div class="ls-mi"><i aria-hidden="true">🔖</i>북마크 추가<b>›</b></div>
+              <div class="ls-mi"><i aria-hidden="true">🔍</i>페이지에서 찾기<b>›</b></div>
+            </div>
+          </div>
+        </div>
+        <p class="loc-cap"><b>2</b><em>웹사이트 설정</em> → <em>위치</em> → <em>허용</em>을 고르세요.</p>
+        <p class="loc-cap3"><b>3</b><em>완료</em>를 누르고 <em>새로고침</em>한 뒤 카드의 <em>📍 거리</em> 칩을 다시 누르면 끝!</p>
+      </div>
+      <p class="loc-tip">💡 휴대폰 <b>설정 → 위치(위치 서비스)</b>가 꺼져 있으면 브라우저에서 허용해도 안 돼요. 함께 켜 주세요.</p>
+    </div>
+    <div class="loc-foot">
+      <button class="locmodal-ok" type="button" id="locmodalOk">확인</button>
+      <button class="locmodal-retry" type="button" id="locmodalRetry">다시 시도</button>
+    </div>
   </div>
 </div>
 
@@ -2624,7 +2784,7 @@ if (geobtn) geobtn.addEventListener('click', () => {
     geoState.busy = false; geoState.on = false; state.pos = null; geoUI();
     const e = err && err.code;
     /* 위치 차단(err.code 1)은 버스 탭과 똑같이 안내 팝업을 매번 띄운다 */
-    if (e === 1) nsLocAlarm();
+    if (e === 1) nsLocAlarm(function(){ geobtn.click(); });
     geoMsg(e === 1 ? '위치 권한이 거부되어 기본 순서로 보여드립니다. 주소창의 위치 권한을 허용하면 가까운 순으로 볼 수 있어요.'
       : e === 3 ? '위치 확인 시간이 초과됐습니다. 잠시 뒤 다시 눌러 주세요.'
       : '현재 위치를 확인하지 못했습니다. 기본 순서로 보여드립니다.', true);
@@ -3518,18 +3678,46 @@ function nsHubPick(i){
    · 버튼은 권한 상태와 상관없이 항상 getCurrentPosition 을 부른다.
      아직 묻지 않은 상태(prompt)면 이 호출이 브라우저 허용 창을 띄운다.
    · 브라우저가 이미 막아(denied) 시스템 창이 뜨지 않고 곧바로 거부(code 1)되면,
-     버튼으로 부른 경우에만 자물쇠 → 사이트 설정 안내 알람을 띄운다. 상단 안내 카드는 두지 않는다.
+     버튼으로 부른 경우에만 기기별(삼성 인터넷·갤럭시 크롬·아이폰 사파리)
+     위치 허용 스샷 가이드 팝업을 띄운다. 상단 안내 카드는 두지 않는다.
    · 탭 진입 자동 동작에서 거부·실패하면 팝업 없이 거점 버튼·검색창만 남긴다. */
-const LM = { on:false, prev:null };
-function nsLocAlarm(){
+const LM = { on:false, prev:null, retry:null };
+function nsLocAlarm(retry){
   const m = document.getElementById('locmodal');
   if (!m || !m.hidden) return;
+  LM.retry = typeof retry === 'function' ? retry : null;
+  locTab(locPickTab(), false);
   LM.prev = document.activeElement;
   m.hidden = false;
   document.body.classList.add('lock');
   LM.on = true;
   const ok = document.getElementById('locmodalOk');
-  if (ok){ try { ok.focus(); } catch(e){} }
+  if (ok){ try { ok.focus({ preventScroll:true }); } catch(e){ try { ok.focus(); } catch(e2){} } }
+}
+/* 팝업 탭 기본값 — 아이폰·아이패드는 사파리, 갤럭시는 삼성 인터넷(삼성 브라우저)·크롬 */
+function locPickTab(){
+  const ua = navigator.userAgent || '';
+  if (/iPad|iPhone|iPod/.test(ua)) return 2;
+  if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) return 2;
+  if (/SamsungBrowser/i.test(ua)) return 0;
+  if (/Android/i.test(ua)) return 1;
+  return 0;
+}
+function locTab(i, focusTab){
+  const m = document.getElementById('locmodal');
+  if (!m) return;
+  const idx = (i === 1 || i === 2) ? i : 0;
+  Array.prototype.forEach.call(m.querySelectorAll('.loc-tab'), b => {
+    const on = Number(b.getAttribute('data-loctab')) === idx;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+    if (on && focusTab){ try { b.focus({ preventScroll:true }); } catch(e){ try { b.focus(); } catch(e2){} } }
+  });
+  Array.prototype.forEach.call(m.querySelectorAll('[data-locpane]'), p => {
+    p.classList.toggle('on', Number(p.getAttribute('data-locpane')) === idx);
+  });
+  const body = m.querySelector('.loc-body');
+  if (body) body.scrollTop = 0;
 }
 function nsLocAlarmClose(){
   const m = document.getElementById('locmodal');
@@ -3559,7 +3747,7 @@ function nsGeoRun(manual){
     NSTOP.denied = (c === 1);
     if (c === 1){
       /* 시스템 허용 창이 다시 뜨지 않는 차단 상태 — 버튼으로 불렀을 때만 알람 */
-      if (manual) nsLocAlarm();
+      if (manual) nsLocAlarm(function(){ nsGeoRun(true); });
       else nsBar('거점을 고르거나 정류장 이름으로 찾아보세요', false);
       return;
     }
@@ -4537,12 +4725,27 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-sclose]')) smClose();
 });
 
-/* 위치 차단 안내 알람 닫기 — 확인 버튼·바깥 클릭·Esc */
+/* 위치 허용 안내 팝업 닫기·탭 전환 — 확인·다시 시도·바깥 클릭·Esc */
 document.addEventListener('click', e => {
-  if (e.target.closest('#locmodalOk') || e.target.closest('[data-locclose]')) nsLocAlarmClose();
+  const tab = e.target.closest('[data-loctab]');
+  if (tab){ locTab(Number(tab.getAttribute('data-loctab')), false); return; }
+  if (e.target.closest('#locmodalOk') || e.target.closest('[data-locclose]')){ nsLocAlarmClose(); return; }
+  if (e.target.closest('#locmodalRetry')){
+    const fn = LM.retry;
+    nsLocAlarmClose();
+    if (fn) setTimeout(fn, 80);
+  }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && LM.on) nsLocAlarmClose();
+  if (!LM.on) return;
+  if (e.key === 'Escape'){ nsLocAlarmClose(); return; }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+    const cur = document.querySelector('#locmodal .loc-tab[aria-selected="true"]');
+    if (!cur) return;
+    const n = Number(cur.getAttribute('data-loctab')) || 0;
+    locTab(e.key === 'ArrowRight' ? (n + 1) % 3 : (n + 2) % 3, true);
+    e.preventDefault();
+  }
 });
 
 /* ── 노선도 모달 (Leaflet) ── */
