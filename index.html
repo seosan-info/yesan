@@ -3279,7 +3279,8 @@ function nsItems(path, params){
   for (const k in params) if (params[k] != null) q.set(k, params[k]);
   /* 응답 없는 1개 노선이 전체를 붙잡지 않게 4.5초에 끊는다 */
   const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  const ms = (path.indexOf('getSttnNoList') >= 0) ? 9000 : 4500;   /* 정류장 전체 목록은 길게, 개별 노선은 짧게 */
+  const ms = (path.indexOf('getSttnNoList') >= 0) ? 9000
+    : (/getSttnThrghRouteList|getRouteAcctoThrghSttnList/.test(path) ? 6000 : 4500);   /* 정류장 전체 목록은 길게, 개별 노선은 짧게 */
   const tm = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch(e){} }, ms) : null;
   const opt = { cache:'no-store' };
   if (ctrl) opt.signal = ctrl.signal;
@@ -3782,15 +3783,17 @@ function nsPrefetchMeta(g){
   NSTOP.meta = g.name;
   setTimeout(() => {
     try {
+      /* TAGO 동시 세션을 아끼려고 노선 목록(2회)만 먼저 받고, 정류장 순서는 앞 6개 노선만 */
       nsEach(g.nodes.slice(0, 2), 2, n => nsNodeRoutes(n.id).then(rts =>
-        nsEach((rts || []).slice(0, 16), 8, r => nsRouteStops(r.routeid).catch(() => []))
+        nsEach((rts || []).slice(0, 6), 2, r => nsRouteStops(r.routeid).catch(() => []))
       )).catch(() => {});
     } catch(e){}
-  }, 1200);
+  }, 2000);
 }
 /* 정류장 한 곳의 도착 TOP 3 (BIS 우선 + 실시간 GPS 보완)
    · BIS 도착정보와 경유 노선 목록을 동시에 출발
-   · 노선 정류장 순서와 실시간 차량 위치도 노선마다 한 라운드에 함께 받는다 (동시 10개) */
+   · 노선별로 정류장 순서(대부분 캐시)를 본 뒤, 그 정류장을 지나는 노선만 실시간 위치를
+     조회한다 — TAGO 동시 세션(30개)을 아끼면서 한 라운드에 끝낸다 (동시 8개) */
 function nsStopTop3(nodeId){
   return Promise.all([
     nsItems('ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList', { cityCode:NS_CITY, nodeId:nodeId, numOfRows:40 }).catch(() => []),
@@ -3800,15 +3803,14 @@ function nsStopTop3(nodeId){
     const seen = {}, routes = [];
     rts.forEach(r => { const id = String(r.routeid || ''); if (!id || seen[id]) return; seen[id] = 1; routes.push(r); });
     const use = routes.slice(0, 16);
-    return nsEach(use, 10, r => Promise.all([
-      nsRouteStops(r.routeid).catch(() => []),
-      nsItems('BusLcInfoInqireService/getRouteAcctoBusLcList', { routeId:x.r.routeid, numOfRows:40 }).catch(() => [])
-    ]).then(pair => {
-      const st = pair[0] || [];
+    return nsEach(use, 8, r => nsRouteStops(r.routeid).catch(() => []).then(st => {
       let i = -1;
       for (let k = 0; k < st.length; k++){ if (st[k].nodeid === nodeId){ i = k; break; } }
-      if (i < 0) return { r:r, ord:0, len:st.length, next:'', prev:'', locs:pair[1] || [] };
-      return { r:r, ord:st[i].nodeord || (i + 1), len:st.length, next:(st[i + 1] || {}).nodenm || '', prev:(st[i - 1] || {}).nodenm || '', locs:pair[1] || [] };
+      if (i < 0) return { r:r, ord:0, len:st.length, next:'', prev:'', locs:[] };
+      const info = { r:r, ord:st[i].nodeord || (i + 1), len:st.length,
+        next:(st[i + 1] || {}).nodenm || '', prev:(st[i - 1] || {}).nodenm || '', locs:[] };
+      return nsItems('BusLcInfoInqireService/getRouteAcctoBusLcList', { routeId:x.r.routeid, numOfRows:40 }).catch(() => [])
+        .then(locs => { info.locs = locs || []; return info; });
     })).then(infos0 => {
       const infos = infos0.filter(x => !!x);
       const nextCount = {}, endCount = {};
@@ -3830,7 +3832,6 @@ function nsStopTop3(nodeId){
       });
       const bisRid = {}, bisNo = {};
       out.forEach(x => { if (x.routeId) bisRid[x.routeId] = 1; bisNo[x.no] = 1; });
-      /* 위 라운드에서 함께 받아 둔 실시간 차량 위치로 남은 정거장을 역산한다 (추가 요청 없음) */
       infos.filter(x => x.ord > 0).forEach(x => {
         (x.locs || []).forEach(b => {
           const o = Number(b.nodeord);
