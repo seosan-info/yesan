@@ -221,7 +221,7 @@ def site_info(repo: Path, data: dict) -> dict:
     src = (repo / "index.html").read_text(encoding="utf-8")
     m = re.search(r"<title>(.*?)</title>", src, re.S)
     title = re.sub(r"\s+", " ", m.group(1)).strip() if m else repo.name
-    label = title.split("|")[0].strip()
+    label = re.split(r"\s+[—–|]\s+", title)[0].strip()
     for suf in (" 생활정보", "생활정보"):
         if label.endswith(suf):
             label = label[: -len(suf)].strip()
@@ -363,6 +363,7 @@ class Site:
         self.info = site_info(repo, self.data)
         self.label = self.info["label"]
         self.title = self.info["title"]
+        self.display = re.split(r"\s+[—–|]\s+", self.title)[0].strip()
         self.about = self.info["about"]
         self.base = self.info["base"]
         self.updated = self.info["updated"]
@@ -612,7 +613,7 @@ def render_page(site: Site, path: str, title: str, desc: str, h1: str, lead: str
 <body>
 <header class="top"><div class="wrap">
 <a class="back" href="{back}">← {esc(site.label)} 생활정보 열기</a>
-<p class="site">{esc(site.title)}</p>
+<p class="site">{esc(getattr(site, "display", site.title))}</p>
 </div></header>
 <main><div class="wrap">
 <h1>{esc(h1)}</h1>
@@ -817,9 +818,9 @@ def event_ld(e: dict) -> dict:
 # ────────────────────────────────────────────────────────── 페이지 빌더들
 def build_guide_home(site: Site, tabs: list):
     path = "guide/"
-    title = f"{site.label} 생활정보 총정리 — 병의원·약국 {fmt(site.tabs['hospital'])}곳·마트 {fmt(site.tabs['mart'])}곳 | {site.label}"
+    title = f"{site.label} 생활정보 총정리 — 야간병원·약국, 마트 휴무일, 놀이터·키즈카페, 아이랑 갈만한곳 | {site.label}"
     desc = (
-        f"{site.label} 생활정보를 검색으로 바로 찾는 페이지. 병의원·약국 {fmt(site.tabs['hospital'])}곳, "
+        f"{site.label} 시내버스 시간표·야간병원·소아과·아이랑 갈만한곳·축제·동네 할인까지 한 페이지에. 병의원·약국 {fmt(site.tabs['hospital'])}곳, "
         f"마트·편의 {fmt(site.tabs['mart'])}곳, 운동·체육 {fmt(site.tabs['sports'])}곳, 놀이터·키즈 {fmt(site.tabs['kids'])}곳, "
         f"아이 나들이 {fmt(site.tabs['trip'])}곳, 축제·공연 {fmt(site.tabs['event'])}건, 할인 브랜드 {fmt(site.tabs['deal'])}곳을 이름·주소·전화와 함께 정리했습니다."
     )
@@ -956,9 +957,9 @@ def build_places_page(site: Site, tabs: list, key: str):
     path = f"guide/{key}/"
     if key == "hospital":
         items = site.clinic + site.pharm
-        title = f"{site.label} 병의원·약국 전체 목록 ({fmt(len(items))}곳) | {site.label} 생활정보"
+        title = f"{site.label} 야간병원·휴일 문 여는 병원·소아과·약국 ({fmt(len(items))}곳) | {site.label} 생활정보"
         desc = (
-            f"{site.label} 병의원 {fmt(len(site.clinic))}곳과 약국 {fmt(len(site.pharm))}곳, 모두 {fmt(len(items))}곳의 이름·주소·전화·진료시간을 정리했습니다. "
+            f"{site.label} 야간·휴일 문 여는 병원과 소아과·약국 총 {fmt(len(items))}곳(병원·의원 {fmt(len(site.clinic))}곳, 약국 {fmt(len(site.pharm))}곳)의 이름·주소·전화·진료시간을 정리했습니다. "
             f"내과·소아청소년과·정형외과·이비인후과 등 진료과별로 찾을 수 있습니다."
         )
         h1 = f"{site.label} 병의원·약국 전체 목록 ({fmt(len(items))}곳)"
@@ -972,9 +973,11 @@ def build_places_page(site: Site, tabs: list, key: str):
     else:
         items = site.mart if key == "mart" else site.sports
         kind_kr = "마트·편의점" if key == "mart" else "운동·체육 시설"
-        title = f"{site.label} {kind_kr} 전체 목록 ({fmt(len(items))}곳) | {site.label} 생활정보"
+        title = (f"{site.label} 대형마트 휴무일·동네 마트·편의점 ({fmt(len(items))}곳) | {site.label} 생활정보"
+                 if key == "mart" else
+                 f"{site.label} 헬스장·요가·수영·태권도·공공체육시설 ({fmt(len(items))}곳) | {site.label} 생활정보")
         if key == "mart":
-            desc = (f"{site.label} 대형마트·동네마트·편의점·생활용품점 {fmt(len(items))}곳의 이름·주소·전화·영업시간을 정리했습니다. "
+            desc = (f"{site.label} 대형마트 휴무일·동네 마트·편의점·생활용품점 {fmt(len(items))}곳의 이름·주소·전화·영업시간을 정리했습니다. "
                     f"편의점 {fmt(len([p for p in items if p.get('g')=='mart_cvs']))}곳, 대형마트 {fmt(len([p for p in items if p.get('g')=='mart_big']))}곳을 포함합니다.")
             h1 = f"{site.label} 마트·편의점 전체 목록 ({fmt(len(items))}곳)"
             lead = f"{site.label} 안 대형마트·동네마트·편의점·생활용품점 {fmt(len(items))}곳입니다. 영업시간과 전화번호를 함께 적었습니다."
@@ -1008,10 +1011,10 @@ def build_places_page(site: Site, tabs: list, key: str):
 def build_kids_page(site: Site, tabs: list):
     path = "guide/kids/"
     items = site.park_all
-    title = f"{site.label} 놀이터·키즈카페 전체 목록 ({fmt(len(items))}곳) | {site.label} 생활정보"
+    title = f"{site.label} 키즈카페·실내놀이터·공원·물놀이장 ({fmt(len(items))}곳) | {site.label} 생활정보"
     n_play = len([p for p in items if p.get("g") == "park_play"])
     n_kids = len([p for p in items if p.get("g") == "park_kids"])
-    desc = (f"{site.label} 근린공원·놀이터 {fmt(n_play)}곳과 키즈카페·실내놀이터 {fmt(n_kids)}곳, 모두 {fmt(len(items))}곳의 위치·운영시간·이용 정보를 정리했습니다.")
+    desc = (f"{site.label} 키즈카페·실내놀이터 {fmt(n_kids)}곳과 근린공원·놀이터 {fmt(n_play)}곳, 모두 {fmt(len(items))}곳의 위치·운영시간·이용 정보를 정리했습니다.")
     h1 = f"{site.label} 놀이터·키즈카페 전체 목록 ({fmt(len(items))}곳)"
     lead = f"{site.label}에서 아이와 갈 근린공원·놀이터 {fmt(n_play)}곳과 키즈카페·실내놀이터 {fmt(n_kids)}곳입니다."
     body = []
@@ -1031,8 +1034,8 @@ def build_kids_page(site: Site, tabs: list):
 def build_trip_page(site: Site, tabs: list):
     path = "guide/trip/"
     items = site.kids
-    title = f"{site.label} 근처 아이 나들이 {fmt(len(items))}곳 (차로 3시간 안) | {site.label} 생활정보"
-    desc = (f"{site.label} 기준 차로 3시간 안에 있는 아이와 갈 만한 곳 {fmt(len(items))}곳. "
+    title = f"{site.label} 아이랑 갈만한곳 — 무료 나들이·실내 체험 {fmt(len(items))}곳 (차로 3시간 안) | {site.label} 생활정보"
+    desc = (f"{site.label} 아이랑 갈 만한 곳 {fmt(len(items))}곳 — 기준점에서 차로 3시간 안. "
             f"1시간 이내 {fmt(len([k for k in items if k.get('band')=='1h']))}곳, 1~2시간 {fmt(len([k for k in items if k.get('band')=='2h']))}곳, 2~3시간 {fmt(len([k for k in items if k.get('band')=='3h']))}곳을 권역별로 정리했습니다.")
     h1 = f"{site.label}에서 차로 3시간 안 아이 나들이 {fmt(len(items))}곳"
     lead = f"{site.label}을 기준으로 차로 1시간·2시간·3시간 안에 닿는 아이 나들이 장소 {fmt(len(items))}곳입니다. 요금과 운영시간, 실내·야외 여부를 함께 적었습니다."
@@ -1121,8 +1124,8 @@ def build_event_page(site: Site, tabs: list):
     n_fest = len([e for e in items if e.get("tlabel") == "축제·행사"])
     n_perf = len([e for e in items if e.get("tlabel") == "공연"])
     n_exh = len([e for e in items if e.get("tlabel") == "전시"])
-    title = f"{site.label} 근처 축제·공연·전시 {fmt(len(items))}건 ({span}) | {site.label} 생활정보"
-    desc = (f"{site.label}에서 차로 2시간 안에 열리는 축제·행사 {n_fest}건, 공연 {n_perf}건, 전시 {n_exh}건을 월별로 정리했습니다. "
+    title = f"{site.label} 이번 주 축제·주말 행사·어린이 공연 {fmt(len(items))}건 ({span}) | {site.label} 생활정보"
+    desc = (f"{site.label} 이번 주 축제·주말 행사 {n_fest}건, 어린이 공연 {n_perf}건, 전시 {n_exh}건을 월별로 정리했습니다. "
             f"기간·장소·시간·요금을 함께 적었습니다.")
     h1 = f"{site.label} 근처 축제·공연·전시 {fmt(len(items))}건"
     lead = (f"{site.label}에서 가까운 축제·행사 {n_fest}건, 공연 {n_perf}건, 전시 {n_exh}건입니다. "
@@ -1211,8 +1214,8 @@ def build_deal_page(site: Site, tabs: list):
     n_events = sum(len([x for x in (b.get("events") or []) if isinstance(x, dict)]) for b in brands)
     n_stores = sum(len([x for x in (b.get("stores") or []) if isinstance(x, dict)]) for b in brands)
     dmon = deal_month(site)
-    title = f"{site.label} 할인·이벤트 {fmt(len(brands))}개 브랜드" + (f" ({dmon})" if dmon else "") + f" | {site.label} 생활정보"
-    desc = (f"{site.label} 안에 매장이 있는 프랜차이즈 {fmt(len(brands))}개 브랜드의 진행 중 할인·이벤트 {fmt(n_events)}건과 "
+    title = f"{site.label} 동네 할인·이벤트 {fmt(len(brands))}개 브랜드" + (f" ({dmon})" if dmon else "") + f" | {site.label} 생활정보"
+    desc = (f"{site.label} 동네 할인·이벤트: 매장이 있는 프랜차이즈 {fmt(len(brands))}개 브랜드의 진행 중 할인 {fmt(n_events)}건과 "
             f"지점 {fmt(n_stores)}곳을 정리했습니다. 브랜드별 행사 조건과 우리 동네 지점을 함께 볼 수 있습니다.")
     h1 = f"{site.label}에서 쓸 수 있는 할인·이벤트 {fmt(len(brands))}개 브랜드"
     lead = (f"{site.label}에 실제 매장이 있는 브랜드 {fmt(len(brands))}곳의 할인·이벤트 {fmt(n_events)}건과 지점 {fmt(n_stores)}곳입니다. "
@@ -1329,8 +1332,8 @@ def build_dong_index(site: Site):
     path = "guide/dong/"
     n = len(site.dongs)
     tot = sum(len(d["places"]) + len(d["parks"]) + len(d["trips"]) for d in site.dongs.values())
-    title = f"{site.label} 동·읍·면별 생활정보 {fmt(n)}곳 — 병의원·약국·마트·놀이터 모음 | {site.label} 생활정보"
-    desc = (f"{site.label} {n}개 동·읍·면의 병의원·약국·마트·편의점·운동시설·놀이터·키즈카페·아이 나들이를 "
+    title = f"{site.label} 동·읍·면별 생활정보 {fmt(n)}곳 — 병원·약국·마트·놀이터·버스 | {site.label} 생활정보"
+    desc = (f"{site.label} {n}개 동·읍·면의 병원·약국·마트·편의점·놀이터·키즈카페·아이 나들이와 주변 버스 정류장을 "
             f"동네별로 나눠 정리했습니다. 사는 동네 이름을 누르면 이름·주소·전화·영업시간을 한 번에 볼 수 있습니다.")
     h1 = f"{site.label} 동·읍·면별 생활정보 ({fmt(n)}개 동네)"
     lead = (f"{site.label}을 동·읍·면 단위로 나눠, 그 동네에 있는 병의원·약국·마트·편의점·운동시설·놀이터·키즈카페와 "
@@ -1389,7 +1392,7 @@ def build_dong_page(site: Site, nm: str):
     total = len(d["places"]) + len(d["parks"]) + len(d["trips"])
     kws = [kr for k, kr in DONG_KW if cnt.get(k)]
     kw_txt = "·".join(kws[:4]) if kws else "생활정보"
-    title = f"{disp} {kw_txt} 총정리 | {site.label} 생활정보"
+    title = f"{disp} 생활정보 — 병원·약국·마트·놀이터·버스 | {site.label} 생활정보"
     # 요약 문구 — 실제 수록 수만 쓴다
     bits = []
     if cnt["clinic"]:
@@ -1404,9 +1407,9 @@ def build_dong_page(site: Site, nm: str):
         bits.append(f"운동시설 {fmt(cnt['sports'])}곳")
     if cnt["trips"]:
         bits.append(f"아이 나들이 {fmt(cnt['trips'])}곳")
-    desc = (f"{disp}의 " + ", ".join(bits) +
-            ". 이름·주소·전화·영업시간을 한 페이지에 정리했습니다." if bits else
-            f"{disp}의 생활정보입니다.")
+    desc = (f"{disp} 문 여는 병원·약국, 마트·편의점, 놀이터·키즈카페, 주변 버스 정류장 정보를 한눈에. "
+            + ", ".join(bits) + "의 이름·주소·전화·영업시간을 정리했습니다." if bits else
+            f"{disp} 생활정보 — 병원·약국·마트·놀이터·버스 정보를 한눈에 정리했습니다.")
     if cnt["stores"]:
         desc += f" 이 동네에서 쓸 수 있는 할인·이벤트 매장 {fmt(cnt['stores'])}곳도 함께 적었습니다."
     h1 = f"{disp} {kw_txt} 총정리 ({fmt(total)}곳)"
@@ -1741,8 +1744,8 @@ def _routes_sections(bus):
 def build_bus_page(site: Site, tabs: list):
     path = "guide/bus/"
     secs = _routes_sections(site.bus) + routes_json_sections(site.routes_json)
-    title = f"{site.label} 버스노선표 — 시내버스·시외버스 시간표 | {site.label} 생활정보"
-    desc = (f"{site.label} 시내버스 노선과 첫차·막차, 시외·고속버스 행선지별 출발 시각과 요금을 정리했습니다. "
+    title = f"{site.label} 버스 시간표 — 시내버스 실시간 도착·첫차 막차·시외버스 요금 | {site.label} 생활정보"
+    desc = (f"{site.label} 시내버스 시간표와 실시간 도착, 첫차·막차, 시외·고속버스 행선지별 출발 시각과 요금을 정리했습니다. "
             f"버스 탈 때 바로 찾아볼 수 있게 표로 옮겼습니다.")
     h1 = f"{site.label} 버스노선표 — 시내버스·시외버스 시간표"
     lead = f"{site.label}에서 타는 시내버스 노선과 정류장, 시외·고속버스 시간표입니다. 노선·경유지·첫차·막차·요금을 표로 정리했습니다."
