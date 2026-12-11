@@ -3871,6 +3871,23 @@ function nsFastNode(nodeId, extra){
   NSF.wait[key] = done;
   return done;
 }
+/* fastest 가 0건이면 BIS 도착정보 1회로 보완한다 — GPS 로 잡히지 않는 도착도 표시 */
+function nsFastBis(nodeId, city){
+  return nsItems('ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList',
+    { cityCode:city || NSF.city, nodeId:nodeId, numOfRows:20 }).then(list => {
+    const out = [];
+    (list || []).forEach(it => {
+      const no = String(it.routeno == null ? '' : it.routeno).trim();
+      const sec = Number(it.arrtime);
+      if (!no || !isFinite(sec)) return;
+      const stops = Number(it.arrprevstationcnt);
+      out.push({ no:no, min:Math.max(0, Math.round(sec / 60)), stops:isFinite(stops) ? stops : null,
+        src:'bis', routeId:String(it.routeid || ''), at:'', dest:String(it.routeDestNm || '') });
+    });
+    out.sort((a, b) => a.min - b.min);
+    return out;
+  }).catch(() => []);
+}
 /* 정류장 묶음 → { nodeId: res } (정류장마다 한 번, 동시에 출발) */
 function nsFastBoard(nodes){
   const list = (nodes || []).filter(n => n && n.id);
@@ -3882,7 +3899,20 @@ function nsFastBoard(nodes){
     const map = {};
     rows.forEach(x => { if (x) map[x.id] = x.res; });
     if (!Object.keys(map).length) throw new Error('fastest empty');
-    return map;
+    /* 표시할 버스가 0대인 정류장만 BIS 도착정보 1회로 보완(정류장당 1콜) */
+    const thin = list.filter(n => !map[n.id] || !((map[n.id].items || []).length));
+    if (!thin.length) return map;
+    return Promise.all(thin.map(n => nsFastBis(n.id, n.c || (n.cs && n.cs[0]) || NSF.city))).then(fills => {
+      fills.forEach((f, i) => {
+        if (!f || !f.length) return;
+        const n = thin[i], cur = map[n.id];
+        const all = (f.concat((cur && cur.items) || [])).sort((a, b) => a.min - b.min);
+        const seen = {}, items = [];
+        all.forEach(it => { const k = String(it.no).replace(/\*/g, ''); if (seen[k]) return; seen[k] = 1; items.push(it); });
+        map[n.id] = Object.assign({ routes:[], count:0, dirLabel:'', loading:false }, cur || {}, { items:items.slice(0, 3), fast:1 });
+      });
+      return map;
+    });
   });
 }
 /* 표시할 버스가 3대 미만이면 다음 노선 묶음을 한 번 더 받아 배경에서 합친다(정류장당 60초 1회) */
