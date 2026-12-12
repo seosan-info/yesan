@@ -1542,16 +1542,45 @@ body.lock{overflow:hidden}
 /* ── 상단 업데이트 문구 숨김·푸터 표기 — 2026-12-11 ── */
 .countbar{display:none!important}
 footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2);letter-spacing:-.01em}
+/* ══ 맨 위 띠배너 → 실시간핫딜 (2026-12-12 교체) ══ 390px 1줄 · 살짝 더 얇게 · 시인성 강조 */
+.dealdock{position:sticky;top:0;left:auto;right:auto;overflow:hidden;
+  background:linear-gradient(92deg,#e11d1d 0%,#f4511e 46%,#ff9500 100%);
+  box-shadow:0 3px 14px rgba(120,16,0,.34)}
+.dealdock::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.32),rgba(255,255,255,0));
+  transform:translateX(-120%);animation:dtSheen 5.6s linear infinite}
+@keyframes dtSheen{0%{transform:translateX(-120%)}60%,100%{transform:translateX(300%)}}
+@media(prefers-reduced-motion:reduce){.dealdock::after{display:none}}
+.dealdock .dl-in{position:relative;z-index:1;min-height:41px;padding:5px 12px;display:flex;
+  align-items:center;justify-content:center;gap:7px;flex-wrap:nowrap}
+.dealdock .dl-in>b{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  min-width:0;max-width:none;white-space:nowrap;overflow:visible;text-overflow:clip;
+  font-size:13px;line-height:1.1;letter-spacing:-.035em;text-shadow:0 1px 4px rgba(110,12,0,.45)}
+.dealdock .dt-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+.dealdock .db-cta{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;margin-left:0;
+  padding:4px 10px;border-radius:999px;background:#fff;color:#d21f0d;font-size:11.5px;font-weight:900;
+  letter-spacing:-.03em;line-height:1.1;white-space:nowrap;text-shadow:none;
+  box-shadow:0 2px 8px rgba(90,10,0,.32)}
+.dealdock .db-cta svg{width:10px;height:10px}
+@media(max-width:400px){
+  .dealdock .dl-in{padding:5px 10px;min-height:41px;gap:6px}
+  .dealdock .dl-in>b{font-size:12.2px;gap:5px}
+  .dealdock .db-cta{font-size:10.6px;padding:3px 8px}
+}
+@media(min-width:861px){
+  .dealdock .dl-in{min-height:40px;padding:5px 16px}
+  .dealdock .dl-in>b{font-size:13.6px}
+  .dealdock .db-cta{font-size:12px;padding:4px 11px}
+}
+:root{--dock-h:41px}
 </style>
 <meta name="google-site-verification" content="LnQcZxpckdjcC6m1n7itm77sTdT8FqLbrXxszqJqA2k" />
 <meta name="naver-site-verification" content="01f150ed731255cdedc901c8637d83a8ed151143" />
 </head>
 <body>
 
-<a class="dealdock" data-littly-topbar="1" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener noreferrer" aria-label="프로쉬·디딤대·핑크퐁! 오늘 쿠팡 역대급 특가 (새 탭)">
-  <span class="dl-in">
-    <b><span aria-hidden="true">🔥</span> 프로쉬·디딤대·핑크퐁<br class="db-br"> 오늘 쿠팡 역대급 특가 <span class="db-cta">확인하기 <span aria-hidden="true">→</span></span></b>
-  </span>
+<a class="dealdock" data-hotdeal-topbar="1" href="https://seosan-info.github.io/hotdeal/" target="_blank" rel="noopener noreferrer" aria-label="오늘의 실시간 쿠팡 핫딜 바로보기 (새 탭)">
+  <span class="dl-in"><b><span aria-hidden="true">🔥</span> <span class="dt-tx">오늘의 실시간 쿠팡 핫딜</span> <span class="db-cta">바로보기 <span aria-hidden="true">→</span></span></b></span>
 </a>
 
 <header class="hero" id="top">
