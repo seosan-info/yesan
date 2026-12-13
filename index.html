@@ -1639,8 +1639,8 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
     <div class="tabs" id="tabs" role="tablist" aria-label="큰 분류"></div>
     <div class="townrow" id="townrow" role="group" aria-label="동네 선택">
       <button type="button" data-town="all" aria-pressed="true">전체</button>
-      <button type="button" data-town="삽교(내포)" aria-pressed="false">삽교(내포)</button>
       <button type="button" data-town="예산읍" aria-pressed="false">예산읍</button>
+      <button type="button" data-town="삽교(내포)" aria-pressed="false">삽교(내포)</button>
     </div>
   </div>
 </div>
@@ -5450,6 +5450,34 @@ main{padding-top:9px;padding-bottom:30px}
   box-shadow:0 3px 14px rgba(234,179,8,.35)!important}
 .dealdock .dl-in>b{color:#0f172a!important;text-shadow:none!important}
 .dealdock .db-cta{background:#0f172a!important;color:#fde047!important}
+/* ── 구·읍·면·동 필터: 가로 1줄 스크롤 · 둥근 필 (2026-12-13) ────────── */
+.townrow{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:10px 0 2px;padding:2px 0 4px;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
+  scroll-snap-type:x proximity}
+.townrow::-webkit-scrollbar{display:none}
+.townrow button{appearance:none;-webkit-appearance:none;flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;
+  border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);
+  font:inherit;font-size:12.8px;font-weight:700;letter-spacing:-.02em;line-height:1.15;padding:7px 13px;cursor:pointer;
+  box-shadow:0 1px 1px rgba(22,33,28,.03);transition:background .16s,border-color .16s,color .16s,box-shadow .16s}
+@media(hover:hover){.townrow button:hover{border-color:#ccd5cd;background:#fcfcf9}}
+.townrow button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;
+  box-shadow:0 6px 16px rgba(31,107,82,.24)}
+.townrow button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:420px){.townrow button{font-size:12.2px;padding:7px 11px}}
+/* 보령 .arearow — 같은 1줄 가로 스크롤 */
+.arearow{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:9px 0 2px;padding:2px 0 4px;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.arearow::-webkit-scrollbar{display:none}
+.arearow button{flex:0 0 auto;white-space:nowrap}
+/* 읍면·구 서브필터(#subs 안 동적 row) — 같은 1줄 가로 스크롤 */
+.subrow.dongrow{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:2px -2px 0;padding:2px 2px 4px;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.subrow.dongrow::-webkit-scrollbar{display:none}
+.subrow.dongrow button{flex:0 0 auto;width:auto;min-height:34px;padding:7px 13px;border-radius:999px;
+  white-space:nowrap;font-size:12.2px}
+.subrow.dongrow button[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff;
+  box-shadow:0 6px 16px rgba(31,107,82,.24)}
+.subrow.dongrow button[aria-selected="true"] .n{color:#fff;opacity:.85}
 </style>
 <script>
 /* 카드 슬림화 + 설명 2줄 접기 · 더보기 토글 — 2026-12-11
