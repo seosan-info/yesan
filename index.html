@@ -2671,7 +2671,12 @@ const bandOf = t => { const h = parseInt(String(t).slice(0, 2), 10); return h < 
 const ROUTE_SET = new Set(ROUTE_NOS);
 const routeKey = no => String(no || '').replace(/[^0-9-]/g, '');
 /* 네이버지도 버스: 서산 시내버스 실시간 위치(노선별 도착·차량 위치) */
-const naverBusUrl = no => 'https://map.naver.com/p/search/' + encodeURIComponent('예산 ' + no + ' 번 버스');
+const naverBusUrl = no => {
+  const q = encodeURIComponent('예산 ' + no + '번 버스');
+  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    ? 'https://m.map.naver.com/bus/search?query=' + q
+    : 'https://map.naver.com/p/search/' + q;
+};
 function liveBtn(no, cls){
   const k = routeKey(no);
   if (!k) return '';
