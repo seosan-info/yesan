@@ -3782,6 +3782,7 @@ function nsDistance(a, b, c, d){
 /* Worker 프록시 → TAGO items 배열 */
 function nsItems(path, params){
   const q = new URLSearchParams();
+  q.set('cityCode', NS_CITY);   /* TAGO 노선·정류장 조회(getRouteAcctoThrghSttnList 등)는 cityCode 필수 — 누락 시 totalCount 0 */
   for (const k in params) if (params[k] != null) q.set(k, params[k]);
   /* 응답 없는 1개 노선이 전체를 붙잡지 않게 4.5초에 끊는다 */
   const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
@@ -3854,7 +3855,7 @@ function nsRouteStops(rid){
       if (o && o.v && Date.now() - o.t < 6 * 3600 * 1000) return Promise.resolve(o.v);
     }
   } catch(e){}
-  return nsItems('BusRouteInfoInqireService/getRouteAcctoThrghSttnList', { routeId:rid, numOfRows:400 })
+  return nsItems('BusRouteInfoInqireService/getRouteAcctoThrghSttnList', { cityCode:NS_CITY, routeId:rid, numOfRows:400 })
     .then(list => {
       const v = list.map(s => ({ nodeid:String(s.nodeid || ''), nodenm:String(s.nodenm || ''), nodeord:Number(s.nodeord) || 0 }));
       try { localStorage.setItem(key, JSON.stringify({ t:Date.now(), v:v })); } catch(e){}
@@ -4219,8 +4220,7 @@ function nsCard(d, g){
   const body = items.length
     ? '<ol class="nlist">' + items.map(nsRow).join('') + '</ol>'
     : (res && res.loading ? '<p class="nempty">실시간 도착정보 확인 중…</p>'
-      : '<p class="nempty">' + (nsNight() ? '현재 도착 예정 버스 없음 · 운행 종료 시간대일 수 있습니다'
-      : '지금 이 방면으로 다가오는 버스가 없습니다') + '</p>');
+      : '<p class="nempty">이 지역은 TAGO 실시간 도착정보가 제공되지 않아 아래 시간표 기준으로 안내합니다</p>');
   return '<article class="ndir' + (items.length ? ' is-live' : '') + '">'
     + '<header><button type="button" class="ndir-nm" data-stop-map data-nm="' + nsEsc((d.node && d.node.nm) || g.name)
     + '" data-no="' + nsEsc((d.node && d.node.no) || '') + '" data-lat="' + (d.node && d.node.lat != null ? d.node.lat : '')
@@ -4266,7 +4266,7 @@ function nstopPaint(){
   if (!NSTOP.dirs.length) nsBar('도착정보 확인 중…', true);
   else if (any) nsBar(gpsOnly ? 'GPS 위치로 계산한 도착 순서' : '도착정보 연동 중', false);
   else if (loading) nsBar('도착정보 확인 중…', true);
-  else nsBar('도착정보 없음 · 노선만 표시', true);
+  else nsBar('TAGO 실시간 도착정보 미제공 · 아래 시간표 기준 안내', true);
   if (typeof NSF !== 'undefined' && NSF.staleT && Date.now() - NSF.staleT < 180000){
     const _sb = document.getElementById('nstopLiveTxt');
     if (_sb && _sb.textContent.indexOf('일시 지연') < 0) _sb.textContent += ' · 직전 정상 정보(일시 지연)';
@@ -4989,7 +4989,7 @@ function smArrivals(nodes){
       }));
       rows.sort((a, b) => (a.min == null ? 1e9 : a.min) - (b.min == null ? 1e9 : b.min));
       if (!rows.length){
-        smArrSet('<li class="smarr-e">지금 도착 예정인 버스가 없습니다. 운행 시간(첫차~막차)이 아니거나 배차 대기 중입니다.</li>');
+        smArrSet('<li class="smarr-e">이 지역은 TAGO 실시간 도착정보가 제공되지 않아 아래 시간표 기준으로 안내합니다</li>');
         smArrStamp();
         return;
       }
