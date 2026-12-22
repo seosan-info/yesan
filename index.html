@@ -2195,6 +2195,28 @@ function statTab(tab){
   }catch(e){}
 }
 
+/* ── 평균 체류시간(dwell) — 페이지를 떠날 때 1회만 1~1800초 누적 ───── */
+var _dwellStart = Date.now() - ((window.performance && performance.now) ? performance.now() : 0);
+var _dwellSent = false;
+function statDwell(){
+  try{
+    if (_dwellSent) return;                            /* 1회 방문당 1번만 */
+    _dwellSent = true;
+    if (statOff()) return;                             /* notrack·자동검증·file 제외 */
+    var sec = Math.round((Date.now() - _dwellStart) / 1000);
+    if (sec < 1) return;                               /* 1초 미만 미전송 */
+    if (sec > 1800) sec = 1800;                        /* 최대 30분 클램프 */
+    var o = {};
+    o['total/dwell_sec'] = {'.sv':{increment:sec}};
+    o['total/dwell_cnt'] = {'.sv':{increment:1}};
+    o['daily/' + statDay() + '/dwell_sec'] = {'.sv':{increment:sec}};
+    o['daily/' + statDay() + '/dwell_cnt'] = {'.sv':{increment:1}};
+    statSend(o);
+  }catch(e){}
+}
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') statDwell(); });
+window.addEventListener('pagehide', statDwell);
+
 const el = {
   q: document.getElementById('q'),
   clear: document.getElementById('clear'),
