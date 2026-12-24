@@ -1947,8 +1947,8 @@ const PLACES = DATA.places, KIDS = DATA.kids, PARKS = DATA.parks, EVENTS = DATA.
 const DEALS = DATA.deals.brands;
 const ALL = PLACES.concat(KIDS, PARKS);
 const MONTHS = DATA.meta.months;
-const MONTH_LABEL = { '2026-12':'12월', '2027-01':'1월', '2027-02':'2월' };
-const MONTH_FULL  = { '2026-12':'2026년 12월', '2027-01':'2027년 1월', '2027-02':'2027년 2월' };
+const MONTH_LABEL = {}; MONTHS.forEach(m => { MONTH_LABEL[m] = (+m.split('-')[1]) + '월'; });
+const MONTH_FULL  = {}; MONTHS.forEach(m => { const a = m.split('-'); MONTH_FULL[m] = a[0] + '년 ' + (+a[1]) + '월'; });
 
 /* 🎁 내주변할인 업종 색 */
 const DEAL_CAT = {
