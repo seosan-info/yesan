@@ -1,3 +1,22 @@
+/* 2026-12-28 공공데이터포털 버스 서버 지연 방어 — 6초 타임아웃·0바이트/PARSE 감지 */
+function __btTxt(url, ms){
+  ms = ms || 6000;
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var tm = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, ms) : null;
+  var opt = { cache:'no-store' };
+  if (ctrl) opt.signal = ctrl.signal;
+  return fetch(url, opt).then(function(r){
+    if (!r.ok){ if (tm) clearTimeout(tm); throw new Error('HTTP ' + r.status); }
+    return r.text().then(function(t){
+      if (tm) clearTimeout(tm);
+      if (!t || !t.trim()) throw new Error('TAGO EMPTY');
+      try { return JSON.parse(t); } catch(e){ throw new Error('TAGO PARSE'); }
+    });
+  }, function(e){
+    if (tm) clearTimeout(tm);
+    throw new Error((e && (e.name === 'AbortError' || e.abort)) ? 'TAGO TIMEOUT' : 'TAGO NET');
+  });
+}
 /* ══ 예산 실시간 버스 (국토교통부 TAGO · cityCode 34370) ══════════════
    2026-12-05 재점검에서 확인: 예산 농어촌버스는 TAGO에 cityCode 34140 이 아니라
    34370(예산종합버스터미널 기준 396개 노선, 정류장 1,807곳)으로 올라와 있다.
@@ -8,8 +27,7 @@ const TAGO = {
   timer: null, seq: 0
 };
 function tagoGet(path){
-  return fetch(TAGO.base + path + '&_=' + Date.now(), { cache: 'no-store' })
-    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  return __btTxt(TAGO.base + path + '&_=' + Date.now(), 6000);
 }
 function tagoItems(j){
   const it = j && j.response && j.response.body && j.response.body.items && j.response.body.items.item;
@@ -27,11 +45,17 @@ function smArrStamp(){
 }
 function smArrivals(nodes){
   const seq = ++TAGO.seq;
+  let okN = 0;
   smArrSet('<li class="smarr-l">도착 정보를 불러오는 중…</li>');
   Promise.all(nodes.map(id => tagoGet('ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList&cityCode='
-      + TAGO.city + '&nodeId=' + encodeURIComponent(id) + '&numOfRows=30').then(tagoItems).catch(() => [])))
+      + TAGO.city + '&nodeId=' + encodeURIComponent(id) + '&numOfRows=30').then(j => { okN++; return tagoItems(j); }).catch(() => [])))
     .then(lists => {
       if (seq !== TAGO.seq) return;
+      if (!okN){
+        smArrSet('<li class="smarr-e">공공데이터포털 버스 서버 지연 중 · 잠시 후 다시 눌러 주세요</li>');
+        smArrStamp();
+        return;
+      }
       const seen = {}, rows = [];
       lists.forEach(list => list.forEach(it => {
         const no = String(it.routeno == null ? '' : it.routeno).trim();
@@ -56,7 +80,7 @@ function smArrivals(nodes){
         + '</li>').join(''));
       smArrStamp();
     })
-    .catch(() => { if (seq === TAGO.seq) smArrSet('<li class="smarr-e">실시간 도착을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</li>'); });
+    .catch(() => { if (seq === TAGO.seq) smArrSet('<li class="smarr-e">공공데이터포털 버스 서버 지연 중 · 잠시 후 다시 눌러 주세요</li>'); });
 }
 function smArrEnsure(nodes){
   const body = document.querySelector('#smodal .sm-body');
