@@ -77,11 +77,11 @@ TOWN_HTML = """    <div class="townrow" id="townrow" role="group" aria-label="�
 """
 
 HERO_HTML = """      <div class="hero-cta">
-        <a class="go" href="https://seosan-info.github.io/naepo/" rel="noopener" aria-label="내포·홍성 생활정보로 이동">
+        <a class="go" href="https://today-local.com/naepo/" rel="noopener" aria-label="내포·홍성 생활정보로 이동">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2s6.6-5.9 6.6-10.6a6.6 6.6 0 1 0-13.2 0C5.4 15.3 12 21.2 12 21.2Z"/><circle cx="12" cy="10.2" r="2.4"/></svg>
           내포·홍성
         </a>
-        <a class="go" href="https://seosan-info.github.io/boryeong/" rel="noopener" aria-label="보령 시내권 생활정보로 이동">
+        <a class="go" href="https://today-local.com/boryeong/" rel="noopener" aria-label="보령 시내권 생활정보로 이동">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2s6.6-5.9 6.6-10.6a6.6 6.6 0 1 0-13.2 0C5.4 15.3 12 21.2 12 21.2Z"/><circle cx="12" cy="10.2" r="2.4"/></svg>
           보령
         </a>
@@ -292,7 +292,7 @@ def build():
             '<meta property="og:title" content="예산 생활정보 한 장 — 병의원·마트·운동부터 축제·공연까지">', 'og:title')
     s = rep(s, '<meta property="og:description" content="서산 시내권 657곳 + 축제·공연 33건 + 버스노선표. 2026년 12월 4일 기준 공식 자료로 확인해 정리했습니다.">',
             f'<meta property="og:description" content="예산 삽교읍·예산읍 {N_ALL}곳 + 운동·체육 {N_FIT}곳 + 축제·공연 {N_EV}건 + 버스노선표. 2026년 12월 5일 기준 공식 자료로 확인해 정리했습니다.">', 'og:desc')
-    s = s.replace('https://seosan-info.github.io/seosancity/', 'https://seosan-info.github.io/yesan/')
+    s = s.replace('https://today-local.com/seosancity/', 'https://today-local.com/yesan/')
     s = rep(s, '<meta property="og:site_name" content="서산 시내권 생활정보">',
             '<meta property="og:site_name" content="예산 생활정보">', 'og:site_name')
     s = rep(s, '<img src="./banner.jpg" alt="햇살 좋은 동네 산책로를 가족이 걷는 모습을 그린 일러스트" width="1400" height="933" fetchpriority="high" decoding="async">',
@@ -341,7 +341,7 @@ def build():
     # ── 화면 문구·설정 ───────────────────────────────────────
     s = rep(s, "const STAT_URL = 'https://pickle-office-hwan-default-rtdb.asia-southeast1.firebasedatabase.app/site_stats/seosancity.json';",
             "const STAT_URL = 'https://pickle-office-hwan-default-rtdb.asia-southeast1.firebasedatabase.app/site_stats/yesan.json';", 'STAT_URL')
-    # 조회수 제외 키 — 같은 origin(seosan-info.github.io)의 성연·서산·당진·내포는 'site_notrack'을 쓴다.
+    # 조회수 제외 키 — 같은 origin(today-local.com)의 성연·서산·당진·내포는 'site_notrack'을 쓴다.
     # 예산 초기 버전이 쓰던 'stat_notrack'도 함께 읽고 함께 남겨, 어느 사이트에서 ?notrack=1 을 눌러도 모두 빠지게 한다.
     s = rep(s, "const STAT_ME_KEY = 'stat_ignore_me';\nconst STAT_NT_KEY = 'stat_notrack';",
             "const STAT_ME_KEY = 'stat_ignore_me';\n"

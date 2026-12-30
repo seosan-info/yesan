@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""조회수 제외 키 호환 — 같은 origin(seosan-info.github.io)의 성연·서산·당진·내포(site_notrack)와 예산(stat_notrack)."""
+"""조회수 제외 키 호환 — 같은 origin(today-local.com)의 성연·서산·당진·내포(site_notrack)와 예산(stat_notrack)."""
 import json
 from playwright.sync_api import sync_playwright
 
-YESAN = 'https://seosan-info.github.io/yesan/'
-SEOSAN = 'https://seosan-info.github.io/seosancity/'
+YESAN = 'https://today-local.com/yesan/'
+SEOSAN = 'https://today-local.com/seosancity/'
 
 with sync_playwright() as p:
     b = p.chromium.launch()

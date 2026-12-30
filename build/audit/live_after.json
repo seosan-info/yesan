@@ -676,9 +676,9 @@
       "https://a.tile.openstreetmap.org/17/111714/51156.png"
      ],
      "modal_links": [
-      "https://seosan-info.github.io/yesan/#close",
-      "https://seosan-info.github.io/yesan/#",
-      "https://seosan-info.github.io/yesan/#",
+      "https://today-local.com/yesan/#close",
+      "https://today-local.com/yesan/#",
+      "https://today-local.com/yesan/#",
       "https://leafletjs.com/",
       "https://www.openstreetmap.org/copyright",
       "https://map.kakao.com/link/map/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90,36.694515,126.832361",
@@ -1391,9 +1391,9 @@
       "https://c.tile.openstreetmap.org/17/111714/51155.png"
      ],
      "modal_links": [
-      "https://seosan-info.github.io/yesan/#close",
-      "https://seosan-info.github.io/yesan/#",
-      "https://seosan-info.github.io/yesan/#",
+      "https://today-local.com/yesan/#close",
+      "https://today-local.com/yesan/#",
+      "https://today-local.com/yesan/#",
       "https://leafletjs.com/",
       "https://www.openstreetmap.org/copyright",
       "https://map.kakao.com/link/map/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90,36.694515,126.832361",
@@ -2106,9 +2106,9 @@
       "https://a.tile.openstreetmap.org/17/111714/51156.png"
      ],
      "modal_links": [
-      "https://seosan-info.github.io/yesan/#close",
-      "https://seosan-info.github.io/yesan/#",
-      "https://seosan-info.github.io/yesan/#",
+      "https://today-local.com/yesan/#close",
+      "https://today-local.com/yesan/#",
+      "https://today-local.com/yesan/#",
       "https://leafletjs.com/",
       "https://www.openstreetmap.org/copyright",
       "https://map.kakao.com/link/map/%EC%98%88%EC%82%B0%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90,36.694515,126.832361",
@@ -2148,23 +2148,23 @@
   "links": [
    {
     "t": "내포·홍성",
-    "h": "https://seosan-info.github.io/naepo/",
+    "h": "https://today-local.com/naepo/",
     "target": null
    },
    {
     "t": "보령",
-    "h": "https://seosan-info.github.io/boryeong/",
+    "h": "https://today-local.com/boryeong/",
     "target": null
    }
   ],
   "내포·홍성": {
-   "url": "https://seosan-info.github.io/naepo/",
+   "url": "https://today-local.com/naepo/",
    "status": 200,
    "title": "내포·홍성 생활정보 | 병의원·약국 113 · 마트·편의 120 · 버스",
    "h1": "내포·홍성 생활정보"
   },
   "보령": {
-   "url": "https://seosan-info.github.io/boryeong/",
+   "url": "https://today-local.com/boryeong/",
    "status": 200,
    "title": "보령 생활정보 | 병의원·약국·마트·놀이터 362곳 · 축제·공연 5건",
    "h1": "보령 생활정보"

@@ -4,7 +4,7 @@
 
 ## 배포
 - 커밋 `b8d1ffa` → `main` 푸시, GitHub Pages `built`, 라이브 `index.html` 522,655B 반영 확인(01:46 KST)
-- 라이브: https://seosan-info.github.io/yesan/ (검증은 `?notrack=1`)
+- 라이브: https://today-local.com/yesan/ (검증은 `?notrack=1`)
 
 ## 라이브 실측 (Playwright, 2026-12-05 01:4x KST)
 
@@ -49,7 +49,7 @@
 - 축제·공연 4건 모두 2026-12-05 기준 진행/예정(지난 항목 없음), 공식 링크 4/4 200
 - 주소+전화 중복 0, 이름 중복 0 (201→200곳)
 
-## 조회수 제외 키 호환 (같은 origin = seosan-info.github.io)
+## 조회수 제외 키 호환 (같은 origin = today-local.com)
 
 | 순서 | 동작 | 결과 |
 | --- | --- | --- |
@@ -79,7 +79,7 @@
   - `efdfdb4` seosancity 최신 main 기준 재구축(9탭·운동 50·할인 31브랜드·버스/정류장, 공통 수정 3)
   - `1623b23` 정류장 목록 한 줄 행(지도 버튼)·버스 탭 문구·모바일 줄바꿈 보정
 - GitHub Pages build `built` 확인 후 라이브 반영(`index.html` 516,384B)
-- 라이브: https://seosan-info.github.io/yesan/?notrack=1
+- 라이브: https://today-local.com/yesan/?notrack=1
 
 ## 라이브 검증 (Playwright, 2026-12-05 01:0x KST)
 

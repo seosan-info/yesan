@@ -3,7 +3,7 @@
 import json, os
 from playwright.sync_api import sync_playwright
 
-URL = 'https://seosan-info.github.io/yesan/?notrack=1'
+URL = 'https://today-local.com/yesan/?notrack=1'
 OUT = 'work/naepo/yesan/shots'
 os.makedirs(OUT, exist_ok=True)
 res = {'url': URL, 'errors': [], 'sizes': {}, 'tabs': {}}

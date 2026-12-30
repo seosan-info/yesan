@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""라이브 검증 — https://seosan-info.github.io/yesan/?notrack=1 (360·390·1280)."""
+"""라이브 검증 — https://today-local.com/yesan/?notrack=1 (360·390·1280)."""
 import json, os
 from playwright.sync_api import sync_playwright
 
-URL = 'https://seosan-info.github.io/yesan/?notrack=1'
+URL = 'https://today-local.com/yesan/?notrack=1'
 SHOT = '/workspace/tmp/yesan-shots'
 os.makedirs(SHOT, exist_ok=True)
 TIERS = ['clinic', 'mart', 'fitness', 'park', 'kids', 'events', 'deal', 'bus', 'fav']

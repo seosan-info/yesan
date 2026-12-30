@@ -7,7 +7,7 @@ with sync_playwright() as p:
     ctx.route('**/site_stats/**', lambda r: (reqs.append((r.request.method, r.request.url, r.request.post_data)), r.fulfill(status=200, body='{}')))
     pg=ctx.new_page()
     pg.on('console', lambda m: print('CONSOLE',m.type,m.text[:200]))
-    pg.goto('https://seosan-info.github.io/yesan/', wait_until='load')
+    pg.goto('https://today-local.com/yesan/', wait_until='load')
     pg.wait_for_timeout(4000)
     print('REQS',reqs)
     print('LS',pg.evaluate('({...localStorage})'))

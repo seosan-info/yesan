@@ -3,7 +3,7 @@
 import json, sys, time
 from playwright.sync_api import sync_playwright
 
-URL = sys.argv[1] if len(sys.argv) > 1 else 'https://seosan-info.github.io/yesan/?notrack=1'
+URL = sys.argv[1] if len(sys.argv) > 1 else 'https://today-local.com/yesan/?notrack=1'
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'build/audit/live_audit.json'
 VIEWPORTS = [(390, 844, '390'), (360, 800, '360'), (1280, 900, 'desktop')]
 
@@ -155,24 +155,24 @@ def tracking(browser):
     out['plain_first'] = {'patches': list(patches)}
     # notrack 설정 후 재접속
     patches.clear()
-    go('https://seosan-info.github.io/yesan/?notrack=1')
+    go('https://today-local.com/yesan/?notrack=1')
     out['notrack_param'] = {'patches': list(patches), 'ls': page.evaluate('({...localStorage})')}
     patches.clear()
-    go('https://seosan-info.github.io/yesan/')
+    go('https://today-local.com/yesan/')
     out['after_notrack_plain'] = {'patches': list(patches)}
     # track 해제
     patches.clear()
-    go('https://seosan-info.github.io/yesan/?track=1')
+    go('https://today-local.com/yesan/?track=1')
     out['track_param'] = {'patches': list(patches), 'ls': page.evaluate('({...localStorage})')}
     patches.clear()
-    go('https://seosan-info.github.io/yesan/')
+    go('https://today-local.com/yesan/')
     out['after_track_plain'] = {'patches': list(patches)}
     # me=1
     patches.clear()
-    go('https://seosan-info.github.io/yesan/?me=1')
+    go('https://today-local.com/yesan/?me=1')
     out['me_param'] = {'patches': list(patches), 'ls': page.evaluate('({...localStorage})')}
     patches.clear()
-    go('https://seosan-info.github.io/yesan/')
+    go('https://today-local.com/yesan/')
     out['after_me_plain'] = {'patches': list(patches)}
     ctx.close()
     return out

@@ -6,7 +6,7 @@
   - `efdfdb4` seosancity 최신 main 기준 재구축(9탭·운동 50·할인 31브랜드·버스/정류장, 공통 수정 3)
   - `1623b23` 정류장 목록 한 줄 행(지도 버튼)·버스 탭 문구·모바일 줄바꿈 보정
 - GitHub Pages build `built` 확인 후 라이브 반영(`index.html` 516,384B)
-- 라이브: https://seosan-info.github.io/yesan/?notrack=1
+- 라이브: https://today-local.com/yesan/?notrack=1
 
 ## 라이브 검증 (Playwright, 2026-12-05 01:0x KST)
 

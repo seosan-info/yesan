@@ -3,9 +3,9 @@
 충남 예산군 **삽교읍(내포 예산권)**과 **예산읍**의 생활 정보를 한 장에 정리한 정적 사이트입니다.
 템플릿은 `seosan-info/seosancity` 최신 `main` 을 그대로 쓰고, 지역명·데이터·히어로 타지역 버튼만 예산 기준으로 바꿨습니다.
 
-- 사이트: https://seosan-info.github.io/yesan/
-- 내 기기 제외 링크: https://seosan-info.github.io/yesan/?me=1 (한 번 열면 그 브라우저 방문은 조회수에서 빠집니다)
-- 조회수 제외(영구): https://seosan-info.github.io/yesan/?notrack=1 · 해제는 `?track=1`
+- 사이트: https://today-local.com/yesan/
+- 내 기기 제외 링크: https://today-local.com/yesan/?me=1 (한 번 열면 그 브라우저 방문은 조회수에서 빠집니다)
+- 조회수 제외(영구): https://today-local.com/yesan/?notrack=1 · 해제는 `?track=1`
 - 오늘의 특가 띠: https://litt.ly/coupanghalin (리틀리, 새 탭)
 
 ## 탭 9개 (맛집·전체 탭 없음)
@@ -48,5 +48,5 @@
 
 ## 상단 연동
 
-- 내포·홍성: https://seosan-info.github.io/naepo/ (현재 창에서 이동)
-- 보령: https://seosan-info.github.io/boryeong/ (현재 창에서 이동)
+- 내포·홍성: https://today-local.com/naepo/ (현재 창에서 이동)
+- 보령: https://today-local.com/boryeong/ (현재 창에서 이동)
